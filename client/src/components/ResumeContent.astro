@@ -8,22 +8,6 @@ interface Props {
 const { locale } = Astro.props;
 const copy = resumeContent[locale];
 
-const fallbackCertificationLabels: Record<string, { certifications: string; issuerInformation: string }> = {
-  en: { certifications: 'Certifications', issuerInformation: 'Issuer information' },
-  ja: { certifications: '認定資格', issuerInformation: '発行元の情報' },
-  'pt-BR': { certifications: 'Certificações', issuerInformation: 'Informações do emissor' },
-};
-
-const copyWithCerts = copy as typeof copy & {
-  certifications?: string;
-  issuerInformation?: string;
-};
-
-const certificationsHeading =
-  copyWithCerts.certifications ?? fallbackCertificationLabels[locale]?.certifications ?? 'Certifications';
-const issuerInformation =
-  copyWithCerts.issuerInformation ?? fallbackCertificationLabels[locale]?.issuerInformation ?? 'Issuer information';
-
 const certifications = [
   {
     name: 'AWS Certified Cloud Practitioner',
@@ -61,15 +45,15 @@ const certifications = [
         <p>{body}</p>
         {index === copy.sections.length - 1 && (
           <div class="certifications">
-            <h3>{certificationsHeading}</h3>
+            <h3>{copy.certifications}</h3>
             <ul class="badge-list">
               {certifications.map(badge => (
                 <li>
                   <a class="badge-link" href={badge.url}>
-                    <img class="badge-image" src={badge.image} alt="" width="48" height="48" />
+                    <img class="badge-image" src={badge.image} alt="" width="48" height="48" loading="lazy" />
                     <span class="badge-text">
                       <span class="badge-name">{badge.name}</span>{' '}
-                      <span class="badge-issuer">{issuerInformation}</span>
+                      <span class="badge-issuer">{copy.issuerInformation}</span>
                     </span>
                   </a>
                 </li>

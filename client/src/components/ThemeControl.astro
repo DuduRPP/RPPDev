@@ -1,13 +1,9 @@
 ---
 interface Props {
-  darkMode?: string;
-  appearance?: string;
-  light?: string;
-  dark?: string;
+  darkMode: string;
 }
 
-const { darkMode, dark } = Astro.props;
-const buttonLabel = darkMode ?? dark ?? 'Dark mode';
+const { darkMode } = Astro.props;
 ---
 
 <button
@@ -53,7 +49,7 @@ const buttonLabel = darkMode ?? dark ?? 'Dark mode';
   >
     <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
   </svg>
-  <span class="sr-only">{buttonLabel}</span>
+  <span class="sr-only">{darkMode}</span>
 </button>
 
 <script is:inline>

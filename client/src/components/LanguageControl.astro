@@ -35,7 +35,7 @@ const currentChoice = choices.find((choice) => choice.locale === currentLocale) 
         <path d="M2 12h20" />
         <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
       </svg>
-      <span class="sr-only">{label}: </span>
+      <span class="sr-only">{label}{' '}</span>
       <span lang={currentChoice.locale}>{currentChoice.label}</span>
       <svg
         class="language-chevron"
@@ -60,11 +60,12 @@ const currentChoice = choices.find((choice) => choice.locale === currentLocale) 
             <a
               class="language-link"
               href={choice.path}
+              lang={choice.locale}
               hreflang={choice.locale}
               aria-current={isCurrent ? 'page' : undefined}
             >
               <span lang={choice.locale}>{choice.label}</span>
-              {isCurrent && <span class="language-current"> ({currentLabel})</span>}
+              {isCurrent && <>{' '}<span class="language-current">{currentLabel}</span></>}
             </a>
           </li>
         );

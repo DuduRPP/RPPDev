@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { test } from 'node:test';
+import { load } from 'cheerio';
 
 const languages = [
   ['en', '/', 'English'],
@@ -14,6 +15,7 @@ const pages = [
     file: 'index.html',
     title: 'DuduRPP | Résumé',
     language: 'Language',
+    current: 'Current language',
     intro: 'Introduction',
     socials: 'Socials',
     headings: ['Education', 'Professional Experience', 'Projects', 'Skills'],
@@ -30,6 +32,7 @@ const pages = [
     file: 'ja/index.html',
     title: 'DuduRPP | 経歴',
     language: '言語',
+    current: '現在の言語',
     intro: '自己紹介',
     socials: 'SNS',
     headings: ['学歴', '職務経験', 'プロジェクト', 'スキル'],
@@ -46,6 +49,7 @@ const pages = [
     file: 'pt-br/index.html',
     title: 'DuduRPP | Currículo',
     language: 'Idioma',
+    current: 'Idioma atual',
     intro: 'Apresentação',
     socials: 'Redes sociais',
     headings: ['Formação acadêmica', 'Experiência profissional', 'Projetos', 'Competências'],
@@ -87,18 +91,27 @@ for (const page of pages) {
   });
 
   test('renders the native language links on the ' + page.lang + ' résumé', async () => {
-    const html = await readFile(new URL('../dist/' + page.file, import.meta.url), 'utf8');
-    const nav = html.match(/<nav\b[^>]*>(.*?)<\/nav>/s)?.[1] ?? '';
-    const links = [...nav.matchAll(/<a\b([^>]*)>(.*?)<\/a>/gs)];
-    assert.deepEqual(links.map(([, attributes, label]) => [
-      attributes.match(/\blang="([^"]+)"/)?.[1],
-      attributes.match(/\bhref="([^"]+)"/)?.[1],
-      normalizeText(label),
-    ]), languages);
-    for (const [index, [lang]] of languages.entries()) {
-      const attributes = links[index][1];
-      assert.equal(attributes.match(/\bhreflang="([^"]+)"/)?.[1], lang);
-      assert.equal(attributes.includes('aria-current="page"'), lang === page.lang);
+    const $ = load(await readFile(new URL('../dist/' + page.file, import.meta.url), 'utf8'));
+    const disclosure = $('nav > details');
+    assert.equal(disclosure.length, 1);
+    assert.equal(disclosure.is('[open]'), false);
+    const summary = disclosure.children('summary');
+    const nativeName = languages.find(([lang]) => lang === page.lang)[2];
+    assert.equal(normalizeText(summary.text()), `${page.language} ${nativeName}`);
+    assert.equal(summary.find(`span[lang="${page.lang}"]`).text(), nativeName);
+
+    const links = disclosure.find('ul > li > a').toArray().map(element => $(element));
+    assert.equal(links.length, languages.length);
+    for (const [index, [lang, path, name]] of languages.entries()) {
+      const link = links[index];
+      const current = lang === page.lang;
+      assert.equal(link.attr('href'), path);
+      assert.equal(link.attr('lang'), lang);
+      assert.equal(link.attr('hreflang'), lang);
+      assert.equal(link.attr('aria-current'), current ? 'page' : undefined);
+      assert.equal(link.children(`span[lang="${lang}"]`).text(), name);
+      assert.equal(normalizeText(link.text()), current ? `${name} ${page.current}` : name);
+      if (current) assert.equal(link.children('span:not([lang])').text(), page.current);
     }
   });
 }
