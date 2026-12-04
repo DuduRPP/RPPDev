@@ -34,7 +34,19 @@ const { appearance, light, dark } = Astro.props;
     });
 
     syncSelection();
-    window.addEventListener('pageshow', syncSelection);
+    window.addEventListener('pageshow', (event) => {
+      if (event.persisted) {
+        try {
+          const preference = localStorage.getItem('resume-theme');
+          if (preference === 'light' || preference === 'dark') {
+            root.dataset.theme = preference;
+          }
+        } catch {
+          // Keep the restored page's theme when storage cannot be read.
+        }
+      }
+      syncSelection();
+    });
     control.hidden = false;
   })();
 </script>
