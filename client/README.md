@@ -23,10 +23,11 @@ Run these commands from `client/`.
 ```sh
 npm run build
 npm test
-npm run preview
+npx playwright install chromium
+npm run test:e2e
 ```
 
-The build writes English to `dist/index.html`, Japanese to `dist/ja/index.html`, and Brazilian Portuguese to `dist/pt-br/index.html`. The tests check the copy and markup in all three documents. Preview serves the production build locally.
+The build writes English to `dist/index.html`, Japanese to `dist/ja/index.html`, and Brazilian Portuguese to `dist/pt-br/index.html`. Use `npm test` to check the generated copy and markup. Use Playwright for behavior that needs a browser, such as keyboard interaction, navigation, and theme persistence. Playwright starts Astro Preview for the built site. On Linux, use `npx playwright install --with-deps chromium` to install the browser and its system dependencies.
 
 ## Structure
 
