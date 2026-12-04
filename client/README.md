@@ -38,7 +38,7 @@ Astro builds the three routes from a shared layout and typed résumé content. L
 
 | Local file | Source | Verified checksum |
 | --- | --- | --- |
-| `public/images/coding-avatar.png` | [Profile artwork](https://github.com/DuduRPP/DuduRPP/blob/main/assets/coding-avatar.png) | Git blob `6afd5243d9aa1cfc6f481b721dacff9596b348fd` |
+| `public/images/coding-avatar.png` | [Original illustration](https://github.com/DuduRPP/DuduRPP/blob/c9afae7751ace5b7a7e8ecf89e66dafed42cd006/assets/source/coding-cutout.png) (256 × 256 PNG; cropped 1254 × 1254 source to 90,147–1179,1104, fitted within 248 × 248 via Lanczos, centered on transparent 256 × 256) | SHA-256 `DED28DC05E9FEBB7F72424A816EEC7B9DA5457F0DDA5E81D95F21B1B74FDEABF` |
 | `public/images/aws-certified-cloud-practitioner.png` | [Issuer page](https://www.credly.com/org/amazon-web-services/badge/aws-certified-cloud-practitioner) · [Original PNG](https://images.credly.com/images/00634f82-b07f-4bbd-a6bb-53de397fc3a6/image.png) | SHA-256 `EEFA1B3F5751D05B55A82B7CA266FEC564451350A023AE29318C0253589FB1C7` |
 | `public/images/aws-certified-ai-practitioner.png` | [Issuer page](https://www.credly.com/org/amazon-web-services/badge/aws-certified-ai-practitioner) · [Original PNG](https://images.credly.com/images/4d4693bb-530e-4bca-9327-de07f3aa2348/image.png) | SHA-256 `9D15292D5D90829CCF3107844384272C247F22063B71083FB57E7C72AF9D5F04` |
 

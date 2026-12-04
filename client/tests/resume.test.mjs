@@ -6,21 +6,21 @@ import { load } from 'cheerio';
 const pages = [
   {
     file: 'index.html',
-    description: 'DuduRPP’s résumé, with education in computer engineering, software development experience, backend projects, skills, and AWS certifications.',
+    description: 'Résumé of Eduardo Rambauske, a software development intern at SiDi and a Computer Engineering undergraduate at Unicamp.',
     theme: 'Dark mode',
     certifications: 'Certifications',
     issuer: 'Issuer information',
   },
   {
     file: 'ja/index.html',
-    description: 'DuduRPPの経歴。コンピュータ工学の学歴、ソフトウェア開発の経験、バックエンドのプロジェクト、スキル、AWS認定資格を掲載しています。',
+    description: 'Eduardo Rambauskeの経歴。SiDiでソフトウェア開発インターンとして勤務し、カンピーナス州立大学でコンピュータ工学を専攻しています。',
     theme: 'ダークモード',
     certifications: '認定資格',
     issuer: '発行元の情報',
   },
   {
     file: 'pt-br/index.html',
-    description: 'Currículo de DuduRPP com formação em engenharia de computação, experiência em desenvolvimento de software, projetos back-end, competências e certificações AWS.',
+    description: 'Currículo de Eduardo Rambauske, estagiário de desenvolvimento de software no SiDi e graduando em Engenharia de Computação na Unicamp.',
     theme: 'Modo escuro',
     certifications: 'Certificações',
     issuer: 'Informações do emissor',
@@ -36,6 +36,20 @@ function normalizeText(text) {
   return text.replace(/\s+/g, ' ').trim();
 }
 
+function readPngDimensions(buffer) {
+  assert.equal(buffer.subarray(0, 8).toString('hex'), '89504e470d0a1a0a', 'Expected PNG signature');
+  return {
+    width: buffer.readUInt32BE(16),
+    height: buffer.readUInt32BE(20),
+  };
+}
+
+test('ships the approved 256x256 coding-avatar.png in the build', async () => {
+  const avatarBuffer = await readFile(new URL('../dist/images/coding-avatar.png', import.meta.url));
+  const dims = readPngDimensions(avatarBuffer);
+  assert.deepEqual(dims, { width: 256, height: 256 });
+});
+
 for (const page of pages) {
   const readPage = async () => load(await readFile(new URL(`../dist/${page.file}`, import.meta.url), 'utf8'));
 
@@ -50,7 +64,7 @@ for (const page of pages) {
   test(`publishes the editorial content and approved links in ${page.file}`, async () => {
     const $ = await readPage();
     assert.equal($('main').length, 1);
-    assert.deepEqual($('h1').map((_, heading) => $(heading).text()).get(), ['DuduRPP']);
+    assert.deepEqual($('h1').map((_, heading) => $(heading).text()).get(), ['Eduardo Rambauske']);
     assert.equal($('main > section').length, 6);
     const skills = $('main > section').last();
     assert.equal(skills.find('h3').text(), page.certifications);
@@ -60,6 +74,7 @@ for (const page of pages) {
     ]), [
       ['GitHub', 'https://github.com/DuduRPP'],
       ['LinkedIn', 'https://www.linkedin.com/in/eduardorambauske/'],
+      ['Shamu', 'https://github.com/DuduRPP/shamu'],
       ...badges.map(([name, slug]) => [
         `${name} ${page.issuer}`,
         `https://www.credly.com/org/amazon-web-services/badge/${slug}`,

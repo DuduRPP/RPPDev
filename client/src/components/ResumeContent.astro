@@ -1,5 +1,6 @@
 ---
-import { alias, profiles, resumeContent, type Locale } from '../content/resume';
+import { displayName, profiles, resumeContent, type Locale } from '../content/resume';
+import ResumeEntry from './ResumeEntry.astro';
 
 interface Props {
   locale: Locale;
@@ -26,42 +27,71 @@ const certifications = [
   <section class="introduction" aria-label={copy.introduction.heading}>
     <div class="introduction-header">
       <img class="avatar" src="/images/coding-avatar.png" alt="" width="64" height="64" />
-      <h1>{alias}</h1>
+      <h1>{displayName}</h1>
     </div>
     <p>{copy.introduction.body}</p>
   </section>
+
   <section class="resume-row">
-    <h2>{copy.socials}</h2>
+    <h2>{copy.links}</h2>
     <p>
       {profiles.map(({ label, url }, index) => (
         <>{index > 0 && ' · '}<a href={url}>{label}</a></>
       ))}
     </p>
   </section>
-  {copy.sections.map(({ heading, body }, index) => (
-    <section class="resume-row">
-      <h2>{heading}</h2>
-      <div class="resume-row-content">
-        <p>{body}</p>
-        {index === copy.sections.length - 1 && (
-          <div class="certifications">
-            <h3>{copy.certifications}</h3>
-            <ul class="badge-list">
-              {certifications.map(badge => (
-                <li>
-                  <a class="badge-link" href={badge.url}>
-                    <img class="badge-image" src={badge.image} alt="" width="48" height="48" loading="lazy" />
-                    <span class="badge-text">
-                      <span class="badge-name">{badge.name}</span>{' '}
-                      <span class="badge-issuer">{copy.issuerInformation}</span>
-                    </span>
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-        )}
+
+  <section class="resume-row">
+    <h2>{copy.experience.heading}</h2>
+    <div class="resume-row-content">
+      <ul class="entry-list">
+        {copy.experience.entries.map(entry => (
+          <ResumeEntry entry={entry} organizationName={copy.organizations[entry.organization]} />
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="resume-row">
+    <h2>{copy.education.heading}</h2>
+    <div class="resume-row-content">
+      <ul class="entry-list">
+        {copy.education.entries.map(entry => (
+          <ResumeEntry entry={entry} organizationName={copy.organizations[entry.organization]} />
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="resume-row">
+    <h2>{copy.projects.heading}</h2>
+    <div class="resume-row-content">
+      <p>
+        {copy.projects.prefix}<a href={copy.projects.linkUrl}>{copy.projects.linkLabel}</a>{copy.projects.suffix}
+      </p>
+    </div>
+  </section>
+
+  <section class="resume-row">
+    <h2>{copy.skills.heading}</h2>
+    <div class="resume-row-content">
+      <p>{copy.skills.body}</p>
+      <div class="certifications">
+        <h3>{copy.certifications}</h3>
+        <ul class="badge-list">
+          {certifications.map(badge => (
+            <li>
+              <a class="badge-link" href={badge.url}>
+                <img class="badge-image" src={badge.image} alt="" width="48" height="48" loading="lazy" />
+                <span class="badge-text">
+                  <span class="badge-name">{badge.name}</span>{' '}
+                  <span class="badge-issuer">{copy.issuerInformation}</span>
+                </span>
+              </a>
+            </li>
+          ))}
+        </ul>
       </div>
-    </section>
-  ))}
+    </div>
+  </section>
 </main>
