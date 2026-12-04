@@ -6,7 +6,7 @@ Use the [model routing table](../AGENTS.md#model-routing) to set `$stageAgent`, 
 
 A contained change has clear acceptance criteria, few affected modules, and no shared contract, migration, or concurrency risk. Use the frontend profile for UI-only slices. Raise it to `gemini-4-hydrogen-medium` for complex interactions or async state. Route shared domain rules, APIs, storage, and backend changes to Codex. Increase effort when the evidence reveals a hard problem or verification repeatedly fails for an unresolved reason. For consequential design decisions, use Sol Max or Neon High if the host supports the model and [design approval](#request-interactive-approval). Reuse work and evidence when escalating.
 
-Check available agents with `orca agent installed --json` and use the model ID offered by the agent on the execution host. Antigravity lists its IDs with `agy models`. If Antigravity is unavailable for a frontend slice, use the Codex implementation profile. If a listed Codex model is unavailable, use the host's available Codex default and omit the model and effort overrides. In any fallback, check the original launch outcome before starting a replacement. Record the model and effort actually used in the handoff or review evidence. [Orca worker options](https://orca.dev/docs/cli/orchestration)
+Check available agents with `orca agent installed --json` and use the model ID offered by the agent on the execution host. Antigravity lists its IDs with `agy models`. If Antigravity is unavailable for a frontend slice, use the Codex implementation profile on a host that supports native Chat. If a listed Codex model is unavailable, use the host's available Codex default and omit the model and effort overrides. In any fallback, check the original launch outcome before starting a replacement. Record the model and effort actually used in the handoff or review evidence. [Orca worker options](https://orca.dev/docs/cli/orchestration)
 
 ```powershell
 $stageArgs = @('--agent', $stageAgent)
@@ -35,10 +35,10 @@ $references = @()
 foreach ($issueUrl in $verifiedIssueUrls) {
     $references += @('--reference', $issueUrl)
 }
-orca worktree create --name $featureName --no-parent --base-branch $verifiedBaseRef @stageArgs --surface chat @references --prompt $designBrief --json
+orca worktree create --name $featureName --no-parent --base-branch $verifiedBaseRef @stageArgs --surface chat @references --json
 ```
 
-Confirm the new worktree and prompt delivery from the launch receipt. Report the branch and session, then return to the user. Resolve an uncertain result with the same operation ID or by inspecting the worktree and session per the CLI guide. Keep handoff pending if Orca is unavailable. Resume the existing session when retrying work already dispatched. [Orca CLI guide](https://github.com/stablyai/orca/blob/main/skill-guides/orca-cli.md#full-handoffs)
+Confirm the receipt reports a native Chat in the new checkout before delivering the brief. Set `$workerBrief` to `$designBrief` and use the [Chat handoff steps](#launch-a-worker-in-native-chat) to address the designer by session ID. Confirm delivery, report the branch and session, then return to the user. Resolve an uncertain result with the same operation ID or by inspecting the worktree and session per the CLI guide. Keep handoff pending if Orca is unavailable. Resume the existing chat when retrying work already handed off. [Orca CLI guide](https://github.com/stablyai/orca/blob/main/skill-guides/orca-cli.md#full-handoffs)
 
 ## Ask for human input
 
@@ -54,56 +54,45 @@ Only an explicit human approval of the presented pair clears the gate. A display
 
 ## Coordinate implementation and review
 
-The feature designer starts supervised workers from its own Orca chat after approval. Orca uses that session’s identity for the coordinator. Load `orca skills get orchestration` once in the coordinating session. Use its coordinator loop reference when needed for multiple tasks. Keep one run for the feature. Use explicit run and worktree identifiers when resuming, with fresh briefs for each role.
+After approval and readiness checks, the feature designer launches implementers and independent reviewers in fresh native Orca Chats in the feature worktree. Keep one writer in the worktree at a time. Use the [brief and receipt fields](workflow.md#reuse-feature-context) and give each worker the coordinator's Orca Chat session address.
 
-1. Dispatch one ready slice at a time in the feature worktree. Pick the implementation profile based on the approved slice and rebuild `$stageArgs`. Use the [package-scoped launch steps](#choose-the-workers-starting-folder) for the implementer and reviewer. Keep one writer in a worktree at a time. Use the [brief and receipt fields](workflow.md#reuse-feature-context). Tell the worker to resolve routine decisions within that scope and route any decision requiring human input back to the feature coordinator.
-2. End the turn after dispatch. When Orca delivers `worker_done`, verify the evidence and commit SHA. In the full GitHub workflow, the coordinator pushes the verified commit, opens or updates the draft PR, and updates [feature progress](progress.md#record-milestones). For local work, record evidence in the worktree. Check readiness for the next slice.
-3. Once the proposed scope is ready for review, rebuild `$stageArgs` for the review stage. Start a fresh reviewer with the pinned diff, read-only scope, and links to the requirements and both approved documents.
-4. Return blocking findings through `orchestration send --to dispatch:<dispatch_id>`. Orca continues a settled worker as a follow-up task on supported hosts. Verify and publish each fix using the same receipt process. Run the affected checks. Give a fresh reviewer the new head, the last verified baseline, open findings, the fix diff, and current evidence. Expand the review if scope or behavior changed. Record the findings, fix commits, reviewed head, and verification in the PR and issue progress, or in the local worktree. Follow the CLI’s recovery guidance for unknown starts and incomplete workers. If the shell reports `runtime_access_denied`, use the runner’s permission request for that specific Orca command.
+1. For each ready implementation slice, rebuild `$stageArgs` for the approved profile. Include the [package folder](#choose-the-workers-starting-folder), allowed edits, and verification commands in the brief. Tell the worker to resolve routine decisions within scope and send questions that require human input to the coordinator chat.
+2. Record the worker's Chat session ID and handoff receipt, then yield. When evidence arrives in the coordinator chat, verify the exact commit and check results before advancing. In the full GitHub workflow, the coordinator pushes the verified commit, opens or updates the draft PR, and updates [feature progress](progress.md#record-milestones). For local work, record the evidence in the worktree.
+3. Start a fresh reviewer with the review profile, read-only scope, pinned diff, and links to the requirements and both approved documents. Require the reviewer to report findings or acceptance against the exact proposed head.
+4. Send blocking findings to the implementer's Chat session and verify each fix. Give a fresh reviewer the new head, last verified baseline, open findings, fix diff, and current check results. Expand the review if scope or behavior changed. Record findings, fix commits, reviewed head, and verification in the PR and issue progress, or in the local worktree.
 
-After review clears the current head and required checks pass, the feature coordinator completes the [GitHub handoff](workflow.md#hand-off-for-maintainer-review) before ending the run.
+After review clears the current head and required checks pass, complete the [GitHub handoff](workflow.md#hand-off-for-maintainer-review).
 
-### Choose the worker’s starting folder
+### Choose the worker's starting folder
 
-Choose the narrowest existing package or service root that owns the worker’s assigned work and checks. Use the project’s package layout and commands to identify it. Examples include `client/`, `server/`, or `services/scraper/`. Use the feature worktree root for a flat repo, shared changes, or work spanning packages. Keep the user-facing design and coordination session at the worktree root.
+Choose the narrowest existing package or service root that owns the assigned work and checks, such as `client/`. Use the worktree root for design, coordination, flat repositories, and cross-package work.
 
-Record the repo-relative folder in the brief alongside the allowed edit paths. Resolve it in the feature worktree on the execution host. Check that it exists under that checkout and that `git -C <folder> rev-parse --show-toplevel` resolves to the same feature worktree. Use the package’s own commands and instructions. Have the worker verify its startup directory and Git root before editing. Include the directory in its completion receipt and report a placement mismatch before doing work.
+Orca 1.4.287's `agent launch` help supports selecting the feature worktree. For nested package work, put the repo-relative package path, allowed edit paths, and applicable skill paths in the brief. Check that those skills exist in the feature checkout. Before editing, have the worker resolve the package under the selected checkout, check that it exists, and verify that `git -C <package> rev-parse --show-toplevel` returns the expected feature worktree. Have the worker read the package and ancestor `AGENTS.md` files and the named skills explicitly. Run package commands from the verified folder, using a per-command working directory or changing into it before running checks. Report the verified folder in the evidence and raise any placement mismatch before editing.
 
-Codex and Antigravity discover `.agents/skills/` and applicable `AGENTS.md` files in the package and its ancestors up to the repo root. A sibling package’s skills stay outside automatic discovery. Ensure any selected package skills are present in this feature checkout before launch. [Codex skill discovery](https://learn.chatgpt.com/docs/build-skills#where-codex-loads-local-skills) · [Antigravity discovery](https://antigravity.google/docs/customization-discovery#workspace-folders-and-parent-directories)
+<a id="launch-the-supervised-worker"></a>
 
-### Launch the supervised worker
+### Launch a worker in native Chat
 
-For a new task, use the brief’s absolute path in `$workerBriefPath` and set `$taskTitle`. For an existing task, use `$taskArgs = @('--task', $taskId)` instead. Use a selector verified against the feature checkout. For a launch at the selected workspace’s root, use the native command.
+Check `orca --version` and the installed `agent launch --help` and `orchestration worker-start --help`. Orca 1.4.287 supports explicit Chat selection on `agent launch` and `worktree create`. Its `worker-start` follows the agent's saved Chat or CLI preference and exposes only terminal attachment for an existing session. Use direct Chat launch and the evidence handoff below. Use a supported agent on a host eligible for structured Chat, such as native Windows or an eligible paired Orca Server. WSL and SSH sessions use terminal-backed Chat. [Orca Chat UI](https://orca.dev/docs/agents/native-chat) and [Orca orchestration](https://orca.dev/docs/cli/orchestration)
 
-```powershell
-$taskArgs = @('--spec-file', $workerBriefPath, '--task-title', $taskTitle)
-orca orchestration worker-start --worktree $worktreeSelector @stageArgs @taskArgs --json
-```
-
-For a nested folder, use a working-directory option only when the version-matched Orca CLI documents it. On hosts where `worker-start` selects the checkout only, create a dedicated terminal **in that feature worktree**, start the agent CLI from the verified package folder, then attach it to the same run. Load the orchestration guide’s low-level topology reference for this path. The `--terminal` start uses the agent already running, so apply the model and effort at CLI launch.
-
-For a Windows host, use the exact `$worktreeSelector` for the feature worktree and set `$workerPath` to the verified absolute package root, `$agentExe` to the configured executable, and `$agentArgs` to its launch arguments with the selected profile. Codex accepts `--model <id>` and `-c model_reasoning_effort=<level>`. Antigravity’s `agy` accepts `--model <id>` and supports `--effort <level>` on hosts that advertise it. Use the configured agent account, environment, and permissions. If the host cannot reproduce those in a dedicated terminal, report the launch constraint. Use the same `$taskArgs` as above.
+For an implementer or reviewer, set `$worktreeSelector` to the verified feature checkout and build `$stageArgs` for the role.
 
 ```powershell
-$quoteArg = { param($value) "'" + ($value -replace "['\u2018\u2019]", '$0$0') + "'" }
-$invokeAgent = ((@($agentExe) + $agentArgs) | ForEach-Object { & $quoteArg $_ }) -join ' '
-$startup = "& { Set-Location -LiteralPath $(& $quoteArg $workerPath) -ErrorAction Stop; & $invokeAgent }"
-$created = orca terminal create --worktree $worktreeSelector --shell powershell.exe --title $taskTitle --command $startup --json
-if ($LASTEXITCODE -ne 0) { throw ($created -join "`n") }
-$terminalHandle = ($created | ConvertFrom-Json).result.terminal.handle
-if (-not $terminalHandle) { throw 'Inspect the launch receipt before retrying' }
-
-$ready = orca terminal wait --terminal $terminalHandle --for tui-idle --timeout-ms 45000 --json
-if ($LASTEXITCODE -ne 0) { throw ($ready -join "`n") }
-orca terminal read --terminal $terminalHandle --screen --json
+orca agent launch --worktree $worktreeSelector @stageArgs --surface chat --json
 ```
 
-Confirm that the dedicated terminal shows the selected agent ready for a prompt. Then attach it using the terminal handle from the launch receipt.
+Check that the launch receipt reports `outcome.kind` as `chat`. Confirm the session and workspace with `orca agent list --json` if needed. If Orca refuses the launch or opens a terminal, leave the task pending and resolve Chat eligibility before sending the brief. For an uncertain launch, inspect the receipt and workspace before retrying. Use `--retry-launch <operationId>` for the same launch when Orca provides the ID. [Orca CLI reference](https://orca.dev/docs/cli/reference#launch-an-agent-in-an-existing-workspace) and [Orca CLI guide](https://github.com/stablyai/orca/blob/main/skill-guides/orca-cli.md#full-handoffs)
+
+Copy the confirmed worker Chat address as `orca_session_id:<id>` into `$workerChat`. Use the same handoff for design in its newly created worktree. Set `$taskTitle` and `$workerBrief` to the role's title and brief, then send it and check the delivery receipt.
 
 ```powershell
-orca orchestration worker-start --terminal $terminalHandle @taskArgs --json
+orca orchestration send --to $workerChat --type handoff --subject $taskTitle --body $workerBrief --json
 ```
 
-On a POSIX host, use the same terminal and attachment steps with a literal-path-quoted `cd <package> && exec <agent with arguments>` startup command and the host’s shell. If startup or attachment is uncertain, inspect the exact terminal or dispatch and follow Orca’s recovery guidance before retrying. Keep the verified worktree and folder when sending a follow-up or starting its replacement.
+Give the worker the coordinator's Chat address in the brief. Ask it to send its outcome, worktree and package folder, exact commit or reviewed head, affected paths, check commands and results, and any blockers or findings back to that chat. The designer reports the design revisions and approval state as they become available. For a worker reporting back, `$coordinatorChat` is the address from the brief and `$evidence` is the completion report.
 
-[Orca orchestration](https://orca.dev/docs/cli/orchestration)
+```powershell
+orca orchestration send --to $coordinatorChat --subject "Evidence for $taskTitle" --body $evidence --json
+```
+
+Verify the send receipt and use the named worker chat for follow-up. These direct launches use Chat addresses and explicit evidence messages. Reserve dispatch IDs and `worker_done` for Orca-managed supervised tasks. [Orca CLI messaging guide](https://github.com/stablyai/orca/blob/main/skill-guides/orca-cli.md#messaging-agents)
