@@ -1,0 +1,58 @@
+---
+import { alias, languages, profiles, resumeContent, type Locale } from '../content/resume';
+import '../styles/global.css';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const copy = resumeContent[locale];
+---
+
+<!doctype html>
+<html lang={locale}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>{copy.title}</title>
+  </head>
+  <body>
+    <div class="resume">
+      <header class="controls">
+        <nav class="language" aria-label={copy.language}>
+          <span>{copy.language}</span>
+          {languages.map(language => (
+            <a
+              href={language.path}
+              lang={language.locale}
+              hreflang={language.locale}
+              aria-current={locale === language.locale ? 'page' : undefined}
+            >{language.label}</a>
+          ))}
+        </nav>
+      </header>
+      <main>
+        <section class="introduction" aria-label={copy.introduction.heading}>
+          <h1>{alias}</h1>
+          <p>{copy.introduction.body}</p>
+        </section>
+        <section class="resume-row">
+          <h2>{copy.socials}</h2>
+          <p>
+            {profiles.map(({ label, url }, index) => (
+              <>{index > 0 && ' · '}<a href={url}>{label}</a></>
+            ))}
+          </p>
+        </section>
+        {copy.sections.map(({ heading, body }) => (
+          <section class="resume-row">
+            <h2>{heading}</h2>
+            <p>{body}</p>
+          </section>
+        ))}
+      </main>
+    </div>
+  </body>
+</html>
