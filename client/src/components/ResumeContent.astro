@@ -1,0 +1,83 @@
+---
+import { alias, profiles, resumeContent, type Locale } from '../content/resume';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const copy = resumeContent[locale];
+
+const fallbackCertificationLabels: Record<string, { certifications: string; issuerInformation: string }> = {
+  en: { certifications: 'Certifications', issuerInformation: 'Issuer information' },
+  ja: { certifications: '認定資格', issuerInformation: '発行元の情報' },
+  'pt-BR': { certifications: 'Certificações', issuerInformation: 'Informações do emissor' },
+};
+
+const copyWithCerts = copy as typeof copy & {
+  certifications?: string;
+  issuerInformation?: string;
+};
+
+const certificationsHeading =
+  copyWithCerts.certifications ?? fallbackCertificationLabels[locale]?.certifications ?? 'Certifications';
+const issuerInformation =
+  copyWithCerts.issuerInformation ?? fallbackCertificationLabels[locale]?.issuerInformation ?? 'Issuer information';
+
+const certifications = [
+  {
+    name: 'AWS Certified Cloud Practitioner',
+    url: 'https://www.credly.com/org/amazon-web-services/badge/aws-certified-cloud-practitioner',
+    image: '/images/aws-certified-cloud-practitioner.png',
+  },
+  {
+    name: 'AWS Certified AI Practitioner',
+    url: 'https://www.credly.com/org/amazon-web-services/badge/aws-certified-ai-practitioner',
+    image: '/images/aws-certified-ai-practitioner.png',
+  },
+] as const;
+---
+
+<main>
+  <section class="introduction" aria-label={copy.introduction.heading}>
+    <div class="introduction-header">
+      <img class="avatar" src="/images/coding-avatar.png" alt="" width="64" height="64" />
+      <h1>{alias}</h1>
+    </div>
+    <p>{copy.introduction.body}</p>
+  </section>
+  <section class="resume-row">
+    <h2>{copy.socials}</h2>
+    <p>
+      {profiles.map(({ label, url }, index) => (
+        <>{index > 0 && ' · '}<a href={url}>{label}</a></>
+      ))}
+    </p>
+  </section>
+  {copy.sections.map(({ heading, body }, index) => (
+    <section class="resume-row">
+      <h2>{heading}</h2>
+      <div class="resume-row-content">
+        <p>{body}</p>
+        {index === copy.sections.length - 1 && (
+          <div class="certifications">
+            <h3>{certificationsHeading}</h3>
+            <ul class="badge-list">
+              {certifications.map(badge => (
+                <li>
+                  <a class="badge-link" href={badge.url}>
+                    <img class="badge-image" src={badge.image} alt="" width="48" height="48" />
+                    <span class="badge-text">
+                      <span class="badge-name">{badge.name}</span>{' '}
+                      <span class="badge-issuer">{issuerInformation}</span>
+                    </span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+      </div>
+    </section>
+  ))}
+</main>
