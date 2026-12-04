@@ -14,15 +14,28 @@ const logo = organization.logo;
 <li class="entry-item">
   <div class="entry-header">
     {logo && (
-      <img
-        class="entry-logo"
-        src={logo.lightSrc}
-        alt=""
-        width={logo.width}
-        height={logo.height}
-        loading="lazy"
-        onerror="this.remove()"
-      />
+      <>
+        <img
+          class={logo.darkSrc ? 'entry-logo entry-logo-light' : 'entry-logo'}
+          src={logo.lightSrc}
+          alt=""
+          width={logo.width}
+          height={logo.height}
+          loading="lazy"
+          onerror="this.remove()"
+        />
+        {logo.darkSrc && (
+          <img
+            class="entry-logo entry-logo-dark"
+            src={logo.darkSrc}
+            alt=""
+            width={logo.width}
+            height={logo.height}
+            loading="lazy"
+            onerror="this.remove()"
+          />
+        )}
+      </>
     )}
     <div class="entry-heading-group">
       <h3>{organizationName}</h3>

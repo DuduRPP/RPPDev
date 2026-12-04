@@ -169,6 +169,11 @@ h2 {
   object-fit: contain;
 }
 
+:root[data-theme="dark"] .entry-logo-light,
+:root:not([data-theme="dark"]) .entry-logo-dark {
+  display: none;
+}
+
 .entry-heading-group {
   min-inline-size: 0;
 }
