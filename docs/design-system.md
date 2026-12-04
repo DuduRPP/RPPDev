@@ -1,13 +1,14 @@
 # Résumé UI/UX guide
 
-Proposed revision 1 for the Cloud Resume architecture. The confirmed visual direction is a clean editorial résumé. No reference images were present in the worktree.
+Proposed revision 2 for the [résumé redesign](cloud-resume-architecture.md). The [sample résumé](../client/assets/resume-sample.png) shows the existing serif alias, readable measure and aligned editorial rows.
 
-| Element | Proposed choice | Owner |
+| Element | Choice | Owner |
 | --- | --- | --- |
-| Typography | Georgia for the alias with system serif fallback. System sans for body and controls, with Japanese system sans fallbacks such as Hiragino Sans, Yu Gothic, and Meiryo. Body size 1rem, line height 1.65. Section headings 1.125rem, semibold. Alias scales between 2.5rem and 4rem. | `client/src/styles/global.css` |
-| Dark | Surface `#172128`, text `#F3F1EA`, secondary text `#BFCAD0`, links and focus `#9BD8D3`, dividers `#50616B`. | `client/src/styles/global.css` |
-| Light | Surface `#F8F8F4`, text `#18262C`, secondary text `#45565D`, links and focus `#12625C`, dividers `#A4B1B5`. | `client/src/styles/global.css` |
-| Layout | Left-align text in a centered container up to 58rem wide. Use fluid gutters from 1rem to 2.5rem. At 48rem, align section content on a shared column after a 12rem label column. Limit prose to roughly 65ch. | `client/src/styles/global.css` |
-| Section spacing | Use 1.5rem between heading and content on wide layouts and 0.5rem when stacked. Separate sections with whitespace and a fine rule. | `client/src/styles/global.css` |
+| Typography | Georgia for the alias with system serif fallback. System sans for body and controls with Hiragino Sans, Yu Gothic and Meiryo fallbacks. Body 1rem at 1.65 line height. Section headings 1.125rem, semibold. Alias 2.5rem to 4rem. | `client/src/styles/global.css` |
+| Light, default | Surface `#F8F8F4`, text `#18262C`, secondary `#45565D`, links and focus `#12625C`, dividers `#A4B1B5`. | `client/src/styles/global.css` |
+| Dark | Surface `#172128`, text `#F3F1EA`, secondary `#BFCAD0`, links and focus `#9BD8D3`, dividers `#50616B`. | `client/src/styles/global.css` |
+| Layout | Left-align text in a centered container up to 58rem with 1rem to 2.5rem gutters. From 48rem use a 12rem label column, 1.5rem column gap and prose up to 65ch. Below that breakpoint stack labels and content with a 0.5rem gap. | `client/src/styles/global.css` |
+| Imagery | Display the 64px square avatar beside the alias and 48px square badges in a wrapping list. Reserve dimensions and keep names in HTML. | `client/src/components/ResumeContent.astro` |
+| Controls | Use a globe with the current native language name and a sun/moon theme button. Keep hit areas at least 44px high and wide. Render the language list in flow below its trigger. | `client/src/components/LanguageControl.astro` and `client/src/components/ThemeControl.astro` |
 
-Let the alias set the type hierarchy. Keep section titles close to their content and use visible, underlined links. Allow controls to wrap before either language or its labels clip. Indicate the current language and selected theme with text or native selection in addition to color. Use a 2px focus outline with separation from the control. Keep the theme change immediate.
+Keep the alias as the largest text. Use a fine rule and whitespace to separate rows. Underline links and use a 2px focus outline with a 3px offset. Allow controls and credential names to wrap. Show the current language with text as well as emphasis. The theme button changes immediately and exposes its state through `aria-pressed`. Keep the disclosure and theme transitions instant.

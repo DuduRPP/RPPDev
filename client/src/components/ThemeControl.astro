@@ -1,39 +1,80 @@
 ---
 interface Props {
-  appearance: string;
-  light: string;
-  dark: string;
+  darkMode: string;
 }
 
-const { appearance, light, dark } = Astro.props;
+const { darkMode } = Astro.props;
 ---
 
-<fieldset class="appearance" id="resume-appearance" hidden>
-  <legend>{appearance}</legend>
-  <label><input type="radio" name="appearance" value="light" /> {light}</label>
-  <label><input type="radio" name="appearance" value="dark" checked /> {dark}</label>
-</fieldset>
+<button
+  type="button"
+  class="theme-toggle"
+  id="resume-theme-toggle"
+  aria-pressed="false"
+  hidden
+>
+  <svg
+    class="theme-icon theme-icon-sun"
+    aria-hidden="true"
+    width="20"
+    height="20"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
+    <circle cx="12" cy="12" r="4" />
+    <path d="M12 2v2" />
+    <path d="M12 20v2" />
+    <path d="m4.93 4.93 1.41 1.41" />
+    <path d="m17.66 17.66 1.41 1.41" />
+    <path d="M2 12h2" />
+    <path d="M20 12h2" />
+    <path d="m6.34 17.66-1.41 1.41" />
+    <path d="m19.07 4.93-1.41 1.41" />
+  </svg>
+  <svg
+    class="theme-icon theme-icon-moon"
+    aria-hidden="true"
+    width="20"
+    height="20"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
+    <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+  </svg>
+  <span class="sr-only">{darkMode}</span>
+</button>
 
 <script is:inline>
   (() => {
     const root = document.documentElement;
-    const control = document.getElementById('resume-appearance');
-    const radios = control.querySelectorAll('input');
-    const syncSelection = () => {
-      const theme = root.dataset.theme ?? 'dark';
-      for (const radio of radios) radio.checked = radio.value === theme;
+    const button = document.getElementById('resume-theme-toggle');
+    if (!button) return;
+
+    const getTheme = () => (root.dataset.theme === 'dark' ? 'dark' : 'light');
+    const syncPressed = () => {
+      button.setAttribute('aria-pressed', String(getTheme() === 'dark'));
     };
 
-    control.addEventListener('change', (event) => {
-      root.dataset.theme = event.target.value;
+    button.addEventListener('click', () => {
+      const next = getTheme() === 'dark' ? 'light' : 'dark';
+      root.dataset.theme = next;
+      syncPressed();
       try {
-        localStorage.setItem('resume-theme', root.dataset.theme);
+        localStorage.setItem('resume-theme', next);
       } catch {
-        // The visible theme still works when storage is blocked.
+        // The visible theme and pressed state stay in sync when storage is blocked.
       }
     });
 
-    syncSelection();
+    syncPressed();
     window.addEventListener('pageshow', (event) => {
       if (event.persisted) {
         try {
@@ -45,8 +86,41 @@ const { appearance, light, dark } = Astro.props;
           // Keep the restored page's theme when storage cannot be read.
         }
       }
-      syncSelection();
+      syncPressed();
     });
-    control.hidden = false;
+    button.hidden = false;
   })();
 </script>
+
+<style>
+  .theme-toggle:not([hidden]) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-block-size: 44px;
+    min-inline-size: 44px;
+    padding: 0.5rem;
+    border: 1px solid var(--divider);
+    border-radius: 0.375rem;
+    background: var(--surface);
+    color: var(--text);
+    cursor: pointer;
+  }
+
+  .theme-toggle:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+
+  .theme-icon-moon {
+    display: none;
+  }
+
+  :global(:root[data-theme='dark']) .theme-icon-sun {
+    display: none;
+  }
+
+  :global(:root[data-theme='dark']) .theme-icon-moon {
+    display: block;
+  }
+</style>
