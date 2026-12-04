@@ -1,5 +1,7 @@
 # Repository instructions
 
+**Do not make mistakes.**
+
 ## Feature requests
 
 - When asked to design, build, add, or implement a product feature, use the [feature workflow](docs/workflow.md). Resume matching work or start the [requirements interview](.agents/skills/grill-requirements/SKILL.md) from a request such as “Develop Create Task.”
