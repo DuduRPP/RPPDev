@@ -1,0 +1,10 @@
+<script is:inline>
+  try {
+    const preference = localStorage.getItem('resume-theme');
+    if (preference === 'light' || preference === 'dark') {
+      document.documentElement.dataset.theme = preference;
+    }
+  } catch {
+    // CSS supplies the default when storage cannot be read.
+  }
+</script>

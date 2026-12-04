@@ -1,0 +1,166 @@
+---
+interface Choice {
+  locale: string;
+  path: string;
+  label: string;
+}
+
+interface Props {
+  currentLocale: string;
+  choices: ReadonlyArray<Choice>;
+  label: string;
+  currentLabel: string;
+}
+
+const { currentLocale, choices, label, currentLabel } = Astro.props;
+const currentChoice = choices.find((choice) => choice.locale === currentLocale) ?? choices[0];
+---
+
+<nav class="language-control" aria-label={label}>
+  <details class="language-disclosure" id="resume-language-disclosure" data-language-disclosure>
+    <summary class="language-summary">
+      <svg
+        class="language-globe"
+        aria-hidden="true"
+        width="18"
+        height="18"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <circle cx="12" cy="12" r="10" />
+        <path d="M2 12h20" />
+        <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+      </svg>
+      <span class="sr-only">{label}: </span>
+      <span lang={currentChoice.locale}>{currentChoice.label}</span>
+      <svg
+        class="language-chevron"
+        aria-hidden="true"
+        width="16"
+        height="16"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="m6 9 6 6 6-6" />
+      </svg>
+    </summary>
+    <ul class="language-list">
+      {choices.map((choice) => {
+        const isCurrent = choice.locale === currentLocale;
+        return (
+          <li>
+            <a
+              class="language-link"
+              href={choice.path}
+              hreflang={choice.locale}
+              aria-current={isCurrent ? 'page' : undefined}
+            >
+              <span lang={choice.locale}>{choice.label}</span>
+              {isCurrent && <span class="language-current"> ({currentLabel})</span>}
+            </a>
+          </li>
+        );
+      })}
+    </ul>
+  </details>
+</nav>
+
+<script is:inline>
+  (() => {
+    const details = document.querySelector('[data-language-disclosure]');
+    if (!details) return;
+    const summary = details.querySelector('summary');
+
+    details.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && details.open) {
+        event.preventDefault();
+        details.open = false;
+        summary?.focus();
+      }
+    });
+  })();
+</script>
+
+<style>
+  .language-control {
+    min-inline-size: 0;
+  }
+
+  .language-disclosure {
+    display: block;
+  }
+
+  .language-summary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-block-size: 44px;
+    min-inline-size: 44px;
+    padding: 0.5rem 0.75rem;
+    border: 1px solid var(--divider);
+    border-radius: 0.375rem;
+    background: var(--surface);
+    color: var(--text);
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .language-summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .language-summary:focus-visible,
+  .language-link:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+
+  .language-disclosure[open] .language-chevron {
+    transform: rotate(180deg);
+  }
+
+  .language-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    margin: 0.5rem 0 0;
+    padding: 0.375rem;
+    border: 1px solid var(--divider);
+    border-radius: 0.375rem;
+    background: var(--surface);
+    list-style: none;
+  }
+
+  .language-link {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.25rem;
+    min-block-size: 44px;
+    min-inline-size: 44px;
+    inline-size: 100%;
+    padding: 0.5rem 0.75rem;
+    color: var(--accent);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  .language-link[aria-current='page'] {
+    color: var(--text);
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .language-current {
+    color: var(--secondary);
+    font-weight: 400;
+  }
+</style>
