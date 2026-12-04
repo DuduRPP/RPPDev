@@ -1,0 +1,20 @@
+﻿# Résumé profile test specification
+
+Issue #5 · Requirements revision 1 · Test specification revision 1
+
+| Criterion | Setup and action | Expected result | Owner |
+| --- | --- | --- | --- |
+| AC-1 | Build and parse the three static pages. Compare title, description, name, section order and all edited text against separately recorded approved strings. | Each locale renders its reviewed wording and root language. The existing GitHub handle remains the profile link target. | `client/tests/resume-locales.test.mjs` |
+| AC-2 | Parse both entry sections in all locales. Render a temporary second entry through the existing list with a fixture organization and no image. Remove the fixture before committing. | Each list item exposes its own organization heading, role or program and details. The extra entry appears in order with no edit to either layout component. The name stays visible and no empty image slot appears. | `client/tests/resume-locales.test.mjs`, temporary fixture verification |
+| AC-2 | Check each approved logo on its intended background. Block the image request and reload. If authorization is unavailable, exercise the logo branch with a temporary neutral fixture. | Correct proportions, clear space and contrast in each theme. With an absent or failed asset, the readable organization name provides the same information and there is no broken-image glyph or vacant logo column. | Browser check of `ResumeEntry.astro` |
+| AC-3 | Review the current poster and candidate at 64 CSS px and device pixel ratios 1 and 2 on both themes. Assert the asset exists in the build and check its intrinsic size. | Edges and expression read cleanly, the laptop is visible, and the same character retains the charcoal hoodie and navy headphones. README records the actual dimensions and reproducible source. | `client/tests/resume.test.mjs` and rendered image comparison |
+| AC-4 | Load each locale at 320 and 1280 CSS px in light and dark. Inspect the full page, including links, images and badges. Check 200% zoom on one desktop route and repeat on another if wrapping differs. | All 12 combinations wrap without clipping or horizontal scrolling. The name, entry text and assets stay readable. Normal text meets 4.5:1 contrast and the native controls keep visible focus. | Browser matrix |
+| AC-4 | Use the keyboard to open the language control and switch between all locales. Toggle theme, reload, then go back and forward across locales. Load a direct locale URL with JavaScript disabled. | Links and current-language labels work. Theme persists and re-applies on history navigation. Static résumé content, links and badges remain available without JavaScript. | Existing locale and theme tests plus browser exploration |
+| AC-4 | Build from a clean checkout outside the main checkout. Inspect the complete tracked diff, new history, and generated files against the approved copy and asset inventory. | Installation, build and tests pass without private notes. Tracked files and build contain the approved public material and existing assets. | Coordinator and independent reviewer |
+
+## Order and evidence
+
+1. Add approved-copy and semantic list assertions. Expect the old alias, prose rows and section order to fail. Implement the catalog and entry rendering, then rerun.
+2. Add the avatar asset assertion. Expect the old PNG dimensions to fail. Install the approved candidate, then run the UI checks for wrapping and image fallback.
+3. Apply the frontend pack polish, Web Design Guidelines and Webapp Testing passes against the same build. Record all 12 browser outcomes with viewport, route, theme and tested commit. Capture representative narrow and wide screenshots from the approved build. Record any neutral fixtures and their removal.
+4. From `client/`, run `npm ci`, `npm run build` and `npm test` locally and in the clean checkout. Check those same commands in the existing Verify client CI job on the proposed PR head. Record independent review and required checks for that head before marking the PR ready.

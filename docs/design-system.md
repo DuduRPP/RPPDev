@@ -12,3 +12,11 @@ Proposed revision 2 for the [résumé redesign](cloud-resume-architecture.md). T
 | Controls | Use a globe with the current native language name and a sun/moon theme button. Keep hit areas at least 44px high and wide. Render the language list in flow below its trigger. | `client/src/components/LanguageControl.astro` and `client/src/components/ThemeControl.astro` |
 
 Keep the alias as the largest text. Use a fine rule and whitespace to separate rows. Underline links and use a 2px focus outline with a 3px offset. Allow controls and credential names to wrap. Show the current language with text as well as emphasis. The theme button changes immediately and exposes its state through `aria-pressed`. Keep the disclosure and theme transitions instant.
+
+## Structured résumé entries
+
+Proposed for [résumé profile architecture revision 1](resume-profile-architecture.md).
+
+- Keep the display name at the existing 2.5rem to 4rem Georgia scale. Let longer names wrap at spaces. Keep the avatar at 64px and reserve its dimensions.
+- Put organization names in semibold 1rem headings. Use the existing body measure and secondary color for the role or program and details. Leave 1rem between entries. Keep the section rule as the main divider.
+- Render organization names as text. When using an approved logo, preserve its aspect ratio, brand clear space and official colors. Remove the image and its space when unavailable. Use the existing 48rem label-column breakpoint and allow entry headers to wrap.
