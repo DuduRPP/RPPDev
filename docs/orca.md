@@ -6,7 +6,7 @@ Use the [model routing table](../AGENTS.md#model-routing) to set `$stageAgent`, 
 
 A contained change has clear acceptance criteria, few affected modules, and no shared contract, migration, or concurrency risk. Use the frontend profile for UI-only slices. Raise it to `gemini-4-hydrogen-medium` for complex interactions or async state. Route shared domain rules, APIs, storage, and backend changes to Codex. Increase effort when the evidence reveals a hard problem or verification repeatedly fails for an unresolved reason. For consequential design decisions, use Sol Max or Neon High if the host supports the model and [design approval](#request-interactive-approval). Reuse work and evidence when escalating.
 
-Check available agents with `orca agent installed --json` and use the model ID offered by the agent on the execution host. Antigravity lists its IDs with `agy models`. If Antigravity is unavailable for a frontend slice, use the Codex implementation profile on a host that supports native Chat. If a listed Codex model is unavailable, use the host's available Codex default and omit the model and effort overrides. In any fallback, check the original launch outcome before starting a replacement. Record the model and effort actually used in the handoff or review evidence. [Orca worker options](https://orca.dev/docs/cli/orchestration)
+Check available agents with `orca agent installed --json` and use the model ID offered by the agent on the execution host. Antigravity lists its IDs with `agy models`. If Antigravity is unavailable or cannot start in native Chat for a frontend slice, use the Codex implementation profile on a host that supports native Chat. If a listed Codex model is unavailable, use the host's available Codex default and omit the model and effort overrides. In any fallback, check the original launch outcome before starting a replacement. Record the model and effort actually used in the handoff or review evidence. [Orca worker options](https://orca.dev/docs/cli/orchestration)
 
 ```powershell
 $stageArgs = @('--agent', $stageAgent)
@@ -81,18 +81,18 @@ For an implementer or reviewer, set `$worktreeSelector` to the verified feature 
 orca agent launch --worktree $worktreeSelector @stageArgs --surface chat --json
 ```
 
-Check that the launch receipt reports `outcome.kind` as `chat`. Confirm the session and workspace with `orca agent list --json` if needed. If Orca refuses the launch or opens a terminal, leave the task pending and resolve Chat eligibility before sending the brief. For an uncertain launch, inspect the receipt and workspace before retrying. Use `--retry-launch <operationId>` for the same launch when Orca provides the ID. [Orca CLI reference](https://orca.dev/docs/cli/reference#launch-an-agent-in-an-existing-workspace) and [Orca CLI guide](https://github.com/stablyai/orca/blob/main/skill-guides/orca-cli.md#full-handoffs)
+Check that the launch receipt reports `outcome.kind` as `structured` and provides the Chat session ID. Confirm the session and workspace with `orca agent list --json` if needed. If Orca refuses the launch or opens a terminal, leave the task pending and resolve Chat eligibility before sending the brief. For an uncertain launch, inspect the receipt and workspace before retrying. Use `--retry-launch <operationId>` for the same launch when Orca provides the ID. [Orca CLI reference](https://orca.dev/docs/cli/reference#launch-an-agent-in-an-existing-workspace) and [Orca CLI guide](https://github.com/stablyai/orca/blob/main/skill-guides/orca-cli.md#full-handoffs)
 
-Copy the confirmed worker Chat address as `orca_session_id:<id>` into `$workerChat`. Use the same handoff for design in its newly created worktree. Set `$taskTitle` and `$workerBrief` to the role's title and brief, then send it and check the delivery receipt.
+Copy the confirmed worker Chat address as `orca_session_id:<id>` into `$workerChat`. Use the same handoff for design in its newly created worktree. Set `$taskTitle` to the role's title. Save `$workerBrief` to a UTF-8 file and set `$workerBriefPath` to its path. Send it and check the delivery receipt.
 
 ```powershell
-orca orchestration send --to $workerChat --type handoff --subject $taskTitle --body $workerBrief --json
+orca orchestration send --to $workerChat --type handoff --subject $taskTitle --body-file $workerBriefPath --json
 ```
 
-Give the worker the coordinator's Chat address in the brief. Ask it to send its outcome, worktree and package folder, exact commit or reviewed head, affected paths, check commands and results, and any blockers or findings back to that chat. The designer reports the design revisions and approval state as they become available. For a worker reporting back, `$coordinatorChat` is the address from the brief and `$evidence` is the completion report.
+Give the worker the coordinator's Chat address in the brief. Ask it to send its outcome, worktree and package folder, exact commit or reviewed head, affected paths, check commands and results, and any blockers or findings back to that chat. The designer reports the design revisions and approval state as they become available. For a worker reporting back, `$coordinatorChat` is the address from the brief and `$evidencePath` is the path to the UTF-8 completion report.
 
 ```powershell
-orca orchestration send --to $coordinatorChat --subject "Evidence for $taskTitle" --body $evidence --json
+orca orchestration send --to $coordinatorChat --subject "Evidence for $taskTitle" --body-file $evidencePath --json
 ```
 
 Verify the send receipt and use the named worker chat for follow-up. These direct launches use Chat addresses and explicit evidence messages. Reserve dispatch IDs and `worker_done` for Orca-managed supervised tasks. [Orca CLI messaging guide](https://github.com/stablyai/orca/blob/main/skill-guides/orca-cli.md#messaging-agents)
