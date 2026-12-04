@@ -1,5 +1,6 @@
 ---
 import { alias, languages, profiles, resumeContent, type Locale } from '../content/resume';
+import ThemeControl from '../components/ThemeControl.astro';
 import '../styles/global.css';
 
 interface Props {
@@ -15,6 +16,16 @@ const copy = resumeContent[locale];
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script is:inline>
+      try {
+        const preference = localStorage.getItem('resume-theme');
+        if (preference === 'light' || preference === 'dark') {
+          document.documentElement.dataset.theme = preference;
+        }
+      } catch {
+        // CSS supplies the default when storage cannot be read.
+      }
+    </script>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>{copy.title}</title>
   </head>
@@ -32,6 +43,7 @@ const copy = resumeContent[locale];
             >{language.label}</a>
           ))}
         </nav>
+        <ThemeControl appearance={copy.appearance} light={copy.light} dark={copy.dark} />
       </header>
       <main>
         <section class="introduction" aria-label={copy.introduction.heading}>
