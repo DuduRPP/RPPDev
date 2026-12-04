@@ -40,4 +40,4 @@ Use [Orca launch arguments](docs/orca.md#select-an-agent-for-the-stage) for work
 
 Run the project’s relevant checks. Use the [CI guide](docs/ci.md) to add missing checks to the existing pipeline or establish one. Require successful checks and independent review of the proposed commit before marking a PR ready.
 
-When adopting this template, record the project's install and verification commands here.
+From `client/`, run `npm ci`, `npm run build`, and `npm test`.

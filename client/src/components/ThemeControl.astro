@@ -1,0 +1,52 @@
+---
+interface Props {
+  appearance: string;
+  light: string;
+  dark: string;
+}
+
+const { appearance, light, dark } = Astro.props;
+---
+
+<fieldset class="appearance" id="resume-appearance" hidden>
+  <legend>{appearance}</legend>
+  <label><input type="radio" name="appearance" value="light" /> {light}</label>
+  <label><input type="radio" name="appearance" value="dark" checked /> {dark}</label>
+</fieldset>
+
+<script is:inline>
+  (() => {
+    const root = document.documentElement;
+    const control = document.getElementById('resume-appearance');
+    const radios = control.querySelectorAll('input');
+    const syncSelection = () => {
+      const theme = root.dataset.theme ?? 'dark';
+      for (const radio of radios) radio.checked = radio.value === theme;
+    };
+
+    control.addEventListener('change', (event) => {
+      root.dataset.theme = event.target.value;
+      try {
+        localStorage.setItem('resume-theme', root.dataset.theme);
+      } catch {
+        // The visible theme still works when storage is blocked.
+      }
+    });
+
+    syncSelection();
+    window.addEventListener('pageshow', (event) => {
+      if (event.persisted) {
+        try {
+          const preference = localStorage.getItem('resume-theme');
+          if (preference === 'light' || preference === 'dark') {
+            root.dataset.theme = preference;
+          }
+        } catch {
+          // Keep the restored page's theme when storage cannot be read.
+        }
+      }
+      syncSelection();
+    });
+    control.hidden = false;
+  })();
+</script>
