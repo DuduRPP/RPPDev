@@ -1,9 +1,9 @@
 import { expect, test } from '@playwright/test';
 
 const locales = [
-  { locale: 'en', path: '/', darkMode: 'Dark mode' },
-  { locale: 'ja', path: '/ja/', darkMode: 'ダークモード' },
-  { locale: 'pt-BR', path: '/pt-br/', darkMode: 'Modo escuro' },
+  { locale: 'en', path: '/', darkMode: 'Dark mode', pause: 'Pause avatar animation', play: 'Play avatar animation' },
+  { locale: 'ja', path: '/ja/', darkMode: 'ダークモード', pause: 'アバターのアニメーションを一時停止', play: 'アバターのアニメーションを再生' },
+  { locale: 'pt-BR', path: '/pt-br/', darkMode: 'Modo escuro', pause: 'Pausar animação do avatar', play: 'Reproduzir animação do avatar' },
 ] as const;
 
 const viewports = [
@@ -13,13 +13,13 @@ const viewports = [
 
 const themes = ['light', 'dark'] as const;
 
-for (const { locale, path, darkMode } of locales) {
+for (const { locale, path, darkMode, pause, play } of locales) {
   for (const viewport of viewports) {
     for (const theme of themes) {
       test(`${locale} introduction layout at ${viewport.width}px in ${theme} theme`, async ({ browser }) => {
         const context = await browser.newContext({
           viewport: { width: viewport.width, height: viewport.height },
-          reducedMotion: 'reduce',
+          reducedMotion: 'no-preference',
         });
         const page = await context.newPage();
 
@@ -31,6 +31,23 @@ for (const { locale, path, darkMode } of locales) {
         } else {
           await expect(themeButton).toHaveAttribute('aria-pressed', 'false');
         }
+
+        const toggle = page.locator('.avatar-toggle');
+        await expect(toggle).toBeVisible();
+        await expect(toggle).toHaveAccessibleName(pause);
+        await expect(toggle).toHaveText('');
+        const toggleBoxBefore = await toggle.boundingBox();
+        expect(toggleBoxBefore).not.toBeNull();
+        expect(Math.round(toggleBoxBefore!.width)).toBe(44);
+        expect(Math.round(toggleBoxBefore!.height)).toBe(44);
+
+        await toggle.focus();
+        await page.keyboard.press('Enter');
+        await expect(toggle).toHaveAccessibleName(play);
+        await expect(toggle).toBeFocused();
+        await page.keyboard.press('Space');
+        await expect(toggle).toHaveAccessibleName(pause);
+        await expect(toggle).toBeFocused();
 
         const metrics = await page.evaluate(() => {
           const intro = document.querySelector('section.introduction');
