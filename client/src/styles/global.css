@@ -197,6 +197,7 @@ p {
   max-inline-size: none;
   color: var(--text);
   text-align: justify;
+  text-justify: inter-character;
   text-wrap: pretty;
   hyphens: auto;
 }
@@ -204,6 +205,7 @@ p {
 .resume-row-content > p,
 .entry-details li {
   text-align: justify;
+  text-justify: inter-character;
   text-wrap: pretty;
   hyphens: auto;
 }
