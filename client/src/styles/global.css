@@ -197,12 +197,14 @@ p {
   max-inline-size: none;
   color: var(--text);
   text-align: justify;
+  text-wrap: pretty;
   hyphens: auto;
 }
 
-.resume-row-content p,
+.resume-row-content > p,
 .entry-details li {
   text-align: justify;
+  text-wrap: pretty;
   hyphens: auto;
 }
 

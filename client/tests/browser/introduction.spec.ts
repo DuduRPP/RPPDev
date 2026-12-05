@@ -100,6 +100,20 @@ for (const { locale, path, darkMode, pause, play } of locales) {
           expect(metrics.avatarRect.right).toBeLessThanOrEqual(metrics.titleRect.left + 1);
         }
 
+        const alignment = await page.evaluate(() => {
+          const about = getComputedStyle(document.querySelector('.introduction-about')!).textAlign;
+          const prose = Array.from(document.querySelectorAll('.resume-row-content > p, .entry-details li')).map(
+            el => getComputedStyle(el).textAlign,
+          );
+          const natural = Array.from(
+            document.querySelectorAll('h1, .introduction-subtitle, h2, h3, .entry-role'),
+          ).map(el => getComputedStyle(el).textAlign);
+          return { about, prose, natural };
+        });
+        expect(alignment.about).toBe('justify');
+        expect(alignment.prose.every(a => a === 'justify')).toBe(true);
+        expect(alignment.natural.every(a => a !== 'justify')).toBe(true);
+
         await context.close();
       });
     }
