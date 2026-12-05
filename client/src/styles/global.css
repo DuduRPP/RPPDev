@@ -208,6 +208,13 @@ p {
   hyphens: auto;
 }
 
+@media not (min-width: 30rem) {
+  :root:is(:lang(en), :lang(pt-BR)) :is(.introduction-about, .resume-row-content > p, .entry-details li) {
+    text-align: start;
+    hyphens: none;
+  }
+}
+
 .resume-row {
   display: grid;
   gap: 0.5rem;

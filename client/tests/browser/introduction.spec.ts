@@ -110,8 +110,9 @@ for (const { locale, path, darkMode, pause, play } of locales) {
           ).map(el => getComputedStyle(el).textAlign);
           return { about, prose, natural };
         });
-        expect(alignment.about).toBe('justify');
-        expect(alignment.prose.every(a => a === 'justify')).toBe(true);
+        const expectedProseAlign = viewport.width < 480 && locale !== 'ja' ? 'start' : 'justify';
+        expect(alignment.about).toBe(expectedProseAlign);
+        expect(alignment.prose.every(a => a === expectedProseAlign)).toBe(true);
         expect(alignment.natural.every(a => a !== 'justify')).toBe(true);
 
         await context.close();
