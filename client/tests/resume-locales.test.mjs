@@ -17,7 +17,8 @@ const pages = [
     language: 'Language',
     current: 'Current language',
     intro: 'Introduction',
-    introBody: 'I’m a software engineer with over one year of experience, based in Brazil. At SiDi, I develop data synchronization features for Windows and investigate performance issues. My focus is backend engineering and high-performance distributed systems. I’m also studying AI engineering, including how to evaluate AI applications.',
+    introSubtitle: 'Software Engineer, based in Brazil 🇧🇷',
+    introBody: 'I have over one year of software development experience. At SiDi, I develop Windows data synchronization features and investigate performance issues. I focus on backend engineering and high-performance distributed systems, and study AI engineering, including how to evaluate AI applications.',
     links: 'Links',
     experienceHeading: 'Professional Experience',
     experienceEntries: [
@@ -54,7 +55,8 @@ const pages = [
     language: '言語',
     current: '現在の言語',
     intro: '自己紹介',
-    introBody: 'ブラジルを拠点とするソフトウェアエンジニアです。ソフトウェア開発の実務経験は1年を超えています。SiDiでは、Windows向けのデータ同期機能を開発し、パフォーマンス上の問題を調査しています。関心の中心はバックエンド開発と高性能な分散システムです。AIアプリケーションの評価など、AIエンジニアリングについても学んでいます。',
+    introSubtitle: 'ブラジルを拠点とするソフトウェアエンジニア 🇧🇷',
+    introBody: 'ソフトウェア開発の実務経験は1年を超えています。SiDiでは、Windows向けのデータ同期機能を開発し、パフォーマンス上の問題を調査しています。バックエンド開発と高性能な分散システムに関心があり、AIアプリケーションの評価を含むAIエンジニアリングも学んでいます。',
     links: 'リンク',
     experienceHeading: '職務経験',
     experienceEntries: [
@@ -91,7 +93,8 @@ const pages = [
     language: 'Idioma',
     current: 'Idioma atual',
     intro: 'Apresentação',
-    introBody: 'Sou engenheiro de software com mais de um ano de experiência e moro no Brasil. No SiDi, desenvolvo recursos de sincronização de dados para Windows e investigo problemas de desempenho. Meu foco é engenharia de back-end e sistemas distribuídos de alto desempenho. Também estudo engenharia de IA, incluindo a avaliação de aplicações de IA.',
+    introSubtitle: 'Engenheiro de software, com base no Brasil 🇧🇷',
+    introBody: 'Tenho mais de um ano de experiência em desenvolvimento de software. No SiDi, desenvolvo recursos de sincronização de dados para Windows e investigo problemas de desempenho. Meu foco é engenharia de back-end e sistemas distribuídos de alto desempenho. Também estudo engenharia de IA, incluindo a avaliação de aplicações.',
     links: 'Links',
     experienceHeading: 'Experiência profissional',
     experienceEntries: [
@@ -142,7 +145,18 @@ for (const page of pages) {
     const sections = main.children('section').toArray().map(el => $(el));
     assert.equal(sections.length, 6);
     assert.equal(sections[0].attr('aria-label'), page.intro);
-    assert.equal(normalizeText(sections[0].find('p').text()), page.introBody);
+    const introHeader = sections[0].children('.introduction-header');
+    assert.equal(introHeader.length, 1);
+    const titleBlock = introHeader.children('.introduction-title');
+    assert.equal(titleBlock.length, 1);
+    assert.deepEqual(
+      titleBlock.children().toArray().map(el => el.tagName),
+      ['h1', 'p'],
+    );
+    assert.equal(normalizeText(titleBlock.children('p').text()), page.introSubtitle);
+    const aboutParagraphs = sections[0].children('p');
+    assert.equal(aboutParagraphs.length, 1);
+    assert.equal(normalizeText(aboutParagraphs.text()), page.introBody);
 
     assert.deepEqual(sections.slice(1).map(sec => normalizeText(sec.children('h2').text())), [
       page.links,

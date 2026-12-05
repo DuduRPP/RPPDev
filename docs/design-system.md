@@ -20,3 +20,12 @@ Proposed for [résumé profile architecture revision 1](resume-profile-architect
 - Keep the display name at the existing 2.5rem to 4rem Georgia scale. Let longer names wrap at spaces. Keep the avatar at 64px and reserve its dimensions.
 - Put organization names in semibold 1rem headings. Use the existing body measure and secondary color for the role or program and details. Leave 1rem between entries. Keep the section rule as the main divider.
 - Render organization names as text. When using an approved logo, preserve its aspect ratio, brand clear space and official colors. Remove the image and its space when unavailable. Use the existing 48rem label-column breakpoint and allow entry headers to wrap.
+
+## Résumé introduction
+
+Added for [résumé introduction architecture revision 1](resume-subtitle-architecture.md).
+
+- Group the display name and a `1rem` system-sans subtitle in `var(--secondary)` with `0.25rem` top spacing inside `.introduction-title`, allowing the title block to shrink and wrap naturally beside the avatar at `36rem` and above.
+- Remove the `65ch` measure cap only on `.introduction-about` so the introduction paragraph aligns with the full résumé content width below `.introduction-header`.
+- Center a `44 × 44 CSS px` (`2.75rem`) native icon button (`.avatar-toggle`) below the avatar with `16 CSS px` (`1rem`) decorative inline play/pause icons and a changing localized `aria-label` (no `aria-pressed` or visible text).
+- Justify prose in `.introduction-about`, `.resume-row-content > p`, and `.entry-details li` with `hyphens: auto` for English and pt-BR at `30rem` and above (aligning to `start` below `30rem`), and keep native Japanese justification at all widths. Keep natural alignment for headings, subtitle, role labels, standalone links, badge text, and controls.

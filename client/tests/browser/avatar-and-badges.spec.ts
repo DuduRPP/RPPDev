@@ -18,19 +18,19 @@ test.describe('coding avatar and motion controls', () => {
     }).toPass();
 
     await expect(toggle).toBeVisible();
-    await expect(toggle).toHaveText('Pause avatar animation');
-    await expect(toggle).toHaveAttribute('aria-pressed', 'false');
+    await expect(toggle).toHaveAccessibleName('Pause avatar animation');
+    await expect(toggle).not.toHaveAttribute('aria-pressed', /.*/);
 
     await toggle.focus();
     await page.keyboard.press('Enter');
     await expect(avatar).toHaveAttribute('src', /\/images\/coding-avatar\.png$/);
-    await expect(toggle).toHaveText('Play avatar animation');
-    await expect(toggle).toHaveAttribute('aria-pressed', 'true');
+    await expect(toggle).toHaveAccessibleName('Play avatar animation');
+    await expect(toggle).not.toHaveAttribute('aria-pressed', /.*/);
 
     await page.keyboard.press('Space');
     await expect(avatar).toHaveAttribute('src', /\/images\/coding-avatar\.gif$/);
-    await expect(toggle).toHaveText('Pause avatar animation');
-    await expect(toggle).toHaveAttribute('aria-pressed', 'false');
+    await expect(toggle).toHaveAccessibleName('Pause avatar animation');
+    await expect(toggle).not.toHaveAttribute('aria-pressed', /.*/);
   });
 
   test('renders the poster without requesting the GIF when reduced motion is active', async ({ browser }) => {

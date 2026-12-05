@@ -40,16 +40,26 @@ const certifications = [
           type="button"
           class="avatar-toggle"
           hidden
-          aria-pressed="false"
+          aria-label={copy.pauseAvatar}
+          data-state="playing"
           data-pause-label={copy.pauseAvatar}
           data-play-label={copy.playAvatar}
         >
-          {copy.pauseAvatar}
+          <svg class="icon-pause" viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true">
+            <rect x="3" y="2.5" width="3.5" height="11" rx="0.75" />
+            <rect x="9.5" y="2.5" width="3.5" height="11" rx="0.75" />
+          </svg>
+          <svg class="icon-play" viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true">
+            <path d="M4.25 2.75a.75.75 0 0 1 1.14-.64l8 5.25a.75.75 0 0 1 0 1.28l-8 5.25A.75.75 0 0 1 4.25 13.25V2.75Z" />
+          </svg>
         </button>
       </div>
-      <h1>{displayName}</h1>
+      <div class="introduction-title">
+        <h1>{displayName}</h1>
+        <p class="introduction-subtitle">{copy.introduction.subtitle}</p>
+      </div>
     </div>
-    <p>{copy.introduction.body}</p>
+    <p class="introduction-about">{copy.introduction.body}</p>
   </section>
 
   <section class="resume-row">
@@ -130,8 +140,8 @@ const certifications = [
     let gifFailed = false;
 
     const updateButton = (playing: boolean) => {
-      toggle.setAttribute('aria-pressed', String(!playing));
-      toggle.textContent = playing ? pauseLabel : playLabel;
+      toggle.dataset.state = playing ? 'playing' : 'paused';
+      toggle.setAttribute('aria-label', playing ? pauseLabel : playLabel);
     };
 
     const showPoster = () => {
@@ -172,7 +182,7 @@ const certifications = [
     motionQuery.addEventListener('change', syncMotion);
 
     toggle.addEventListener('click', () => {
-      if (toggle.getAttribute('aria-pressed') === 'true') {
+      if (toggle.dataset.state === 'paused') {
         userPaused = false;
         showGif(true);
       } else {
