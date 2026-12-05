@@ -70,7 +70,7 @@ type Resume = {
 export const resumeContent: Record<Locale, Resume> = {
   en: {
     title: `${displayName} | Résumé`,
-    description: `Résumé of ${displayName}, a software development intern at SiDi and a Computer Engineering undergraduate at Unicamp.`,
+    description: `${displayName} is a software engineer based in Brazil with over one year of experience and works as a software development intern at SiDi.`,
     currentLanguage: 'Current language',
     darkMode: 'Dark mode',
     certifications: 'Certifications',
@@ -81,7 +81,7 @@ export const resumeContent: Record<Locale, Resume> = {
     dark: 'Dark',
     introduction: {
       heading: 'Introduction',
-      body: 'I develop data synchronization features for Windows at SiDi, working on a Chromium-based application in C++ and a WinUI 3 plugin in C#.',
+      body: 'I’m a software engineer with over one year of experience, based in Brazil. At SiDi, I develop data synchronization features for Windows and investigate performance issues. My focus is backend engineering and high-performance distributed systems. I’m also studying AI engineering, including how to evaluate AI applications.',
     },
     links: 'Links',
     organizations: {
@@ -95,8 +95,9 @@ export const resumeContent: Record<Locale, Resume> = {
           organization: 'sidi',
           role: 'Software Development Intern',
           details: [
-            'Built features that sync data between Windows applications and other desktop and mobile devices. Optimized SQL queries, wrote unit and integration tests, and investigated performance issues and crashes.',
-            'Built interfaces and wrote unit tests for an internal Windows tool that tests network devices, using C#, .NET and WinUI 2.',
+            'For Samsung, I develop features that sync data across Windows PCs and mobile devices through Samsung’s cloud. The Chromium-based Windows app uses C++ and a C# plugin built with WinUI 3 and has over 100,000 monthly active users. I optimized SQL queries, wrote unit and integration tests, and investigated performance issues and crashes.',
+            'For Samsung’s internal network device testing tool, I built Windows interfaces with C#, .NET, UWP and WinUI 2, wrote unit tests and fixed bugs. I also helped the team review potential issues flagged by AI-assisted code analysis.',
+            'For Samsung notebook projects, I documented and provided technical support during early work on embedded controllers, Windows drivers in C++ and UEFI firmware.',
           ],
         },
       ],
@@ -108,6 +109,7 @@ export const resumeContent: Record<Locale, Resume> = {
           organization: 'unicamp',
           role: 'Computer Engineering, Computer Systems track (in progress)',
           details: [
+            'Expected graduation in August 2027. My coursework includes operating systems, distributed systems, parallel computing and machine learning.',
             'Earned the Certificate of Studies in Software Engineering from Unicamp’s Institute of Computing.',
           ],
         },
@@ -115,10 +117,10 @@ export const resumeContent: Record<Locale, Resume> = {
     },
     projects: {
       heading: 'Projects',
-      prefix: 'I’m building ',
+      prefix: 'I’ve built backend APIs with Django and Spring Boot. I’m building ',
       linkLabel: 'Shamu',
       linkUrl: 'https://github.com/DuduRPP/shamu',
-      suffix: ', a GitHub template for planning features, approving designs and reviewing pull requests with Orca and coding agents. I’ve also built backend APIs with Django and Spring Boot.',
+      suffix: ', a GitHub template for planning features, approving designs and reviewing pull requests with Orca and coding agents.',
     },
     skills: {
       heading: 'Skills',
@@ -127,7 +129,7 @@ export const resumeContent: Record<Locale, Resume> = {
   },
   ja: {
     title: `${displayName} | 経歴`,
-    description: `${displayName}の経歴。SiDiでソフトウェア開発インターンとして勤務し、カンピーナス州立大学でコンピュータ工学を専攻しています。`,
+    description: `${displayName}はブラジルを拠点とするソフトウェアエンジニアです。1年を超える実務経験があり、SiDiでソフトウェア開発インターンとして働いています。`,
     currentLanguage: '現在の言語',
     darkMode: 'ダークモード',
     certifications: '認定資格',
@@ -138,7 +140,7 @@ export const resumeContent: Record<Locale, Resume> = {
     dark: 'ダーク',
     introduction: {
       heading: '自己紹介',
-      body: 'SiDiでWindows向けのデータ同期機能を開発しています。C++で実装されたChromiumベースのアプリと、C#とWinUI 3を使ったプラグインを担当しています。',
+      body: 'ブラジルを拠点とするソフトウェアエンジニアです。ソフトウェア開発の実務経験は1年を超えています。SiDiでは、Windows向けのデータ同期機能を開発し、パフォーマンス上の問題を調査しています。関心の中心はバックエンド開発と高性能な分散システムです。AIアプリケーションの評価など、AIエンジニアリングについても学んでいます。',
     },
     links: 'リンク',
     organizations: {
@@ -152,8 +154,9 @@ export const resumeContent: Record<Locale, Resume> = {
           organization: 'sidi',
           role: 'ソフトウェア開発インターン',
           details: [
-            'Windowsアプリと他のPCやモバイル端末との間でデータを同期する機能を開発しました。SQLクエリの最適化、単体・結合テストの作成、性能上の問題やクラッシュの調査も行いました。',
-            'ネットワーク機器をテストする社内向けWindowsツールで、C#、.NET、WinUI 2を使って画面を実装し、単体テストを作成しました。',
+            'Samsung向けに、同社のクラウドを介してWindows PCとモバイル端末の間でデータを同期する機能を開発しています。このChromiumベースのWindowsアプリはC++とWinUI 3を使ったC#プラグインで構成され、月間アクティブユーザー数は10万人を超えています。SQLクエリの最適化、単体テストと結合テストの作成、パフォーマンス上の問題やクラッシュの調査を行いました。',
+            'Samsungの社内向けネットワーク機器テストツールで、C#、.NET、UWP、WinUI 2を使ってWindows向けの画面を実装し、単体テストの作成と不具合の修正を行いました。また、AIを用いたコード分析で見つかった潜在的な問題をチームで検討しました。',
+            'SamsungのノートPC向けプロジェクトでは、組み込みコントローラー、C++で実装されたWindowsドライバー、UEFIファームウェアの開発初期に、技術資料の作成と技術支援を担当しました。',
           ],
         },
       ],
@@ -165,6 +168,7 @@ export const resumeContent: Record<Locale, Resume> = {
           organization: 'unicamp',
           role: 'コンピュータ工学専攻（コンピュータシステムコース、在学中）',
           details: [
+            '2027年8月卒業予定です。オペレーティングシステム、分散システム、並列計算、機械学習を学びました。',
             '同大学のコンピューティング研究所が発行するソフトウェア工学の履修証明書（Certificado de Estudos）を取得しました。',
           ],
         },
@@ -172,10 +176,10 @@ export const resumeContent: Record<Locale, Resume> = {
     },
     projects: {
       heading: 'プロジェクト',
-      prefix: 'Orcaとコーディングエージェントを使って機能の計画、設計の承認、プルリクエストのレビューを進めるためのGitHubテンプレート「',
+      prefix: 'DjangoとSpring BootでバックエンドAPIを開発しました。現在は、Orcaとコーディングエージェントを使って機能の計画、設計の承認、プルリクエストのレビューを進めるためのGitHubテンプレート「',
       linkLabel: 'Shamu',
       linkUrl: 'https://github.com/DuduRPP/shamu',
-      suffix: '」を開発しています。DjangoとSpring BootでバックエンドAPIも開発しました。',
+      suffix: '」を開発しています。',
     },
     skills: {
       heading: 'スキル',
@@ -184,7 +188,7 @@ export const resumeContent: Record<Locale, Resume> = {
   },
   'pt-BR': {
     title: `${displayName} | Currículo`,
-    description: `Currículo de ${displayName}, estagiário de desenvolvimento de software no SiDi e graduando em Engenharia de Computação na Unicamp.`,
+    description: `${displayName} é engenheiro de software, mora no Brasil, tem mais de um ano de experiência e atua como estagiário de desenvolvimento de software no SiDi.`,
     currentLanguage: 'Idioma atual',
     darkMode: 'Modo escuro',
     certifications: 'Certificações',
@@ -195,7 +199,7 @@ export const resumeContent: Record<Locale, Resume> = {
     dark: 'Escuro',
     introduction: {
       heading: 'Apresentação',
-      body: 'Desenvolvo recursos de sincronização de dados para Windows no SiDi. Trabalho com um aplicativo baseado em Chromium, em C++, e com um plug-in em C# que usa WinUI 3.',
+      body: 'Sou engenheiro de software com mais de um ano de experiência e moro no Brasil. No SiDi, desenvolvo recursos de sincronização de dados para Windows e investigo problemas de desempenho. Meu foco é engenharia de back-end e sistemas distribuídos de alto desempenho. Também estudo engenharia de IA, incluindo a avaliação de aplicações de IA.',
     },
     links: 'Links',
     organizations: {
@@ -209,8 +213,9 @@ export const resumeContent: Record<Locale, Resume> = {
           organization: 'sidi',
           role: 'Estagiário de desenvolvimento de software',
           details: [
-            'Desenvolvi recursos que sincronizam dados entre aplicativos Windows e outros computadores e dispositivos móveis. Otimizei consultas SQL, escrevi testes unitários e de integração e investiguei problemas de desempenho e falhas que encerravam o aplicativo.',
-            'Desenvolvi interfaces e escrevi testes unitários para uma ferramenta interna de teste de dispositivos de rede no Windows, usando C#, .NET e WinUI 2.',
+            'Para a Samsung, desenvolvo recursos que sincronizam dados entre computadores com Windows e dispositivos móveis pela nuvem da Samsung. O aplicativo para Windows é baseado em Chromium, usa C++ e um plug-in em C# com WinUI 3 e tem mais de 100 mil usuários ativos por mês. Otimizei consultas SQL, escrevi testes unitários e de integração e investiguei problemas de desempenho e falhas que encerravam o aplicativo.',
+            'Na ferramenta interna da Samsung para testes de dispositivos de rede, implementei interfaces para Windows com C#, .NET, UWP e WinUI 2, escrevi testes unitários e corrigi bugs. Também ajudei a equipe a avaliar possíveis problemas apontados por uma análise de código com auxílio de IA.',
+            'Nos projetos de notebooks da Samsung, elaborei documentação e dei suporte técnico nas etapas iniciais do trabalho com controladores embarcados, drivers para Windows em C++ e firmware UEFI.',
           ],
         },
       ],
@@ -222,6 +227,7 @@ export const resumeContent: Record<Locale, Resume> = {
           organization: 'unicamp',
           role: 'Engenharia de Computação, modalidade Sistemas de Computação (em andamento)',
           details: [
+            'Previsão de conclusão em agosto de 2027. Minha formação inclui sistemas operacionais, sistemas distribuídos, computação paralela e aprendizado de máquina.',
             'Obtive o Certificado de Estudos em Engenharia de Software pelo Instituto de Computação da Unicamp.',
           ],
         },
@@ -229,10 +235,10 @@ export const resumeContent: Record<Locale, Resume> = {
     },
     projects: {
       heading: 'Projetos',
-      prefix: 'Desenvolvo o ',
+      prefix: 'Desenvolvi APIs de back-end com Django e Spring Boot. Desenvolvo o ',
       linkLabel: 'Shamu',
       linkUrl: 'https://github.com/DuduRPP/shamu',
-      suffix: ', um template do GitHub para planejar funcionalidades, aprovar propostas de arquitetura e revisar pull requests com o Orca e agentes de programação. Também desenvolvi APIs back-end com Django e Spring Boot.',
+      suffix: ', um modelo de repositório no GitHub para planejar funcionalidades, aprovar projetos de arquitetura e revisar pull requests com o Orca e agentes de programação.',
     },
     skills: {
       heading: 'Competências',
