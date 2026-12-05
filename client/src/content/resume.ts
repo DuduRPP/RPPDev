@@ -58,6 +58,8 @@ type Resume = {
   appearance: string;
   light: string;
   dark: string;
+  pauseAvatar: string;
+  playAvatar: string;
   introduction: { heading: string; body: string };
   links: string;
   organizations: Record<OrganizationId, string>;
@@ -79,6 +81,8 @@ export const resumeContent: Record<Locale, Resume> = {
     appearance: 'Appearance',
     light: 'Light',
     dark: 'Dark',
+    pauseAvatar: 'Pause avatar animation',
+    playAvatar: 'Play avatar animation',
     introduction: {
       heading: 'Introduction',
       body: 'I’m a software engineer with over one year of experience, based in Brazil. At SiDi, I develop data synchronization features for Windows and investigate performance issues. My focus is backend engineering and high-performance distributed systems. I’m also studying AI engineering, including how to evaluate AI applications.',
@@ -138,6 +142,8 @@ export const resumeContent: Record<Locale, Resume> = {
     appearance: '表示テーマ',
     light: 'ライト',
     dark: 'ダーク',
+    pauseAvatar: 'アバターのアニメーションを一時停止',
+    playAvatar: 'アバターのアニメーションを再生',
     introduction: {
       heading: '自己紹介',
       body: 'ブラジルを拠点とするソフトウェアエンジニアです。ソフトウェア開発の実務経験は1年を超えています。SiDiでは、Windows向けのデータ同期機能を開発し、パフォーマンス上の問題を調査しています。関心の中心はバックエンド開発と高性能な分散システムです。AIアプリケーションの評価など、AIエンジニアリングについても学んでいます。',
@@ -197,6 +203,8 @@ export const resumeContent: Record<Locale, Resume> = {
     appearance: 'Aparência',
     light: 'Claro',
     dark: 'Escuro',
+    pauseAvatar: 'Pausar animação do avatar',
+    playAvatar: 'Reproduzir animação do avatar',
     introduction: {
       heading: 'Apresentação',
       body: 'Sou engenheiro de software com mais de um ano de experiência e moro no Brasil. No SiDi, desenvolvo recursos de sincronização de dados para Windows e investigo problemas de desempenho. Meu foco é engenharia de back-end e sistemas distribuídos de alto desempenho. Também estudo engenharia de IA, incluindo a avaliação de aplicações de IA.',

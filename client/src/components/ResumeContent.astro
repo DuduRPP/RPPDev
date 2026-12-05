@@ -26,7 +26,27 @@ const certifications = [
 <main>
   <section class="introduction" aria-label={copy.introduction.heading}>
     <div class="introduction-header">
-      <img class="avatar" src="/images/coding-avatar.png" alt="" width="64" height="64" />
+      <div class="avatar-frame">
+        <img
+          class="avatar"
+          src="/images/coding-avatar.png"
+          data-poster-src="/images/coding-avatar.png"
+          data-gif-src="/images/coding-avatar.gif"
+          alt=""
+          width="410"
+          height="338"
+        />
+        <button
+          type="button"
+          class="avatar-toggle"
+          hidden
+          aria-pressed="false"
+          data-pause-label={copy.pauseAvatar}
+          data-play-label={copy.playAvatar}
+        >
+          {copy.pauseAvatar}
+        </button>
+      </div>
       <h1>{displayName}</h1>
     </div>
     <p>{copy.introduction.body}</p>
@@ -95,3 +115,70 @@ const certifications = [
     </div>
   </section>
 </main>
+
+<script>
+  const avatar = document.querySelector<HTMLImageElement>('.avatar');
+  const toggle = document.querySelector<HTMLButtonElement>('.avatar-toggle');
+
+  if (avatar && toggle) {
+    const posterSrc = avatar.dataset.posterSrc || '/images/coding-avatar.png';
+    const gifSrc = avatar.dataset.gifSrc || '/images/coding-avatar.gif';
+    const pauseLabel = toggle.dataset.pauseLabel || 'Pause avatar animation';
+    const playLabel = toggle.dataset.playLabel || 'Play avatar animation';
+    const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let userPaused = false;
+    let gifFailed = false;
+
+    const updateButton = (playing: boolean) => {
+      toggle.setAttribute('aria-pressed', String(!playing));
+      toggle.textContent = playing ? pauseLabel : playLabel;
+    };
+
+    const showPoster = () => {
+      avatar.src = posterSrc;
+      updateButton(false);
+    };
+
+    const showGif = (restart = false) => {
+      if (gifFailed) {
+        showPoster();
+        return;
+      }
+      if (restart) {
+        avatar.src = '';
+      }
+      avatar.src = gifSrc;
+      updateButton(true);
+    };
+
+    avatar.addEventListener('error', () => {
+      if (avatar.getAttribute('src') !== posterSrc) {
+        gifFailed = true;
+        showPoster();
+      }
+    });
+
+    const syncMotion = () => {
+      if (motionQuery.matches || userPaused) {
+        showPoster();
+      } else {
+        showGif();
+      }
+    };
+
+    toggle.hidden = false;
+    syncMotion();
+
+    motionQuery.addEventListener('change', syncMotion);
+
+    toggle.addEventListener('click', () => {
+      if (toggle.getAttribute('aria-pressed') === 'true') {
+        userPaused = false;
+        showGif(true);
+      } else {
+        userPaused = true;
+        showPoster();
+      }
+    });
+  }
+</script>
