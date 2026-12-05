@@ -12,9 +12,11 @@ description: Design a settled feature in its Orca worktree. Write separate archi
 
 For UI work, inspect the [visual references](../../../docs/frontend-workflow.md#visual-references) in the feature worktree and reconcile them with the confirmed preferences. Use the [frontend design steps](../../../docs/frontend-workflow.md#before-design-approval) when the pack is in scope for the affected package. Follow the [shared UI/UX design guide workflow](../../../docs/frontend-workflow.md#shared-uiux-design-guide) and link the guide or proposed changes in the architecture. Map relevant rendered states into the test specification.
 
+For a new screen or material redesign, follow the [reference, design system, and Paper workflow](../../../docs/frontend-workflow.md#visual-references). Complete and verify the Paper artboards before requesting design approval. With a scoped brief, use the Paper and brief approval described in that workflow.
+
 ## Write the two documents
 
-Apply the [documentation scope](../../../docs/workflow.md#choose-the-documentation-scope) first. For routine work return a scoped brief with verification and skip the document and approval steps below. For detailed work write both plans under the assigned `docs/features/<slice-slug>/` folder.
+Apply the [documentation scope](../../../docs/workflow.md#choose-the-documentation-scope) first. For routine work return a scoped brief with verification and skip the two-document approval steps below. Record any Paper approval required by the frontend workflow. For detailed work write both plans under the assigned `docs/features/<slice-slug>/` folder.
 
 1. Use the [architecture template](../../../templates/architecture.md) or the project’s equivalent. Start with a [Mermaid diagram and code map](references/diagrams.md) showing how a reviewable behavior crosses named code boundaries. Give flowchart roles consistent colors and readable labels. Use short bullets for responsibilities, contracts, constraints, and trade-offs. Show app-wide effects separately and update shared architecture when its contracts or boundaries change and you own those files.
 2. Design boundaries around behavior with distinct responsibilities or reasons to change. Keep UI composition, local interaction state, domain rules, and external access where they naturally belong. Reuse existing seams. Extract an interface when it makes useful behavior easier to change or verify. Consult [Pocock's design skill](../codebase-design/SKILL.md) when boundaries are hard to choose.

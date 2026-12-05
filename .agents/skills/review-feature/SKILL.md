@@ -16,6 +16,8 @@ Use the Spec and Standards checks in [Pocock’s code-review skill](references/p
 
 For UI work, compare the changed screens with the approved direction, including the chosen reference traits and shared UI/UX conventions. Verify that approved changes to shared conventions are reflected in the guide and code. Check the browser evidence against the reviewed head. When the pack was used, check the [frontend handoff](../../../docs/frontend-workflow.md#review-and-handoff) and focus follow-up on gaps and changed behavior.
 
+If the feature required a Paper prototype, compare the implemented screen and relevant states against the approved artboards and design guide.
+
 Report each blocking finding with the file and line, the affected requirement or constraint, and what can go wrong. Report the reviewed head, the evidence checked, and any remaining gaps. Use the [writing skill](../unslop/SKILL.md) while preserving the evidence.
 
 Send the findings back to the feature coordinator with the Orca worker receipt. The coordinator routes corrections to the implementer and requests a fresh review for the new head.

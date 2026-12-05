@@ -17,6 +17,8 @@ When detailed work receives approval of both current plans, immediately resume r
 
 Install the frontend pack on request using the [pack install guide](docs/install-frontend-skills.md). For UI work with the pack in scope, run the [frontend workflow](docs/frontend-workflow.md) as part of the feature. Honor requests to limit the skills or scope.
 
+For a new screen or material redesign, use the [reference, design system, and Paper workflow](docs/frontend-workflow.md) before implementation.
+
 ## Working agreements
 
 - For code changes, use the local [Deslop skill](.agents/skills/deslop/SKILL.md) during implementation and the [Thermo-Nuclear review skill](.agents/skills/thermo-nuclear-code-quality-review/SKILL.md) during independent review. For a planned frontend JavaScript or TypeScript lint migration, use [Cloudflare's Oxlint migration skill](.agents/skills/migrate-oxlint-config/SKILL.md).
