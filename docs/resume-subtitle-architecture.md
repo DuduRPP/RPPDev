@@ -1,6 +1,6 @@
 # Résumé introduction architecture
 
-[Issue #18](https://github.com/DuduRPP/RPPDev/issues/18) · Requirements revision 2 · Architecture revision 2 · [Test specification revision 2](resume-subtitle-tests.md)
+[Issue #18](https://github.com/DuduRPP/RPPDev/issues/18) · Requirements revision 3 · Architecture revision 3 · [Test specification revision 3](resume-subtitle-tests.md)
 
 Base is `a7a8b80ccc133295533d4be0aed4a190a208bea2`, the PR #17 merge on main.
 
@@ -35,7 +35,7 @@ Use the serif name and left alignment from the [sample résumé](../client/asset
 
 ## Prose and avatar control
 
-- Justify About, Projects and Skills paragraphs and Experience and Education detail bullets. Use natural final-line alignment and the existing 1.65 line height and section measures. Allow language-aware automatic hyphenation for English and pt-BR where the browser supports it. Let Japanese use the browser's native justification and line breaking. Preserve natural alignment for the title and subtitle, section and entry headings, role and program labels, standalone links, badge text and controls. Inspect actual word spacing and Japanese punctuation in the browser.
+- Justify About, Projects and Skills paragraphs and Experience and Education detail bullets. Below 30rem, align English and pt-BR prose to the start. Keep Japanese prose justified at every width. The maintainer selected this exception after Chromium measurements showed that tighter margins and 15px type still left conspicuous English word gaps on phones. Use natural final-line alignment and the existing 1.65 line height and section measures. Allow language-aware automatic hyphenation for English and pt-BR where the browser supports it. Let Japanese use the browser's native justification and line breaking. Preserve natural alignment for the title and subtitle, section and entry headings, role and program labels, standalone links, badge text and controls. Inspect actual word spacing and Japanese punctuation in the browser.
 - Center a 44 × 44 CSS px native button below the image using the existing 0.5rem gap in the avatar frame. Reuse the theme border, text and focus styles. Use 16 CSS px decorative inline play and pause icons, hidden from assistive technology. Show pause during GIF playback and play in the poster state. Accessible action names reuse the existing English, pt-BR and Japanese strings. Set the accessible name and icon state together through the existing motion update path.
 - Use a native action button with a changing accessible name. Track playback state for icon rendering and event handling without the pressed-state ARIA pattern, which expects a stable name. Keep the same button node and focus through changes. Preserve the no-script hidden control, reduced-motion poster on initialization and preference changes, manual playback, GIF error fallback and existing avatar dimensions.
 - Keep the name position independent of the locale and available action. At a fixed viewport the image and button share a center line, and every locale uses the same button box. Retain the original phone and desktop arrangement and verify the intervening breakpoints.
