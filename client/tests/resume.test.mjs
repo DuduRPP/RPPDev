@@ -3,6 +3,8 @@ import { readFile } from 'node:fs/promises';
 import { test } from 'node:test';
 import { load } from 'cheerio';
 
+const base = (process.env.ASTRO_BASE_PATH ?? '').replace(/\/$/, '');
+
 const pages = [
   {
     file: 'index.html',
@@ -60,7 +62,7 @@ for (const page of pages) {
     const $ = await readPage();
     assert.equal($('meta[charset]').attr('charset'), 'utf-8');
     assert.equal($('head meta[name="description"]').attr('content'), page.description);
-    assert.equal($('link[rel="icon"]').attr('href'), '/favicon.svg');
+    assert.equal($('link[rel="icon"]').attr('href'), `${base}/favicon.svg`);
     assert.equal($('link[rel="canonical"], link[rel="alternate"][hreflang]').length, 0);
   });
 
@@ -85,13 +87,15 @@ for (const page of pages) {
     ]);
 
     const avatar = $('main > section').first().find('img');
+    assert.equal(avatar.attr('data-poster-src'), `${base}/images/coding-avatar.png`);
+    assert.equal(avatar.attr('data-gif-src'), `${base}/images/coding-avatar.gif`);
     const badgeImages = skills.find('a img').toArray();
     assert.deepEqual([avatar.get(0), ...badgeImages].map(image => {
       assert.ok(image, 'Missing decorative image');
       return ['src', 'alt', 'width', 'height'].map(attribute => $(image).attr(attribute));
     }), [
-      ['/images/coding-avatar.png', '', '410', '338'],
-      ...badges.map(([, slug]) => [`/images/${slug}.png`, '', '48', '48']),
+      [`${base}/images/coding-avatar.png`, '', '410', '338'],
+      ...badges.map(([, slug]) => [`${base}/images/${slug}.png`, '', '48', '48']),
     ]);
   });
 
