@@ -26,7 +26,7 @@ flowchart LR
 
 ## Visual direction
 
-Use the [sample résumé](../client/assets/resume-sample.png) for the serif name, thin rules and aligned editorial rows. Put work ahead of education. Keep the current colors, 16px body text, 65ch measure and 48rem breakpoint. Wrap the name at spaces. Below the breakpoint, stack section labels above their contents. Entry headers may wrap independently of their artwork. The focused UI/UX Pro Max search supported shrinkable text columns and wrapping long tokens. Apply the entry conventions in the [UI/UX guide](design-system.md).
+Use the [sample résumé](../../../client/assets/resume-sample.png) for the serif name, thin rules and aligned editorial rows. Put work ahead of education. Keep the current colors, 16px body text, 65ch measure and 48rem breakpoint. Wrap the name at spaces. Below the breakpoint, stack section labels above their contents. Entry headers may wrap independently of their artwork. The focused UI/UX Pro Max search supported shrinkable text columns and wrapping long tokens. Apply the entry conventions in the [UI/UX guide](../../design-system.md).
 
 ## Avatar
 

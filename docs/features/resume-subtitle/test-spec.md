@@ -1,6 +1,6 @@
 # Résumé introduction test specification
 
-[Issue #18](https://github.com/DuduRPP/RPPDev/issues/18) · Requirements revision 3 · Test specification revision 3 · [Architecture revision 3](resume-subtitle-architecture.md)
+[Issue #18](https://github.com/DuduRPP/RPPDev/issues/18) · Requirements revision 3 · Test specification revision 3 · [Architecture revision 3](architecture.md)
 
 | Criterion | Setup and action | Expected outcome | Owner |
 | --- | --- | --- | --- |

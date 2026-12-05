@@ -1,6 +1,6 @@
 # Résumé redesign test specification
 
-Test specification revision 2 for [requirements revision 1](https://github.com/DuduRPP/RPPDev/issues/3) and [architecture revision 2](cloud-resume-architecture.md). Use the [approved-copy candidate](resume-redesign-copy.md) as the expected text.
+Test specification revision 2 for [requirements revision 1](https://github.com/DuduRPP/RPPDev/issues/3) and [architecture revision 2](architecture.md). Use the [approved-copy candidate](../../resume-redesign-copy.md) as the expected text.
 
 | Criterion | Setup and action | Expected result | Owner |
 | --- | --- | --- | --- |
@@ -27,4 +27,4 @@ Independent browser checks use local scratch routes or scratch previews and stub
 
 From `client/`, run `npm ci`, `npm run build` and `npm test`; use `npm.cmd` where the Windows shell blocks the script shim. Preview the built output with `npm run preview`. Review screen reader names and states where available and record coverage and gaps. Run Impeccable polish and Web Design Guidelines on the combined preview before the browser matrix. Preserve browser versions, dimensions, locales, theme states and actual history cache results in the receipt.
 
-The existing [client workflow](../.github/workflows/client.yml) runs install, build and tests on the PR. Confirm success on the proposed head along with other required repository checks. No pipeline edits are planned. Pin the reviewer to that exact commit and verify all blocking findings on the final head before marking the PR ready.
+The existing [client workflow](../../../.github/workflows/client.yml) runs install, build and tests on the PR. Confirm success on the proposed head along with other required repository checks. No pipeline edits are planned. Pin the reviewer to that exact commit and verify all blocking findings on the final head before marking the PR ready.

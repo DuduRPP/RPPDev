@@ -67,7 +67,7 @@ The table tracks the steps against this repository. [Official AWS challenge](htt
 ## Project docs
 
 - [Client README and image provenance](client/README.md)
-- [Frontend architecture](docs/cloud-resume-architecture.md), [UI/UX guide](docs/design-system.md), and [test specification](docs/cloud-resume-tests.md)
+- [Frontend architecture](docs/features/cloud-resume/architecture.md), [UI/UX guide](docs/design-system.md), and [test specification](docs/features/cloud-resume/test-spec.md)
 - [Contributor workflow](docs/workflow.md) and [CI guide](docs/ci.md)
 
 ## License
