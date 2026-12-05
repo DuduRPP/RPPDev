@@ -18,6 +18,8 @@ Read the relevant glossary and ADRs. For Shamu feature work, check the recorded 
 - For UI work with the pack in scope, follow the [frontend implementation steps](../../../docs/frontend-workflow.md#after-design-approval) after the approved behavior is working. When working without the pack's browser pass, run the planned scenarios and capture useful screenshots with the project's runner, Orca, or the coding agent's browser. Record the observed results.
 - Follow the [commit convention](../../../docs/progress.md#commit-as-work-progresses) after each verified slice or review fix. Record the focused expected failure and passing result as each red–green step completes. Return a compact receipt with the commit SHA, criteria, checks, and pending evidence. Surface a specific choice if approved behavior or the test boundary needs a material change.
 
+Before committing a code slice, apply [Deslop](../deslop/SKILL.md) to the slice diff. Preserve required validation, error handling, and public behavior. Re-run affected tests after cleanup.
+
 ## Bundled upstream references
 
 - The TDD skill and the test and mock guides are from Matt Pocock's skills v1.3.2. [Pinned source](https://github.com/mattpocock/skills/tree/d1478fcb140db0b93c0c8df17bcfd311844749d0/skills/engineering/tdd) · [License](references/pocock/LICENSE)
