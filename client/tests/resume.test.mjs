@@ -6,21 +6,21 @@ import { load } from 'cheerio';
 const pages = [
   {
     file: 'index.html',
-    description: 'Résumé of Eduardo Rambauske, a software development intern at SiDi and a Computer Engineering undergraduate at Unicamp.',
+    description: 'Eduardo Rambauske is a software engineer based in Brazil with over one year of experience and works as a software development intern at SiDi.',
     theme: 'Dark mode',
     certifications: 'Certifications',
     issuer: 'Issuer information',
   },
   {
     file: 'ja/index.html',
-    description: 'Eduardo Rambauskeの経歴。SiDiでソフトウェア開発インターンとして勤務し、カンピーナス州立大学でコンピュータ工学を専攻しています。',
+    description: 'Eduardo Rambauskeはブラジルを拠点とするソフトウェアエンジニアです。1年を超える実務経験があり、SiDiでソフトウェア開発インターンとして働いています。',
     theme: 'ダークモード',
     certifications: '認定資格',
     issuer: '発行元の情報',
   },
   {
     file: 'pt-br/index.html',
-    description: 'Currículo de Eduardo Rambauske, estagiário de desenvolvimento de software no SiDi e graduando em Engenharia de Computação na Unicamp.',
+    description: 'Eduardo Rambauske é engenheiro de software, mora no Brasil, tem mais de um ano de experiência e atua como estagiário de desenvolvimento de software no SiDi.',
     theme: 'Modo escuro',
     certifications: 'Certificações',
     issuer: 'Informações do emissor',
@@ -44,10 +44,13 @@ function readPngDimensions(buffer) {
   };
 }
 
-test('ships the approved 256x256 coding-avatar.png in the build', async () => {
-  const avatarBuffer = await readFile(new URL('../dist/images/coding-avatar.png', import.meta.url));
-  const dims = readPngDimensions(avatarBuffer);
-  assert.deepEqual(dims, { width: 256, height: 256 });
+test('ships the approved 410x338 coding-avatar.png poster and coding-avatar.gif in the build', async () => {
+  const posterBuffer = await readFile(new URL('../dist/images/coding-avatar.png', import.meta.url));
+  const dims = readPngDimensions(posterBuffer);
+  assert.deepEqual(dims, { width: 410, height: 338 });
+
+  const gifBuffer = await readFile(new URL('../dist/images/coding-avatar.gif', import.meta.url));
+  assert.equal(gifBuffer.length, 4927518);
 });
 
 for (const page of pages) {
@@ -87,7 +90,7 @@ for (const page of pages) {
       assert.ok(image, 'Missing decorative image');
       return ['src', 'alt', 'width', 'height'].map(attribute => $(image).attr(attribute));
     }), [
-      ['/images/coding-avatar.png', '', '64', '64'],
+      ['/images/coding-avatar.png', '', '410', '338'],
       ...badges.map(([, slug]) => [`/images/${slug}.png`, '', '48', '48']),
     ]);
   });
@@ -97,6 +100,9 @@ for (const page of pages) {
     const button = $('header button[type="button"]');
     assert.equal(button.length, 1);
     assert.equal(normalizeText(button.text()), page.theme);
+    const avatarButton = $('main .avatar-toggle[type="button"]');
+    assert.equal(avatarButton.length, 1);
+    assert.notEqual(avatarButton.attr('hidden'), undefined);
     assert.ok(button.is('[hidden][aria-pressed="false"]'));
   });
 }
