@@ -1,55 +1,70 @@
 <p align="center">
-  <img src="docs/assets/shamu-mascot.png" width="224" alt="Shamu, a smiling navy and cream orca with teal bubbles">
+  <img src="client/public/favicon.svg" width="48" height="48" alt="">
 </p>
 
-<h1 align="center">Shamu</h1>
+<h1 align="center">Cloud Resume</h1>
 
-<p align="center">A GitHub template for teams building features with Orca and coding agents.</p>
+<p align="center">A static résumé in English, Japanese, and Brazilian Portuguese, built for the AWS Cloud Resume Challenge.</p>
 
 <p align="center">
-  <a href="https://github.com/DuduRPP/shamu/actions/workflows/shamu-template-checks.yml"><img src="https://github.com/DuduRPP/shamu/actions/workflows/shamu-template-checks.yml/badge.svg?branch=main&amp;event=push" alt="Shamu template checks"></a>
+  <a href="https://github.com/DuduRPP/RPPDev/actions/workflows/client.yml"><img src="https://github.com/DuduRPP/RPPDev/actions/workflows/client.yml/badge.svg?branch=main" alt="Client verification"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-086a6f" alt="MIT license"></a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/DuduRPP/shamu/generate"><strong>Use this template</strong></a>
-  ·
-  <a href="docs/workflow.md">Read the workflow</a>
+  <img src="docs/assets/resume-desktop.png" width="680" alt="Desktop résumé with language and theme controls above the avatar, introduction, and experience section">
+  <img src="docs/assets/resume-mobile.png" width="235" alt="Mobile résumé with the avatar above the name and the introduction in a single column">
 </p>
 
-## Quick start
+## The résumé
 
-Install Git, Orca, and Codex. Select **Use this template** on GitHub, or create and clone a private project with an authenticated GitHub CLI. [Orca installation](https://orca.dev/docs/install) · [Codex in Orca](https://orca.dev/docs/agents/codex) · [GitHub CLI reference](https://cli.github.com/manual/gh_repo_create)
+- Astro builds static HTML and CSS for English at `/`, Japanese at `/ja/`, and Brazilian Portuguese at `/pt-br/` from a shared layout and typed content.
+- Language navigation works with JavaScript disabled. The site starts in light mode and remembers the selected theme across routes when browser storage is available.
+- The Skills section lists AWS Certified Cloud Practitioner and AWS Certified AI Practitioner. The avatar respects reduced-motion preferences.
+
+## Run locally
+
+Use Node.js 22.23.4 or later and npm. CI uses Node.js 26.
 
 ```sh
-gh repo create my-app --template DuduRPP/shamu --private --clone
-cd my-app
+cd client
+npm ci
+npm run astro -- dev --background
 ```
 
-1. Add your app’s install and verification commands to [`AGENTS.md`](AGENTS.md). Keep or set up CI for your app. [App and template CI](docs/ci.md)
-2. Open the checkout in Orca and start Codex Chat at the project root.
-3. Ask for your first feature.
+Open the local URL printed by Astro. Run `npm run astro -- dev stop` to stop the server.
 
-> Develop Create Task.
+## Build and verify
 
-For an existing project, bring in Shamu’s workflow files in a pull request and incorporate the relevant guidance into your existing `AGENTS.md`.
+From `client/`, run these commands.
 
-## How a feature moves
+```sh
+npm run build
+npm test
+npx playwright install chromium
+npm run test:e2e
+```
 
-1. **Settle requirements.** The coordinator uses short question rounds to explore the app, user journeys, and failure cases before opening or reusing issues. For UI work, put reference images in `inspirations/` at the repo root or in the affected package. The interview asks which traits should guide the feature.
-2. **Approve the design.** An agent prepares an architecture proposal with Mermaid diagrams mapped to planned files and symbols and a test specification in a separate Orca worktree. Approve both together in Orca before implementation starts. [Architecture template](templates/architecture.md) · [Test specification](templates/test-spec.md)
-3. **Implement and verify.** Workers start in the assigned package when the work is contained there. They work test-first and record verified commits. Codex handles coordination and review, and Antigravity is available for frontend implementation. [Worker launches](docs/orca.md#choose-the-workers-starting-folder) · [Model routing](AGENTS.md#model-routing)
-4. **Review on GitHub.** After independent review and required checks pass, Shamu updates the issue and marks the pull request ready. UI changes include one or two focused screenshots when available. You decide when to merge. [Maintainer handoff](docs/workflow.md#hand-off-for-maintainer-review)
+Astro writes the three pages to `client/dist/`, `client/dist/ja/`, and `client/dist/pt-br/` as `index.html` files. The Node.js tests check generated markup and localized copy. Playwright starts Astro Preview and checks browser behavior such as keyboard navigation and theme persistence. On Linux, use `npx playwright install --with-deps chromium` to install Chromium and its system dependencies.
 
-## Optional frontend skills
+## AWS Cloud Resume Challenge
 
-Ask **“Install frontend skills in `client/`”** for a monorepo package or **“Install frontend skills in the project root”** for a flat app. The pack goes into the selected folder’s `.agents/skills/`. Then ask for a feature as usual. Shamu uses the pack for design direction, polish, usability checks, and browser verification. [Frontend pack install guide](docs/install-frontend-skills.md) · [Frontend workflow](docs/frontend-workflow.md)
+The table tracks the steps against this repository. [Official AWS challenge](https://cloudresumechallenge.dev/docs/the-challenge/aws/)
 
-## Reference
+| Steps | Status | Implementation or next step |
+| --- | --- | --- |
+| 1–3 · Certification, HTML, CSS | In place | The résumé lists AWS Certified Cloud Practitioner. The client builds the styled HTML for each locale. |
+| 4–6 · Static hosting, HTTPS, DNS | Pending | Deploy `client/dist/` to Amazon S3, serve it over HTTPS with CloudFront, and point a custom domain to the distribution. Verify direct visits to all three locale URLs. |
+| 7–10 · Visitor counter, database, API, Python | Pending | Add a JavaScript visitor counter that calls API Gateway. Use a Python Lambda function and boto3 to update and read the count in DynamoDB. |
+| 11–12 · Tests and infrastructure as code | Pending | Add Python tests for the counter API. Define the API Gateway, Lambda, and DynamoDB resources in AWS SAM, or follow the challenge's Terraform variant. |
+| 13–15 · Source control and CI/CD | Partial | GitHub tracks the client and GitHub Actions builds and tests it. Set up backend source control and test-gated deployment, then add frontend deployment to S3 and CloudFront cache invalidation as needed. The challenge describes separate frontend and backend repositories. |
+| 16 · Blog post | Pending | Publish a short write-up about lessons from the project and link it from the résumé. |
 
-- [Feature progress](docs/progress.md) covers commits, issue updates, and GitHub Projects.
-- [Orca coordination](docs/orca.md) covers worktrees, approval prompts, and supervised workers.
-- [README maintenance](.agents/skills/readme-maintenance/SKILL.md) explains how to keep your project README in sync.
+## Project docs
+
+- [Client README and image provenance](client/README.md)
+- [Frontend architecture](docs/cloud-resume-architecture.md), [UI/UX guide](docs/design-system.md), and [test specification](docs/cloud-resume-tests.md)
+- [Contributor workflow](docs/workflow.md) and [CI guide](docs/ci.md)
 
 ## License
 
