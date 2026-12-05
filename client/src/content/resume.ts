@@ -60,7 +60,7 @@ type Resume = {
   dark: string;
   pauseAvatar: string;
   playAvatar: string;
-  introduction: { heading: string; body: string };
+  introduction: { heading: string; subtitle: string; body: string };
   links: string;
   organizations: Record<OrganizationId, string>;
   experience: EntrySection;
@@ -85,7 +85,8 @@ export const resumeContent: Record<Locale, Resume> = {
     playAvatar: 'Play avatar animation',
     introduction: {
       heading: 'Introduction',
-      body: 'I’m a software engineer with over one year of experience, based in Brazil. At SiDi, I develop data synchronization features for Windows and investigate performance issues. My focus is backend engineering and high-performance distributed systems. I’m also studying AI engineering, including how to evaluate AI applications.',
+      subtitle: 'Software Engineer, based in Brazil 🇧🇷',
+      body: 'I have over one year of software development experience. At SiDi, I develop Windows data synchronization features and investigate performance issues. I focus on backend engineering and high-performance distributed systems, and study AI engineering, including how to evaluate AI applications.',
     },
     links: 'Links',
     organizations: {
@@ -146,7 +147,8 @@ export const resumeContent: Record<Locale, Resume> = {
     playAvatar: 'アバターのアニメーションを再生',
     introduction: {
       heading: '自己紹介',
-      body: 'ブラジルを拠点とするソフトウェアエンジニアです。ソフトウェア開発の実務経験は1年を超えています。SiDiでは、Windows向けのデータ同期機能を開発し、パフォーマンス上の問題を調査しています。関心の中心はバックエンド開発と高性能な分散システムです。AIアプリケーションの評価など、AIエンジニアリングについても学んでいます。',
+      subtitle: 'ブラジルを拠点とするソフトウェアエンジニア 🇧🇷',
+      body: 'ソフトウェア開発の実務経験は1年を超えています。SiDiでは、Windows向けのデータ同期機能を開発し、パフォーマンス上の問題を調査しています。バックエンド開発と高性能な分散システムに関心があり、AIアプリケーションの評価を含むAIエンジニアリングも学んでいます。',
     },
     links: 'リンク',
     organizations: {
@@ -207,7 +209,8 @@ export const resumeContent: Record<Locale, Resume> = {
     playAvatar: 'Reproduzir animação do avatar',
     introduction: {
       heading: 'Apresentação',
-      body: 'Sou engenheiro de software com mais de um ano de experiência e moro no Brasil. No SiDi, desenvolvo recursos de sincronização de dados para Windows e investigo problemas de desempenho. Meu foco é engenharia de back-end e sistemas distribuídos de alto desempenho. Também estudo engenharia de IA, incluindo a avaliação de aplicações de IA.',
+      subtitle: 'Engenheiro de software, com base no Brasil 🇧🇷',
+      body: 'Tenho mais de um ano de experiência em desenvolvimento de software. No SiDi, desenvolvo recursos de sincronização de dados para Windows e investigo problemas de desempenho. Meu foco é engenharia de back-end e sistemas distribuídos de alto desempenho. Também estudo engenharia de IA, incluindo a avaliação de aplicações.',
     },
     links: 'Links',
     organizations: {

@@ -47,9 +47,12 @@ const certifications = [
           {copy.pauseAvatar}
         </button>
       </div>
-      <h1>{displayName}</h1>
+      <div class="introduction-title">
+        <h1>{displayName}</h1>
+        <p class="introduction-subtitle">{copy.introduction.subtitle}</p>
+      </div>
     </div>
-    <p>{copy.introduction.body}</p>
+    <p class="introduction-about">{copy.introduction.body}</p>
   </section>
 
   <section class="resume-row">
