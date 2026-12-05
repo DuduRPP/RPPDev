@@ -2,7 +2,7 @@
 
 Installing the [frontend pack](install-frontend-skills.md) opts that folder and its descendants into this workflow for new or materially changed screens and user flows. For a small UI fix, use the passes that address the change and verify the affected behavior. Honor requests to limit the skills or the scope. Work with no UI impact follows the standard feature workflow.
 
-Resolve each skill's `SKILL.md` inside the feature checkout, starting at the affected package's `.agents/skills/` and walking up to the Git root. Prefer the nearest copy. The design session can read those paths from the worktree root. Pass the relevant paths in the [implementation brief](orca.md#choose-the-workers-starting-folder). The worker reads each skill when its pass begins. For a slice spanning packages, apply the frontend passes to the affected UI.
+Resolve bundled skills from the affected package's `.agents/skills/` or its ancestors up to the Git root. For Impeccable and UI/UX Pro Max use the [user-scope installs](install-frontend-skills.md#user-scope-skills) on the worker's host. Resolve their scripts and resources relative to the installed skill directory. The design session can read those paths from the worktree root. Pass the relevant paths in the [implementation brief](orca.md#choose-the-workers-starting-folder). The worker reads each skill when its pass begins. For a slice spanning packages, apply the frontend passes to the affected UI.
 
 ## Visual references
 
