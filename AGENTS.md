@@ -4,12 +4,14 @@
 
 ## Feature requests
 
-- When asked to design, build, add, or implement a product feature, use the [feature workflow](docs/workflow.md). Resume matching work or start the [requirements interview](.agents/skills/grill-requirements/SKILL.md) from a request such as “Develop Create Task.”
-- In the main conversation, coordinate the feature, publish its issues, and dispatch the design session in a dedicated Orca worktree. Return after Orca confirms delivery so the user can plan more work. Delegate product code changes to an implementation agent. A delegated session follows the role in its brief.
-- A full feature request covers its issues, updates to the linked GitHub Project, feature worktree, worker sessions, and a PR marked ready for maintainer review in the verified project repository. Implementation requires interactive approval of both the architecture and test specification. The human maintainer decides when to merge.
-- An unqualified request such as “Design Create Task” starts or resumes the full feature workflow and pauses for interactive design approval before implementation. Honor explicit limits such as “draft only”, “design only”, or “local only”.
+- Follow the [documentation scope](docs/workflow.md#choose-the-documentation-scope) before dispatch. Read [architecture](docs/architecture.md) and [testing](docs/testing.md) for shared context. Keep unrelated feature plan folders outside worker scope.
 
-After the user approves both current design documents for a full feature, immediately resume readiness checks and dispatch implementation. Treat prior approval as authorization to continue through review and the ready PR without another routine confirmation.
+- When asked to design, build, add, or implement a product feature, use the [feature workflow](docs/workflow.md). Resume matching work or start the [requirements interview](.agents/skills/grill-requirements/SKILL.md) from a request such as “Develop Create Task.”
+- In the main conversation, coordinate the feature, publish its issues, and dispatch the appropriate worker in a dedicated Orca worktree. Return after Orca confirms delivery so the user can plan more work. Delegate product code changes to an implementation agent. A delegated session follows the role in its brief.
+- A full feature request covers its issues, updates to the linked GitHub Project, feature worktree, worker sessions, and a PR marked ready for maintainer review in the verified project repository. Detailed work requires interactive approval of both plans. The human maintainer decides when to merge.
+- An unqualified request such as “Design Create Task” starts or resumes the full feature workflow and pauses for interactive design approval when detailed plans are required. Honor explicit limits such as “draft only”, “design only”, or “local only”.
+
+When detailed work receives approval of both current plans, immediately resume readiness checks and dispatch implementation. Treat prior approval as authorization to continue through review and the ready PR without another routine confirmation.
 
 ## Frontend skills
 

@@ -45,11 +45,21 @@ With GitHub CLI, use `gh issue create --repo OWNER/REPO --title TITLE --body-fil
 
 ### Start the slice worktrees
 
-Use the [Orca launch steps](orca.md#launch-design-in-a-worktree) to give a fresh designer its own worktree, the settled requirements, and relevant domain decisions. Record the worktree, branch, session, and expected areas of change in the issue’s Handoff section. Record the handoff milestone. The feature session owns progress updates after handoff. Report verified delivery and return to the user.
+For detailed work, use the [Orca launch steps](orca.md#launch-design-in-a-worktree) to give a fresh designer its own worktree, the settled requirements, and relevant domain decisions. Record the worktree, branch, session, and expected areas of change in the issue’s Handoff section. Record the handoff milestone. The feature session owns progress updates after handoff. Report verified delivery and return to the user.
 
 Before dispatch, the main coordinator checks active issues, PRs, and worktrees for overlapping writes and shared dependencies. Record each slice's write scope in its Handoff. Cover shared files, interfaces, schemas, architecture docs, and the root README. Only the main coordinator grants ownership of shared edits. A designer can propose a scope expansion and waits for confirmed ownership before making those edits. Sequence overlapping writes or assign the shared change to a single prerequisite owner. Dispatch independent slices in parallel once their planning scopes and ownership are clear.
 
+## Choose the documentation scope
+
+Read the project summaries in [architecture](architecture.md) and [testing](testing.md) before planning. Create detailed plans only for a substantial new feature or a material change to core business logic, shared contracts, or system boundaries. Routine fixes that restore existing behavior, small changes, and UI-only adjustments use a brief in the issue or local handoff with the expected outcome, affected paths, and verification. Proceed from that brief without a separate architecture and test approval. Run relevant regression, browser, and CI checks and keep independent review. Honor explicit approval requirements and reassess if the work grows into a material change.
+
+For detailed work, save `architecture.md` and `test-spec.md` in `docs/features/<slice-slug>/`. The coordinator gives only the assigned design, implementation, and review agents the exact paths and revisions. Workers read their own slice folder and the shared summaries. Keep other slice folders outside worker read and edit scope, including broad search and indexing. If another slice's decision is needed, ask the coordinator for the relevant excerpt. This is a workflow boundary in a shared Git repository.
+
+Update the summaries when a durable project-wide decision or verification practice changes. Reuse existing summaries, keep them concise, and record the current rule, boundary, or test entry point. The coordinator assigns ownership for shared edits.
+
 ## 2. Approve both design documents
+
+This section applies to the detailed documentation path. For routine work, use the scoped brief and continue to implementation.
 
 Use [`$design-and-test`](../.agents/skills/design-and-test/SKILL.md) in the feature session to prepare the [architecture](../templates/architecture.md) and the [test specification](../templates/test-spec.md). Include the relevant shared architecture changes and project checks. Make both versions readable from Orca mobile and record the pending decision in the issue progress before calling the [interactive approval gate](orca.md#request-interactive-approval).
 
@@ -64,7 +74,7 @@ When approval arrives, continue in the same feature session. Verify the exact ap
 Check readiness for each slice, using the issue and linked records or the local equivalents.
 
 - The current requirements have recorded human confirmation.
-- The architecture and test specification have recorded interactive approval for their current versions.
+- For detailed work, the architecture and test specification have recorded interactive approval for their current versions. For routine work, the brief and verification scope are recorded.
 - Every prerequisite has landed. The slice is up to date with the verified integration base and its design and tests still apply. Shared edits have a confirmed owner.
 
 Resolve routine readiness problems before escalating. If Git reports that an untracked file would be overwritten, inspect the file and the verified prerequisite commit. Integrate and verify the prerequisite in a clean, isolated worktree or replaceable checkout while keeping the original working files intact. If the file contains work the feature needs, preserve and account for that work before switching the active checkout. Continue after rechecking the approved documents against the new base. Request input only if safe recovery is unavailable or the choice materially affects the approved scope.
@@ -73,7 +83,7 @@ Keep the slice paused while a check is pending. Record the reason and what must 
 
 ## 3. Delegate test-first implementation
 
-The feature session dispatches implementation in the ready slice's worktree. Pass the approval record, exact documents, dependencies, assigned paths, and commands to verify. The worker verifies readiness and uses [`$test-first`](../.agents/skills/test-first/SKILL.md). It should implement the smallest behavior at a time, commit its changes, and return failing-before and passing-after evidence. Record each verified milestone with its commit, evidence, and next step. Independent ready slices can implement in parallel. Recheck readiness for each dependent slice after its prerequisites land.
+For routine work the coordinator dispatches implementation directly from the scoped brief. For detailed work the feature session dispatches implementation in the ready slice's worktree. Pass the approval record, exact documents, dependencies, assigned paths, and commands to verify. The worker verifies readiness and uses [`$test-first`](../.agents/skills/test-first/SKILL.md). It should implement the smallest behavior at a time, commit its changes, and return failing-before and passing-after evidence. Record each verified milestone with its commit, evidence, and next step. Independent ready slices can implement in parallel. Recheck readiness for each dependent slice after its prerequisites land.
 
 Use the [CI guide](ci.md) for project checks. For UI work, pass the approved visual direction, the affected package, and the relevant [frontend passes and skill paths](frontend-workflow.md) to the implementer. Verify the findings, browser results, and useful screenshots from the current build.
 
@@ -81,7 +91,7 @@ Check the [README maintenance skill](../.agents/skills/readme-maintenance/SKILL.
 
 ## 4. Review and hand off
 
-In the full GitHub workflow, open or reuse one draft PR per delivery slice from its branch to the integration base so CI runs in the verified repository. Use `Closes #N` for the issue whose scope the PR delivers. Link both approved documents and record verification results and pending checks in the [PR template](../.github/pull_request_template.md).
+In the full GitHub workflow, open or reuse one draft PR per delivery slice from its branch to the integration base so CI runs in the verified repository. Use `Closes #N` for the issue whose scope the PR delivers. Link the approved documents when required and record verification results and pending checks in the [PR template](../.github/pull_request_template.md).
 
 The feature session delegates independent review to a fresh [review worker](../.agents/skills/review-feature/SKILL.md) with the exact base and head, approved documents, and evidence. Send blocking findings to the implementer. Run affected checks again and review the new head. A focused follow-up can reuse exact evidence for unchanged paths and decisions. Expand review when a fix affects shared behavior or the prior evidence no longer applies.
 

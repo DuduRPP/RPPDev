@@ -1,6 +1,6 @@
 # Résumé copy for approval
 
-Copy revision 2 for [requirements revision 1](https://github.com/DuduRPP/RPPDev/issues/3) and [architecture revision 2](cloud-resume-architecture.md). English and Japanese retain the existing titles, headings and prose. Brazilian Portuguese translates the same facts.
+Copy revision 2 for [requirements revision 1](https://github.com/DuduRPP/RPPDev/issues/3) and [architecture revision 2](features/cloud-resume/architecture.md). English and Japanese retain the existing titles, headings and prose. Brazilian Portuguese translates the same facts.
 
 ## Page copy
 

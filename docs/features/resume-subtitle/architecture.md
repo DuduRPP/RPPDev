@@ -1,6 +1,6 @@
 # Résumé introduction architecture
 
-[Issue #18](https://github.com/DuduRPP/RPPDev/issues/18) · Requirements revision 3 · Architecture revision 3 · [Test specification revision 3](resume-subtitle-tests.md)
+[Issue #18](https://github.com/DuduRPP/RPPDev/issues/18) · Requirements revision 3 · Architecture revision 3 · [Test specification revision 3](test-spec.md)
 
 Base is `a7a8b80ccc133295533d4be0aed4a190a208bea2`, the PR #17 merge on main.
 
@@ -25,13 +25,13 @@ flowchart LR
 
 | Owner | Responsibility |
 | --- | --- |
-| [resume.ts](../client/src/content/resume.ts) | Add a required subtitle to the typed introduction for each locale. Keep the experience claim and existing work, focus and study areas in the About copy. |
-| [ResumeContent.astro](../client/src/components/ResumeContent.astro) | Group the existing sole `h1` and a subtitle paragraph in one title block next to the existing avatar frame. Render About as the next paragraph after the complete header, inside the labeled introduction section. Keep the avatar assets and motion behavior. Render both action icons in the native button and show one at a time. |
-| [global.css](../client/src/styles/global.css) | Give the subtitle system sans at 1rem in the existing secondary color, with 0.25rem above it. Allow the title block to shrink and wrap naturally. Keep the current 0.75rem space after the header. Keep About at the full content width. Apply prose justification and own the avatar button geometry. |
+| [resume.ts](../../../client/src/content/resume.ts) | Add a required subtitle to the typed introduction for each locale. Keep the experience claim and existing work, focus and study areas in the About copy. |
+| [ResumeContent.astro](../../../client/src/components/ResumeContent.astro) | Group the existing sole `h1` and a subtitle paragraph in one title block next to the existing avatar frame. Render About as the next paragraph after the complete header, inside the labeled introduction section. Keep the avatar assets and motion behavior. Render both action icons in the native button and show one at a time. |
+| [global.css](../../../client/src/styles/global.css) | Give the subtitle system sans at 1rem in the existing secondary color, with 0.25rem above it. Allow the title block to shrink and wrap naturally. Keep the current 0.75rem space after the header. Keep About at the full content width. Apply prose justification and own the avatar button geometry. |
 
 ## Visual direction
 
-Use the serif name and left alignment from the [sample résumé](../client/assets/resume-sample.png) and [UI/UX guide](design-system.md). Use the implemented PR #17 header as the avatar and motion baseline. Stack the avatar above the title block below 36rem. At 36rem and above, place it beside the title block when space allows, with the name and subtitle moving together when the header wraps. Keep the avatar at 7rem below 48rem and 10rem from 48rem. Let the subtitle wrap at natural language boundaries without manual line breaks. The focused UI/UX Pro Max query for mobile heading wrapping informed this choice and the browser checks. The full-width About paragraph is specific to this introduction.
+Use the serif name and left alignment from the [sample résumé](../../../client/assets/resume-sample.png) and [UI/UX guide](../../design-system.md). Use the implemented PR #17 header as the avatar and motion baseline. Stack the avatar above the title block below 36rem. At 36rem and above, place it beside the title block when space allows, with the name and subtitle moving together when the header wraps. Keep the avatar at 7rem below 48rem and 10rem from 48rem. Let the subtitle wrap at natural language boundaries without manual line breaks. The focused UI/UX Pro Max query for mobile heading wrapping informed this choice and the browser checks. The full-width About paragraph is specific to this introduction.
 
 ## Prose and avatar control
 

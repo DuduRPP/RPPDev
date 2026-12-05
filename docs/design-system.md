@@ -1,6 +1,6 @@
 # Résumé UI/UX guide
 
-Proposed revision 2 for the [résumé redesign](cloud-resume-architecture.md). The [sample résumé](../client/assets/resume-sample.png) shows the existing serif alias, readable measure and aligned editorial rows.
+Proposed revision 2 for the [résumé redesign](features/cloud-resume/architecture.md). The [sample résumé](../client/assets/resume-sample.png) shows the existing serif alias, readable measure and aligned editorial rows.
 
 | Element | Choice | Owner |
 | --- | --- | --- |
@@ -15,7 +15,7 @@ Keep the alias as the largest text. Use a fine rule and whitespace to separate r
 
 ## Structured résumé entries
 
-Proposed for [résumé profile architecture revision 1](resume-profile-architecture.md).
+Proposed for [résumé profile architecture revision 1](features/resume-profile/architecture.md).
 
 - Keep the display name at the existing 2.5rem to 4rem Georgia scale. Let longer names wrap at spaces. Keep the avatar at 64px and reserve its dimensions.
 - Put organization names in semibold 1rem headings. Use the existing body measure and secondary color for the role or program and details. Leave 1rem between entries. Keep the section rule as the main divider.
@@ -23,7 +23,7 @@ Proposed for [résumé profile architecture revision 1](resume-profile-architect
 
 ## Résumé introduction
 
-Added for [résumé introduction architecture revision 1](resume-subtitle-architecture.md).
+Added for [résumé introduction architecture revision 1](features/resume-subtitle/architecture.md).
 
 - Group the display name and a `1rem` system-sans subtitle in `var(--secondary)` with `0.25rem` top spacing inside `.introduction-title`, allowing the title block to shrink and wrap naturally beside the avatar at `36rem` and above.
 - Remove the `65ch` measure cap only on `.introduction-about` so the introduction paragraph aligns with the full résumé content width below `.introduction-header`.
