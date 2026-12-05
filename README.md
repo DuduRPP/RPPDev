@@ -47,6 +47,10 @@ npm run test:e2e
 
 Astro writes the three pages to `client/dist/`, `client/dist/ja/`, and `client/dist/pt-br/` as `index.html` files. The Node.js tests check generated markup and localized copy. Playwright starts Astro Preview and checks browser behavior such as keyboard navigation and theme persistence. On Linux, use `npx playwright install --with-deps chromium` to install Chromium and its system dependencies.
 
+## GitHub Pages
+
+GitHub Actions publishes the verified client to [GitHub Pages](https://dudurpp.github.io/RPPDev/) after a push to `main`. The Pages build uses the `/RPPDev/` base path. The AWS deployment is tracked below.
+
 ## AWS Cloud Resume Challenge
 
 The table tracks the steps against this repository. [Official AWS challenge](https://cloudresumechallenge.dev/docs/the-challenge/aws/)

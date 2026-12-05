@@ -6,6 +6,7 @@ import tailwindcss from '@tailwindcss/vite';
 
 // https://astro.build/config
 export default defineConfig({
+  base: process.env.ASTRO_BASE_PATH ?? '/',
   integrations: [react()],
 
   vite: {

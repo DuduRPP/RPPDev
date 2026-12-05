@@ -14,6 +14,7 @@ interface Props {
 
 const { currentLocale, choices, label, currentLabel } = Astro.props;
 const currentChoice = choices.find((choice) => choice.locale === currentLocale) ?? choices[0];
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
 
 <nav class="language-control" aria-label={label}>
@@ -59,7 +60,7 @@ const currentChoice = choices.find((choice) => choice.locale === currentLocale) 
           <li>
             <a
               class="language-link"
-              href={choice.path}
+              href={base + choice.path}
               lang={choice.locale}
               hreflang={choice.locale}
               aria-current={isCurrent ? 'page' : undefined}

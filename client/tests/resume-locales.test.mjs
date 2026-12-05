@@ -3,6 +3,8 @@ import { readFile } from 'node:fs/promises';
 import { test } from 'node:test';
 import { load } from 'cheerio';
 
+const base = (process.env.ASTRO_BASE_PATH ?? '').replace(/\/$/, '');
+
 const languages = [
   ['en', '/', 'English'],
   ['ja', '/ja/', '日本語'],
@@ -202,7 +204,7 @@ for (const page of pages) {
     for (const [index, [lang, path, name]] of languages.entries()) {
       const link = links[index];
       const current = lang === page.lang;
-      assert.equal(link.attr('href'), path);
+      assert.equal(link.attr('href'), base + path);
       assert.equal(link.attr('lang'), lang);
       assert.equal(link.attr('hreflang'), lang);
       assert.equal(link.attr('aria-current'), current ? 'page' : undefined);

@@ -8,6 +8,8 @@ interface Props {
 
 const { locale } = Astro.props;
 const copy = resumeContent[locale];
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const posterSrc = `${base}/images/coding-avatar.png`;
 
 const certifications = [
   {
@@ -29,9 +31,9 @@ const certifications = [
       <div class="avatar-frame">
         <img
           class="avatar"
-          src="/images/coding-avatar.png"
-          data-poster-src="/images/coding-avatar.png"
-          data-gif-src="/images/coding-avatar.gif"
+          src={posterSrc}
+          data-poster-src={posterSrc}
+          data-gif-src={`${base}/images/coding-avatar.gif`}
           alt=""
           width="410"
           height="338"
@@ -112,7 +114,7 @@ const certifications = [
           {certifications.map(badge => (
             <li>
               <a class="badge-link" href={badge.url}>
-                <img class="badge-image" src={badge.image} alt="" width="48" height="48" loading="lazy" />
+                <img class="badge-image" src={base + badge.image} alt="" width="48" height="48" loading="lazy" />
                 <span class="badge-text">
                   <span class="badge-name">{badge.name}</span>{' '}
                   <span class="badge-issuer">{copy.issuerInformation}</span>
@@ -130,9 +132,10 @@ const certifications = [
   const avatar = document.querySelector<HTMLImageElement>('.avatar');
   const toggle = document.querySelector<HTMLButtonElement>('.avatar-toggle');
 
-  if (avatar && toggle) {
-    const posterSrc = avatar.dataset.posterSrc || '/images/coding-avatar.png';
-    const gifSrc = avatar.dataset.gifSrc || '/images/coding-avatar.gif';
+  const posterSrc = avatar?.dataset.posterSrc;
+  const gifSrc = avatar?.dataset.gifSrc;
+
+  if (avatar && toggle && posterSrc && gifSrc) {
     const pauseLabel = toggle.dataset.pauseLabel || 'Pause avatar animation';
     const playLabel = toggle.dataset.playLabel || 'Play avatar animation';
     const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
