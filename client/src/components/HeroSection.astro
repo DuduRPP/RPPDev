@@ -1,0 +1,307 @@
+---
+import {
+  displayName,
+  displayNameKatakana,
+  languages,
+  siteConfig,
+  type Locale,
+} from '../content/site-config';
+import type { PortfolioLocaleContent } from '../content/portfolio';
+import { normalizeBasePath, resolveLocaleRoute } from '../lib/paths';
+import { resolveResumePdf } from '../lib/resume-pdf';
+import LanguageFlag from './LanguageFlag.astro';
+import ScrollCue from './ScrollCue.astro';
+import ResumeSheet from './ResumeSheet.astro';
+import { VisitorCounter } from './VisitorCounter';
+import { PortraitFlipCard } from './PortraitFlipCard';
+import { ResumeModal } from './ResumeModal';
+import { WordRotate } from './ui/word-rotate';
+import { Highlighter } from './ui/highlighter';
+
+interface Props {
+  locale: Locale;
+  content: PortfolioLocaleContent;
+}
+
+const { locale, content } = Astro.props;
+const hero = content.hero;
+const basePath = import.meta.env.BASE_URL;
+const basePrefix = normalizeBasePath(basePath);
+const currentLang = languages.find((item) => item.locale === locale) ?? languages[0];
+const resumeHref = resolveLocaleRoute(currentLang.prefix, 'resume/', basePath);
+const pdf = resolveResumePdf({
+  filename: siteConfig.resumePdfs[locale],
+  basePath,
+});
+---
+
+<section
+  id="hero"
+  class="relative overflow-hidden border-b border-[var(--border-grid)] pt-5 pb-4 md:pt-[34px] md:pb-[22px]"
+>
+  {/* Seigaiha (青海波) concentric wave motif behind upper-right corner */}
+  <svg
+    aria-hidden="true"
+    width="360"
+    height="140"
+    viewBox="0 0 360 140"
+    fill="none"
+    class="pointer-events-none absolute right-0 top-0 z-0 h-[112px] w-[260px] opacity-[0.42] dark:opacity-[0.40] md:h-[138px] md:w-[348px]"
+  >
+    <g stroke="var(--color-motif-stroke)" stroke-width="1">
+      {[0, 1, 2, 3, 4, 5].map((col) => {
+        const cx = 46 + col * 58;
+        return (
+          <g>
+            <circle cx={cx} cy={14} r={34} />
+            <circle cx={cx} cy={14} r={24} />
+            <circle cx={cx} cy={14} r={14} />
+          </g>
+        );
+      })}
+      {[0, 1, 2, 3, 4].map((col) => {
+        const cx = 75 + col * 58;
+        return (
+          <g>
+            <circle cx={cx} cy={46} r={34} />
+            <circle cx={cx} cy={46} r={24} />
+            <circle cx={cx} cy={46} r={14} />
+          </g>
+        );
+      })}
+      {[0, 1, 2, 3].map((col) => {
+        const cx = 133 + col * 58;
+        return (
+          <g>
+            <circle cx={cx} cy={78} r={30} stroke-opacity="0.65" />
+            <circle cx={cx} cy={78} r={20} stroke-opacity="0.55" />
+          </g>
+        );
+      })}
+    </g>
+  </svg>
+
+  {/* Delicate mobile-only corner sakura petals (outer rails hidden <1080px) */}
+  <svg
+    aria-hidden="true"
+    width="46"
+    height="44"
+    viewBox="0 0 46 44"
+    fill="none"
+    class="animate-sakura-drift pointer-events-none absolute right-3 top-[132px] z-0 opacity-75 dark:opacity-60 md:hidden"
+  >
+    <path d="M24 10C18 11 16 17 20 22C23 26 30 23 31 17C32 12 28 9 24 10Z" fill="var(--color-sakura)" stroke="var(--color-sakura-stroke)" stroke-width="0.8" />
+    <path d="M9 28C6 29 5 33 8 35C11 37 15 35 15 31C15 28 12 27 9 28Z" fill="var(--color-sakura)" stroke="var(--color-sakura-stroke)" stroke-width="0.7" />
+    <path d="M36 27C33 28 33 32 35 34C38 35 41 33 41 30C41 27 38 26 36 27Z" fill="var(--color-sakura)" stroke="var(--color-sakura-stroke)" stroke-width="0.7" />
+  </svg>
+  <svg
+    aria-hidden="true"
+    width="30"
+    height="38"
+    viewBox="0 0 30 38"
+    fill="none"
+    class="animate-sakura-drift-slow pointer-events-none absolute left-2 top-[224px] z-0 opacity-70 dark:opacity-58 md:hidden"
+  >
+    <path d="M10 8C6 10 6 16 9 20C12 23 17 20 17 15C17 10 13 6 10 8Z" fill="var(--color-sakura)" stroke="var(--color-sakura-stroke)" stroke-width="0.8" />
+    <circle cx="20" cy="29" r="2.2" fill="var(--color-sakura)" stroke="var(--color-sakura-stroke)" stroke-width="0.6" />
+  </svg>
+
+  <div class="shoji-lane relative z-10">
+    {/* Single-DOM CSS grid aligns desktop 2-column hero and mobile vertical order cleanly */}
+    <div class="hero-grid grid grid-cols-1 gap-x-8 md:grid-cols-[minmax(0,1fr)_248px] md:items-start">
+      {/* 1. Greeting + Visitor Counter + Display Title + Role Subtitle */}
+      <div class="hero-head min-w-0">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <p class="inline-flex items-center gap-2 text-[15px] font-semibold tracking-[-0.01em] text-[var(--text-primary)] md:text-[18px]">
+            <img
+              src={`${basePrefix}/images/tech/waving-hand.svg`}
+              alt=""
+              width={26}
+              height={26}
+              class="animate-wave-hand h-5 w-5 shrink-0 md:h-[26px] md:w-[26px]"
+            />
+            <span>{hero.greeting}</span>
+          </p>
+
+          <VisitorCounter client:load label={hero.visitsLabel} locale={locale} />
+        </div>
+
+        <h1 class="mt-2.5 font-display text-[35px] font-bold leading-[1.06] tracking-[-0.025em] text-[var(--text-primary)] md:mt-3.5 md:text-[54px] md:leading-[1.03]">
+          {displayName}
+        </h1>
+
+        {hero.showKatakana && (
+          <p class="mt-1.5 text-[14px] font-semibold tracking-[0.04em] text-[var(--text-muted)] md:text-[15px]">
+            {displayNameKatakana}
+          </p>
+        )}
+
+        <div class="mt-2.5 text-[13px] font-semibold tracking-[-0.01em] md:mt-3 md:text-[15px]">
+          <WordRotate client:load pairs={hero.rolePairs} />
+        </div>
+      </div>
+
+      {/* 2. Stacked 3D Portrait Flip Card (centered below role on mobile; right column spanning rows on desktop) */}
+      <div class="hero-portrait my-4 flex justify-center md:my-0 md:justify-end md:pt-2">
+        <PortraitFlipCard
+          client:load
+          basePrefix={basePrefix}
+          defaultSide={siteConfig.portrait.defaultSide}
+          photoSrc={siteConfig.portrait.photoSrc}
+          photoWidth={siteConfig.portrait.photoWidth}
+          photoHeight={siteConfig.portrait.photoHeight}
+          avatarPosterSrc={siteConfig.portrait.avatarPosterSrc}
+          avatarGifSrc={siteConfig.portrait.avatarGifSrc}
+          avatarWidth={siteConfig.portrait.avatarWidth}
+          avatarHeight={siteConfig.portrait.avatarHeight}
+          caption={siteConfig.portraitCaption}
+          copy={hero.portrait}
+        />
+      </div>
+
+      {/* 3. Tagline + 2 Credential Pills + Plain Resume & Official Social Buttons */}
+      <div class="hero-body min-w-0 md:mt-4">
+        <p class="max-w-[48ch] text-[14.5px] leading-[1.6] text-[var(--text-secondary)] md:text-[15.5px]">
+          {hero.taglineBefore}<Highlighter client:load>{hero.taglineHighlight}</Highlighter>{hero.taglineMiddle}<strong class="font-bold text-[var(--text-primary)]">{hero.taglineBold}</strong>{hero.taglineAfter}
+        </p>
+
+        {/* Exactly 2 credential pills (no SiDi/Unicamp Hero blocks) + quiet region note */}
+        <div class="mt-4 flex flex-wrap items-center gap-2">
+          <span
+            data-hero-credential="aws"
+            class="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-default)] bg-[var(--bg-card)] px-3 py-1 text-[12px] font-semibold text-[var(--text-primary)]"
+          >
+            <img
+              src={`${basePrefix}/images/tech/aws.svg`}
+              alt=""
+              width={18}
+              height={12}
+              class="theme-img-light h-3 w-[18px] object-contain"
+            />
+            <img
+              src={`${basePrefix}/images/tech/aws-dark.svg`}
+              alt=""
+              width={18}
+              height={12}
+              class="theme-img-dark h-3 w-[18px] object-contain"
+            />
+            <span>{hero.credentials[0].label}</span>
+          </span>
+
+          <span
+            data-hero-credential="jlpt"
+            class="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-default)] bg-[var(--bg-card)] px-3 py-1 text-[12px] font-semibold text-[var(--text-primary)]"
+          >
+            <LanguageFlag flag="jp" width={16} height={11} />
+            <span>{hero.credentials[1].label}</span>
+          </span>
+
+          <span class="w-full pt-0.5 font-mono text-[11px] text-[var(--text-muted)] md:ml-1 md:w-auto md:pt-0">
+            {hero.regionsNote}
+          </span>
+        </div>
+
+        {/* Actions: plain Resume button (opens ResumeModal) + official bundled social SVGs */}
+        <div class="mt-3.5 flex flex-col gap-2 md:mt-5 md:flex-row md:flex-wrap md:items-center md:gap-2.5">
+          <ResumeModal
+            client:load
+            resumeHref={resumeHref}
+            triggerLabel={hero.resumeCta}
+            pdf={pdf}
+            copy={content.resumeModal}
+          >
+            <ResumeSheet locale={locale} content={content} compact />
+          </ResumeModal>
+
+          <div class="grid grid-cols-[1fr_1fr_auto] gap-2 md:flex md:items-center">
+            <a
+              href={siteConfig.socials.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-xl border border-[var(--border-default)] bg-[var(--bg-card)] px-4 text-[13.5px] font-semibold text-[var(--text-primary)] no-underline transition-colors hover:border-[var(--border-strong)] hover:bg-[var(--bg-subtle)]/50"
+            >
+              <img
+                src={`${basePrefix}/images/tech/github-light.svg`}
+                alt=""
+                width={17}
+                height={17}
+                class="theme-img-light h-[17px] w-[17px] shrink-0"
+              />
+              <img
+                src={`${basePrefix}/images/tech/github-dark.svg`}
+                alt=""
+                width={17}
+                height={17}
+                class="theme-img-dark h-[17px] w-[17px] shrink-0"
+              />
+              <span>{hero.githubCta}</span>
+            </a>
+
+            <a
+              href={siteConfig.socials.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-xl border border-[var(--border-default)] bg-[var(--bg-card)] px-4 text-[13.5px] font-semibold text-[var(--text-primary)] no-underline transition-colors hover:border-[var(--border-strong)] hover:bg-[var(--bg-subtle)]/50"
+            >
+              <img
+                src={`${basePrefix}/images/tech/linkedin.svg`}
+                alt=""
+                width={17}
+                height={17}
+                class="theme-img-light h-[17px] w-[17px] shrink-0"
+              />
+              <img
+                src={`${basePrefix}/images/tech/linkedin-dark.svg`}
+                alt=""
+                width={17}
+                height={17}
+                class="theme-img-dark h-[17px] w-[17px] shrink-0"
+              />
+              <span>{hero.linkedinCta}</span>
+            </a>
+
+            <a
+              href={`mailto:${siteConfig.email}`}
+              aria-label={hero.emailAria}
+              class="inline-flex min-h-[46px] min-w-[46px] items-center justify-center rounded-xl border border-[var(--border-default)] bg-[var(--bg-card)] px-3 transition-colors hover:border-[var(--border-strong)] hover:bg-[var(--bg-subtle)]/50"
+            >
+              <img
+                src={`${basePrefix}/images/tech/mail-light.svg`}
+                alt=""
+                width={18}
+                height={18}
+                class="theme-img-light h-[18px] w-[18px] shrink-0"
+              />
+              <img
+                src={`${basePrefix}/images/tech/mail-dark.svg`}
+                alt=""
+                width={18}
+                height={18}
+                class="theme-img-dark h-[18px] w-[18px] shrink-0"
+              />
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <ScrollCue label={hero.scrollCue} />
+  </div>
+</section>
+
+<style>
+  @media (min-width: 768px) {
+    .hero-head {
+      grid-column: 1;
+      grid-row: 1;
+    }
+    .hero-body {
+      grid-column: 1;
+      grid-row: 2;
+    }
+    .hero-portrait {
+      grid-column: 2;
+      grid-row: 1 / span 2;
+    }
+  }
+</style>

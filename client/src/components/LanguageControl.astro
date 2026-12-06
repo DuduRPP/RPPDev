@@ -1,72 +1,85 @@
 ---
-interface Choice {
-  locale: string;
-  path: string;
-  label: string;
-}
+import { languages, type Locale } from '../content/site-config';
+import { resolveLocaleRoute } from '../lib/paths';
+import LanguageFlag from './LanguageFlag.astro';
 
 interface Props {
-  currentLocale: string;
-  choices: ReadonlyArray<Choice>;
+  currentLocale: Locale;
+  routeSuffix?: '' | 'resume/' | 'blog/';
   label: string;
   currentLabel: string;
+  id?: string;
+  showFlagInSummary?: boolean;
 }
 
-const { currentLocale, choices, label, currentLabel } = Astro.props;
-const currentChoice = choices.find((choice) => choice.locale === currentLocale) ?? choices[0];
-const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const {
+  currentLocale,
+  routeSuffix = '',
+  label,
+  currentLabel,
+  id = 'language-disclosure',
+  showFlagInSummary = true,
+} = Astro.props;
+
+const basePath = import.meta.env.BASE_URL;
+const currentChoice = languages.find((item) => item.locale === currentLocale) ?? languages[0];
 ---
 
-<nav class="language-control" aria-label={label}>
-  <details class="language-disclosure" id="resume-language-disclosure" data-language-disclosure>
-    <summary class="language-summary">
+<nav class="relative shrink-0" aria-label={label}>
+  <details class="group" id={id} data-language-disclosure>
+    <summary
+      class="inline-flex min-h-[44px] min-w-[44px] list-none items-center justify-center gap-1.5 rounded-lg border border-[var(--border-default)] bg-[var(--bg-card)] px-2.5 text-xs font-semibold tracking-wide text-[var(--text-primary)] transition-colors cursor-pointer select-none hover:border-[var(--border-strong)] hover:bg-[var(--bg-subtle)]/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] [&::-webkit-details-marker]:hidden"
+    >
+      {showFlagInSummary && (
+        <span class="hidden sm:inline-flex">
+          <LanguageFlag flag={currentChoice.flag} width={18} height={12} />
+        </span>
+      )}
+      <span class="sr-only">{label}: </span>
+      <span lang={currentChoice.locale}>{currentChoice.shortLabel}</span>
       <svg
-        class="language-globe"
-        aria-hidden="true"
-        width="18"
-        height="18"
+        width="13"
+        height="13"
         viewBox="0 0 24 24"
         fill="none"
         stroke="currentColor"
         stroke-width="2"
         stroke-linecap="round"
         stroke-linejoin="round"
-      >
-        <circle cx="12" cy="12" r="10" />
-        <path d="M2 12h20" />
-        <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
-      </svg>
-      <span class="sr-only">{label}{' '}</span>
-      <span lang={currentChoice.locale}>{currentChoice.label}</span>
-      <svg
-        class="language-chevron"
         aria-hidden="true"
-        width="16"
-        height="16"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="2"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        class="text-[var(--text-muted)] transition-transform duration-150 group-open:rotate-180"
       >
         <path d="m6 9 6 6 6-6" />
       </svg>
     </summary>
-    <ul class="language-list">
-      {choices.map((choice) => {
+
+    <ul
+      class="absolute right-0 top-[calc(100%+6px)] z-50 min-w-[196px] list-none rounded-xl border border-[var(--border-default)] bg-[var(--bg-card)] p-1.5 shadow-lg"
+    >
+      {languages.map((choice) => {
         const isCurrent = choice.locale === currentLocale;
+        const href = resolveLocaleRoute(choice.prefix, routeSuffix, basePath);
         return (
           <li>
             <a
-              class="language-link"
-              href={base + choice.path}
+              href={href}
               lang={choice.locale}
               hreflang={choice.locale}
               aria-current={isCurrent ? 'page' : undefined}
+              class:list={[
+                'flex min-h-[44px] items-center justify-between gap-2.5 rounded-lg px-2.5 py-2 text-xs no-underline transition-colors focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[var(--accent)]',
+                isCurrent
+                  ? 'bg-[var(--accent-subtle)] font-semibold text-[var(--accent-text-dark)]'
+                  : 'text-[var(--text-primary)] hover:bg-[var(--bg-subtle)]',
+              ]}
             >
-              <span lang={choice.locale}>{choice.label}</span>
-              {isCurrent && <>{' '}<span class="language-current">{currentLabel}</span></>}
+              <span class="inline-flex items-center gap-2">
+                <LanguageFlag flag={choice.flag} width={18} height={12} />
+                <span lang={choice.locale}>{choice.label}</span>
+              </span>
+              {isCurrent && (
+                <span class="font-mono text-[10px] opacity-85">{currentLabel}</span>
+              )}
             </a>
           </li>
         );
@@ -77,92 +90,26 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 
 <script is:inline>
   (() => {
-    const details = document.querySelector('[data-language-disclosure]');
-    if (!details) return;
-    const summary = details.querySelector('summary');
+    if (window.__rppdevLangInit) return;
+    window.__rppdevLangInit = true;
 
-    details.addEventListener('keydown', (event) => {
-      if (event.key === 'Escape' && details.open) {
+    document.addEventListener('keydown', (event) => {
+      if (event.key !== 'Escape') return;
+      document.querySelectorAll('details[data-language-disclosure][open]').forEach((details) => {
         event.preventDefault();
         details.open = false;
-        summary?.focus();
-      }
+        details.querySelector('summary')?.focus();
+      });
+    });
+
+    document.addEventListener('click', (event) => {
+      const target = event.target;
+      if (!(target instanceof Node)) return;
+      document.querySelectorAll('details[data-language-disclosure][open]').forEach((details) => {
+        if (!details.contains(target)) {
+          details.open = false;
+        }
+      });
     });
   })();
 </script>
-
-<style>
-  .language-control {
-    min-inline-size: 0;
-  }
-
-  .language-disclosure {
-    display: block;
-  }
-
-  .language-summary {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    min-block-size: 44px;
-    min-inline-size: 44px;
-    padding: 0.5rem 0.75rem;
-    border: 1px solid var(--divider);
-    border-radius: 0.375rem;
-    background: var(--surface);
-    color: var(--text);
-    cursor: pointer;
-    list-style: none;
-  }
-
-  .language-summary::-webkit-details-marker {
-    display: none;
-  }
-
-  .language-summary:focus-visible,
-  .language-link:focus-visible {
-    outline: 2px solid var(--accent);
-    outline-offset: 3px;
-  }
-
-  .language-disclosure[open] .language-chevron {
-    transform: rotate(180deg);
-  }
-
-  .language-list {
-    display: flex;
-    flex-direction: column;
-    gap: 0.25rem;
-    margin: 0.5rem 0 0;
-    padding: 0.375rem;
-    border: 1px solid var(--divider);
-    border-radius: 0.375rem;
-    background: var(--surface);
-    list-style: none;
-  }
-
-  .language-link {
-    display: inline-flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.25rem;
-    min-block-size: 44px;
-    min-inline-size: 44px;
-    inline-size: 100%;
-    padding: 0.5rem 0.75rem;
-    color: var(--accent);
-    text-decoration: underline;
-    text-underline-offset: 0.2em;
-  }
-
-  .language-link[aria-current='page'] {
-    color: var(--text);
-    font-weight: 600;
-    text-decoration: none;
-  }
-
-  .language-current {
-    color: var(--secondary);
-    font-weight: 400;
-  }
-</style>

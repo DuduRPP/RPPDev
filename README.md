@@ -2,29 +2,26 @@
   <img src="client/public/favicon.svg" width="48" height="48" alt="">
 </p>
 
-<h1 align="center">Cloud Resume</h1>
+<h1 align="center">RPPDev</h1>
 
-<p align="center">A static résumé in English, Japanese, and Brazilian Portuguese, built for the AWS Cloud Resume Challenge.</p>
+<p align="center">Minimalist tri-locale portfolio and printable Cloud Resume for Eduardo Rambauske, built with Astro, React 19, and Tailwind CSS v4.</p>
 
 <p align="center">
   <a href="https://github.com/DuduRPP/RPPDev/actions/workflows/client.yml"><img src="https://github.com/DuduRPP/RPPDev/actions/workflows/client.yml/badge.svg?branch=main" alt="Client verification"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-086a6f" alt="MIT license"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-B82E1C" alt="MIT license"></a>
 </p>
 
-<p align="center">
-  <img src="docs/assets/resume-desktop.png" width="680" alt="Desktop résumé with language and theme controls above the avatar, introduction, and experience section">
-  <img src="docs/assets/resume-mobile.png" width="235" alt="Mobile résumé with the avatar above the name and the introduction in a single column">
-</p>
+## Overview
 
-## The résumé
-
-- Astro builds static HTML and CSS for English at `/`, Japanese at `/ja/`, and Brazilian Portuguese at `/pt-br/` from a shared layout and typed content.
-- Language navigation works with JavaScript disabled. The site starts in light mode and remembers the selected theme across routes when browser storage is available.
-- The Skills section lists AWS Certified Cloud Practitioner and AWS Certified AI Practitioner. The avatar respects reduced-motion preferences.
+- Generates **9 static routes** across English (`/`, `/resume/`, `/blog/`), Japanese (`/ja/`, `/ja/resume/`, `/ja/blog/`), and Brazilian Portuguese (`/pt-br/`, `/pt-br/resume/`, `/pt-br/blog/`).
+- Keeps a 4-section portfolio layout (`#hero`, `#about`, `#projects` with a 53-week GitHub snapshot, and `#contact` with an offline `svg-dotted-map` relocation card) that degrades cleanly with JavaScript disabled.
+- Defaults to warm light mode regardless of OS dark preference, persists theme selection in `localStorage` (`resume-theme`), and honors `prefers-reduced-motion`.
+- Bundles 38 official tech, social, and greeting SVGs plus transparent AWS Credly badges locally with zero runtime icon CDN or map tile requests.
+- Reuses one shared single-page print sheet (`ResumeSheet.astro`) inside both the `Resume` modal and the `/resume/` routes; optional localized PDFs in `client/public/resume/` enable `Download PDF` automatically at build time.
 
 ## Run locally
 
-Use Node.js 22.23.4 or later and npm. CI uses Node.js 26.
+Requires Node.js `22.23.4` or later (CI runs Node.js `26`). On Windows PowerShell with restricted script policies, run `npm.cmd` and `npx.cmd`.
 
 ```sh
 cd client
@@ -32,11 +29,11 @@ npm ci
 npm run astro -- dev --background
 ```
 
-Open the local URL printed by Astro. Run `npm run astro -- dev stop` to stop the server.
+Stop the server with `npm run astro -- dev stop`.
 
 ## Build and verify
 
-From `client/`, run these commands.
+From `client/`:
 
 ```sh
 npm run build
@@ -45,30 +42,36 @@ npx playwright install chromium
 npm run test:e2e
 ```
 
-Astro writes the three pages to `client/dist/`, `client/dist/ja/`, and `client/dist/pt-br/` as `index.html` files. The Node.js tests check generated markup and localized copy. Playwright starts Astro Preview and checks browser behavior such as keyboard navigation and theme persistence. On Linux, use `npx playwright install --with-deps chromium` to install Chromium and its system dependencies.
+GitHub Pages base-path verification:
+
+```sh
+ASTRO_BASE_PATH=/RPPDev/ npm run build
+ASTRO_BASE_PATH=/RPPDev/ npm test
+```
 
 ## GitHub Pages
 
-GitHub Actions publishes the verified client to [GitHub Pages](https://dudurpp.github.io/RPPDev/) after a push to `main`. The Pages build uses the `/RPPDev/` base path. The AWS deployment is tracked below.
+GitHub Actions deploys verified builds on `main` to [dudurpp.github.io/RPPDev](https://dudurpp.github.io/RPPDev/) with `ASTRO_BASE_PATH=/RPPDev/`.
 
 ## AWS Cloud Resume Challenge
 
-The table tracks the steps against this repository. [Official AWS challenge](https://cloudresumechallenge.dev/docs/the-challenge/aws/)
+Status against the [official AWS challenge](https://cloudresumechallenge.dev/docs/the-challenge/aws/):
 
-| Steps | Status | Implementation or next step |
+| Steps | Status | Current state / next step |
 | --- | --- | --- |
-| 1–3 · Certification, HTML, CSS | In place | The résumé lists AWS Certified Cloud Practitioner. The client builds the styled HTML for each locale. |
-| 4–6 · Static hosting, HTTPS, DNS | Pending | Deploy `client/dist/` to Amazon S3, serve it over HTTPS with CloudFront, and point a custom domain to the distribution. Verify direct visits to all three locale URLs. |
-| 7–10 · Visitor counter, database, API, Python | Pending | Add a JavaScript visitor counter that calls API Gateway. Use a Python Lambda function and boto3 to update and read the count in DynamoDB. |
-| 11–12 · Tests and infrastructure as code | Pending | Add Python tests for the counter API. Define the API Gateway, Lambda, and DynamoDB resources in AWS SAM, or follow the challenge's Terraform variant. |
-| 13–15 · Source control and CI/CD | Partial | GitHub tracks the client and GitHub Actions builds and tests it. Set up backend source control and test-gated deployment, then add frontend deployment to S3 and CloudFront cache invalidation as needed. The challenge describes separate frontend and backend repositories. |
-| 16 · Blog post | Pending | Publish a short write-up about lessons from the project and link it from the résumé. |
+| 1 to 3 · Certification, HTML, CSS | In place | Displays verified AWS Certified Cloud Practitioner and AI Practitioner badges across all 3 locales. |
+| 4 to 6 · Static hosting, HTTPS, DNS | Pending | Currently live on GitHub Pages. Next: S3 + CloudFront + custom domain over HTTPS. |
+| 7 to 10 · Visitor counter, API, DB | Pending | Frontend client ready (`PUBLIC_VISITOR_COUNTER_API`, falls back to `--`). Next: API Gateway, Lambda, DynamoDB. |
+| 11 to 12 · Backend tests & IaC | Pending | Add API tests and SAM/Terraform infrastructure definitions. |
+| 13 to 15 · Source control & CI/CD | Partial | GitHub Actions verifies Node unit tests, Playwright E2E tests, and `/RPPDev/` builds on every PR. |
+| 16 · Blog post | Pending | Localized `/blog/` coming-soon routes are in place for future write-ups. |
 
 ## Project docs
 
-- [Client README and image provenance](client/README.md)
-- [Frontend architecture](docs/features/cloud-resume/architecture.md), [UI/UX guide](docs/design-system.md), and [test specification](docs/features/cloud-resume/test-spec.md)
-- [Contributor workflow](docs/workflow.md) and [CI guide](docs/ci.md)
+- [Client README, asset provenance & swap guide](client/README.md)
+- [Project architecture](docs/architecture.md) · [Design system](docs/design-system.md) · [Project testing](docs/testing.md)
+- [Portfolio redesign architecture](docs/features/portfolio-redesign/architecture.md) · [Test specification](docs/features/portfolio-redesign/test-spec.md)
+- [Workflow](docs/workflow.md) · [CI guide](docs/ci.md)
 
 ## License
 
