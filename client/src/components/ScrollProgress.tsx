@@ -1,9 +1,10 @@
 import * as React from 'react';
-import { MotionConfig, motion, useReducedMotion, useScroll } from 'motion/react';
+import { MotionConfig, motion, useScroll } from 'motion/react';
+import { useMotionAllowed } from '@/lib/use-motion-allowed';
 
 export function ScrollProgress() {
   const { scrollYProgress } = useScroll();
-  const prefersReduced = useReducedMotion();
+  const motionAllowed = useMotionAllowed();
   const [atTop, setAtTop] = React.useState(true);
   const [ratio, setRatio] = React.useState(0);
 
@@ -23,7 +24,7 @@ export function ScrollProgress() {
     };
   }, []);
 
-  if (prefersReduced) {
+  if (!motionAllowed) {
     return (
       <div
         aria-hidden="true"

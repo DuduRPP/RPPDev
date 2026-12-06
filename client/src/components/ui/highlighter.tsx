@@ -1,6 +1,6 @@
 import * as React from 'react';
 import { annotate } from 'rough-notation';
-import { useReducedMotion } from 'motion/react';
+import { useMotionAllowed } from '@/lib/use-motion-allowed';
 import { cn } from '@/lib/utils';
 
 interface HighlighterProps {
@@ -17,12 +17,12 @@ export function Highlighter({
   animationDuration = 400,
 }: HighlighterProps) {
   const ref = React.useRef<HTMLSpanElement | null>(null);
-  const prefersReduced = useReducedMotion();
+  const motionAllowed = useMotionAllowed();
   const [annotated, setAnnotated] = React.useState(false);
 
   React.useEffect(() => {
     const element = ref.current;
-    if (!element || prefersReduced !== false) {
+    if (!element || !motionAllowed) {
       setAnnotated(false);
       return;
     }
@@ -71,7 +71,7 @@ export function Highlighter({
       resizeObserver.disconnect();
       annotation?.remove();
     };
-  }, [animationDuration, prefersReduced, strokeWidth]);
+  }, [animationDuration, motionAllowed, strokeWidth]);
 
   return (
     <span

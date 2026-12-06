@@ -26,8 +26,6 @@ export function WordRotate({ pairs, duration = 3600, className }: WordRotateProp
     return () => window.clearInterval(timer);
   }, [duration, motionAllowed, pairs.length]);
 
-  const current = motionAllowed ? pairs[index] ?? pairs[0] : pairs[0];
-
   if (!motionAllowed || pairs.length <= 1) {
     return (
       <div className={cn('flex flex-wrap items-center gap-x-2.5 gap-y-1.5', className)}>
@@ -41,6 +39,8 @@ export function WordRotate({ pairs, duration = 3600, className }: WordRotateProp
       </div>
     );
   }
+
+  const current = pairs[index] ?? pairs[0];
 
   return (
     <MotionConfig reducedMotion="user">

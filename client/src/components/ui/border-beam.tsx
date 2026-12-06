@@ -1,5 +1,6 @@
 import * as React from 'react';
-import { motion, useReducedMotion } from 'motion/react';
+import { motion } from 'motion/react';
+import { useMotionAllowed } from '@/lib/use-motion-allowed';
 import { cn } from '@/lib/utils';
 
 interface BorderBeamProps {
@@ -21,9 +22,9 @@ export function BorderBeam({
   borderWidth = 1.5,
   active = true,
 }: BorderBeamProps) {
-  const prefersReduced = useReducedMotion();
+  const motionAllowed = useMotionAllowed();
 
-  if (prefersReduced || !active) {
+  if (!motionAllowed || !active) {
     return null;
   }
 

@@ -1,17 +1,32 @@
 import * as React from 'react';
-import { useReducedMotion } from 'motion/react';
+
+const REDUCED_MOTION_QUERY = '(prefers-reduced-motion: reduce)';
+
+function subscribe(onStoreChange: () => void): () => void {
+  if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') {
+    return () => {};
+  }
+  const mql = window.matchMedia(REDUCED_MOTION_QUERY);
+  mql.addEventListener('change', onStoreChange);
+  return () => mql.removeEventListener('change', onStoreChange);
+}
+
+function getSnapshot(): boolean {
+  if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') {
+    return false;
+  }
+  return !window.matchMedia(REDUCED_MOTION_QUERY).matches;
+}
+
+function getServerSnapshot(): boolean {
+  return false;
+}
 
 /**
- * SSR-safe motion guard: stays false during SSR and initial client hydration so
- * React 19 never mismatches styles when useReducedMotion() changes from null to false.
+ * SSR-safe motion preference hook backed by React.useSyncExternalStore.
+ * Returns false during SSR and initial hydration (avoiding React #418 mismatches),
+ * then resolves synchronously to the real media query for post-hydration mounts.
  */
 export function useMotionAllowed(): boolean {
-  const prefersReduced = useReducedMotion();
-  const [hydrated, setHydrated] = React.useState(false);
-
-  React.useEffect(() => {
-    setHydrated(true);
-  }, []);
-
-  return hydrated && prefersReduced === false;
+  return React.useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
 }

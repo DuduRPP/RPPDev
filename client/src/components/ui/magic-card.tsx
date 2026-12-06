@@ -1,5 +1,6 @@
 import * as React from 'react';
-import { motion, useMotionTemplate, useMotionValue, useReducedMotion } from 'motion/react';
+import { motion, useMotionTemplate, useMotionValue } from 'motion/react';
+import { useMotionAllowed } from '@/lib/use-motion-allowed';
 import { cn } from '@/lib/utils';
 
 interface MagicCardProps extends React.HTMLAttributes<HTMLDivElement> {
@@ -14,19 +15,19 @@ export function MagicCard({
   dashed = false,
   ...props
 }: MagicCardProps) {
-  const prefersReduced = useReducedMotion();
+  const motionAllowed = useMotionAllowed();
   const mouseX = useMotionValue(-gradientSize);
   const mouseY = useMotionValue(-gradientSize);
   const [hovered, setHovered] = React.useState(false);
 
   const handlePointerMove = React.useCallback(
     (event: React.PointerEvent<HTMLDivElement>) => {
-      if (prefersReduced || event.pointerType === 'touch') return;
+      if (!motionAllowed || event.pointerType === 'touch') return;
       const rect = event.currentTarget.getBoundingClientRect();
       mouseX.set(event.clientX - rect.left);
       mouseY.set(event.clientY - rect.top);
     },
-    [mouseX, mouseY, prefersReduced],
+    [mouseX, mouseY, motionAllowed],
   );
 
   const background = useMotionTemplate`radial-gradient(${gradientSize}px circle at ${mouseX}px ${mouseY}px, color-mix(in srgb, var(--accent) 11%, transparent), transparent 75%)`;
@@ -34,7 +35,7 @@ export function MagicCard({
   return (
     <div
       onPointerEnter={(event) => {
-        if (!prefersReduced && event.pointerType !== 'touch') {
+        if (motionAllowed && event.pointerType !== 'touch') {
           setHovered(true);
         }
       }}
@@ -49,7 +50,7 @@ export function MagicCard({
       )}
       {...props}
     >
-      {!prefersReduced && (
+      {motionAllowed && (
         <motion.div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 rounded-[inherit] transition-opacity duration-300"
