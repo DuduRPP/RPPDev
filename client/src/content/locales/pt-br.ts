@@ -317,13 +317,13 @@ export const ptBrPortfolio: PortfolioLocaleContent = {
         actionLabel: 'Ver espaço',
         isPlaceholder: true,
         placeholderIcon: { light: '/images/tech/django.svg', dark: '/images/tech/django-dark.svg' },
-        diagramCaption: 'Pronto para troca · client/src/content/portfolio.ts',
+        diagramCaption: 'Pronto para troca · client/src/content/locales/pt-br.ts',
         overview:
           'Espaço reservado para um serviço REST público em Python / Django assim que o repositório e o deploy estiverem prontos.',
         problem:
           'Mantém o portfólio transparente sem expor links quebrados ou projetos incompletos.',
         architecture:
-          'Configurado via esquema tipado ProjectItem em portfolio.ts — suporta galeria de capturas, diagramas e links verificados.',
+          'Configurado via esquema tipado ProjectItem em locales/pt-br.ts — suporta galeria de capturas, diagramas e links verificados.',
         highlights: [
           'Adicione capturas em public/images/projects/ para ativar a aba de imagens.',
           'Insira URLs verificadas em links para exibir botões de repositório e site.',
@@ -353,7 +353,7 @@ export const ptBrPortfolio: PortfolioLocaleContent = {
         actionLabel: 'Ver espaço',
         isPlaceholder: true,
         placeholderIcon: { light: '/images/tech/spring.svg' },
-        diagramCaption: 'Pronto para troca · client/src/content/portfolio.ts',
+        diagramCaption: 'Pronto para troca · client/src/content/locales/pt-br.ts',
         overview:
           'Espaço reservado para um serviço público em Java / Spring Boot assim que testes e deploy forem publicados.',
         problem:
@@ -393,7 +393,7 @@ export const ptBrPortfolio: PortfolioLocaleContent = {
       appStoreCta: 'App Store',
       docsCta: 'Documentação',
       placeholderNote:
-        'Links públicos ficam ocultos até a publicação. Configure-os em client/src/content/portfolio.ts.',
+        'Links públicos ficam ocultos até a publicação. Configure-os em client/src/content/locales/pt-br.ts.',
     },
     github: {
       heading: 'Mais no GitHub',

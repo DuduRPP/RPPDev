@@ -1,15 +1,23 @@
 import { expect, test } from '@playwright/test';
 
 test.describe('interactive islands (AC-4, AC-7, AC-8, AC-9)', () => {
-  test('flips PortraitFlipCard via click and keyboard, lazy-loads GIF, and pauses back to PNG', async ({ page }) => {
+  test('flips PortraitFlipCard via click and keyboard, shows 3D back face un-mirrored, lazy-loads GIF, and pauses back to PNG', async ({ browser }) => {
+    const context = await browser.newContext({
+      viewport: { width: 1280, height: 800 },
+      reducedMotion: 'no-preference',
+    });
+    const page = await context.newPage();
     const gifRequests: string[] = [];
+    const consoleErrors: string[] = [];
     page.on('request', (req) => {
       if (req.url().includes('coding-avatar.gif')) {
         gifRequests.push(req.url());
       }
     });
+    page.on('console', (msg) => {
+      if (msg.type() === 'error') consoleErrors.push(msg.text());
+    });
 
-    await page.setViewportSize({ width: 1280, height: 800 });
     await page.goto('/');
 
     // Default photo side must NOT fetch the 4.9 MB GIF
@@ -18,19 +26,33 @@ test.describe('interactive islands (AC-4, AC-7, AC-8, AC-9)', () => {
 
     const card = page.locator('[data-portrait-flip-card]');
     const surface = page.locator('[data-portrait-surface]');
+    const front = page.locator('[data-portrait-face="front"]');
+    const back = page.locator('[data-portrait-face="back"]');
+    const avatarImg = page.locator('[data-avatar-image]');
     await expect(card).toHaveAttribute('data-side', 'photo');
 
-    // Flip via click -> avatar side loads GIF
+    // Flip via click -> 3D back face and avatar image must render visibly (R2-B1)
     await surface.click();
     await expect(card).toHaveAttribute('data-side', 'avatar');
-    await expect(page.locator('[data-avatar-image]')).toHaveAttribute('src', /coding-avatar\.gif$/);
+    await expect(back).toBeVisible();
+    await expect(avatarImg).toBeVisible();
+    await expect(avatarImg).toHaveAttribute('src', /coding-avatar\.gif$/);
+    await expect(surface).toHaveCSS('transform-style', 'preserve-3d');
+    await expect(front).toHaveCSS('backface-visibility', 'hidden');
+    await expect(back).toHaveCSS('backface-visibility', 'hidden');
+    await expect
+      .poll(async () => (await avatarImg.boundingBox())?.width ?? 0)
+      .toBeGreaterThan(80);
+    await expect
+      .poll(async () => (await avatarImg.boundingBox())?.height ?? 0)
+      .toBeGreaterThan(80);
     expect(gifRequests.length).toBeGreaterThanOrEqual(1);
 
     // Pause reverts src to coding-avatar.png
     const pauseBtn = page.locator('[data-avatar-pause="desktop"]');
     await expect(pauseBtn).toBeVisible();
     await pauseBtn.click();
-    await expect(page.locator('[data-avatar-image]')).toHaveAttribute('src', /coding-avatar\.png$/);
+    await expect(avatarImg).toHaveAttribute('src', /coding-avatar\.png$/);
     await expect(pauseBtn).toHaveAttribute('aria-pressed', 'true');
 
     // Keyboard Enter flips back to photo
@@ -46,6 +68,31 @@ test.describe('interactive islands (AC-4, AC-7, AC-8, AC-9)', () => {
       el.dispatchEvent(new TouchEvent('touchend', { bubbles: true, touches: [], changedTouches: [end] }));
     });
     await expect(card).toHaveAttribute('data-side', 'avatar');
+    expect(consoleErrors).toEqual([]);
+    await context.close();
+
+    // Mobile 390x844 under no-preference also reveals 3D back face cleanly (R2-B1)
+    const mobileCtx = await browser.newContext({
+      viewport: { width: 390, height: 844 },
+      reducedMotion: 'no-preference',
+    });
+    const mPage = await mobileCtx.newPage();
+    await mPage.goto('/');
+    await mPage.locator('[data-portrait-flip-btn="mobile"]').click();
+    await expect(mPage.locator('[data-portrait-flip-card]')).toHaveAttribute('data-side', 'avatar');
+    await expect(mPage.locator('[data-portrait-face="back"]')).toBeVisible();
+    const mAvatar = mPage.locator('[data-avatar-image]');
+    await expect(mAvatar).toBeVisible();
+    await expect(mPage.locator('[data-portrait-surface]')).toHaveCSS('transform-style', 'preserve-3d');
+    await expect(mPage.locator('[data-portrait-face="front"]')).toHaveCSS('backface-visibility', 'hidden');
+    await expect(mPage.locator('[data-portrait-face="back"]')).toHaveCSS('backface-visibility', 'hidden');
+    await expect
+      .poll(async () => (await mAvatar.boundingBox())?.width ?? 0)
+      .toBeGreaterThan(80);
+    await expect
+      .poll(async () => (await mAvatar.boundingBox())?.height ?? 0)
+      .toBeGreaterThan(80);
+    await mobileCtx.close();
   });
 
   test('never requests coding-avatar.gif under reduced motion', async ({ browser }) => {
@@ -61,6 +108,8 @@ test.describe('interactive islands (AC-4, AC-7, AC-8, AC-9)', () => {
     await page.goto('/');
     await page.locator('[data-portrait-surface]').click();
     await expect(page.locator('[data-portrait-flip-card]')).toHaveAttribute('data-side', 'avatar');
+    await expect(page.locator('[data-portrait-face="back"]')).toBeVisible();
+    await expect(page.locator('[data-portrait-face="front"]')).toBeHidden();
     await expect(page.locator('[data-avatar-image]')).toHaveAttribute('src', /coding-avatar\.png$/);
     await page.waitForTimeout(200);
     expect(gifRequests).toHaveLength(0);

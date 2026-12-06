@@ -1,5 +1,6 @@
 import * as React from 'react';
-import { motion, useMotionValue, useReducedMotion, useSpring, useTransform } from 'motion/react';
+import { motion, useMotionValue, useSpring, useTransform } from 'motion/react';
+import { useMotionAllowed } from '@/lib/use-motion-allowed';
 import { cn } from '@/lib/utils';
 
 type DockContextValue = {
@@ -20,14 +21,14 @@ export function Dock({
   children,
   ...props
 }: DockProps) {
-  const prefersReduced = useReducedMotion();
+  const motionAllowed = useMotionAllowed();
   const mousePos = useMotionValue(Infinity);
 
   return (
     <DockContext.Provider value={{ mousePos, orientation }}>
       <div
         onMouseMove={(event) => {
-          if (prefersReduced !== false) return;
+          if (!motionAllowed) return;
           mousePos.set(orientation === 'vertical' ? event.clientY : event.clientX);
         }}
         onMouseLeave={() => mousePos.set(Infinity)}
@@ -44,14 +45,19 @@ export function Dock({
   );
 }
 
-interface DockIconProps extends React.HTMLAttributes<HTMLDivElement> {
+type SafeDivProps = Omit<
+  React.HTMLAttributes<HTMLDivElement>,
+  'onDrag' | 'onDragStart' | 'onDragEnd' | 'onAnimationStart'
+>;
+
+interface DockIconProps extends SafeDivProps {
   children: React.ReactNode;
 }
 
 export const DockIcon = React.forwardRef<HTMLDivElement, DockIconProps>(
   ({ children, className, style, ...props }, forwardedRef) => {
     const ctx = React.useContext(DockContext);
-    const prefersReduced = useReducedMotion();
+    const motionAllowed = useMotionAllowed();
     const innerRef = React.useRef<HTMLDivElement | null>(null);
     const fallbackMouse = useMotionValue(Infinity);
     const mousePos = ctx?.mousePos ?? fallbackMouse;
@@ -82,7 +88,7 @@ export const DockIcon = React.forwardRef<HTMLDivElement, DockIconProps>(
     const scaleRaw = useTransform(distance, [-96, 0, 96], [1, 1.12, 1]);
     const scale = useSpring(scaleRaw, { mass: 0.12, stiffness: 220, damping: 18 });
 
-    if (prefersReduced !== false) {
+    if (!motionAllowed) {
       return (
         <div
           ref={setRefs}
@@ -100,7 +106,7 @@ export const DockIcon = React.forwardRef<HTMLDivElement, DockIconProps>(
         ref={setRefs}
         style={{ ...style, scale }}
         className={cn('flex items-center justify-center', className)}
-        {...(props as Record<string, unknown>)}
+        {...props}
       >
         {children}
       </motion.div>

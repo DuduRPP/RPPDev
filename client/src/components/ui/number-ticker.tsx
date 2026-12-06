@@ -1,5 +1,6 @@
 import * as React from 'react';
-import { useMotionValue, useReducedMotion, useSpring } from 'motion/react';
+import { useMotionValue, useSpring } from 'motion/react';
+import { useMotionAllowed } from '@/lib/use-motion-allowed';
 import { cn } from '@/lib/utils';
 
 interface NumberTickerProps {
@@ -9,8 +10,7 @@ interface NumberTickerProps {
 }
 
 export function NumberTicker({ value, locale, className }: NumberTickerProps) {
-  const prefersReduced = useReducedMotion();
-  const motionAllowed = prefersReduced === false;
+  const motionAllowed = useMotionAllowed();
   const formatter = React.useMemo(() => new Intl.NumberFormat(locale), [locale]);
   const [displayValue, setDisplayValue] = React.useState(() =>
     motionAllowed ? formatter.format(0) : formatter.format(value),

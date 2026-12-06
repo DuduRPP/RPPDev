@@ -317,13 +317,13 @@ export const jaPortfolio: PortfolioLocaleContent = {
         actionLabel: '枠を見る',
         isPlaceholder: true,
         placeholderIcon: { light: '/images/tech/django.svg', dark: '/images/tech/django-dark.svg' },
-        diagramCaption: '公開準備枠 · client/src/content/portfolio.ts',
+        diagramCaption: '公開準備枠 · client/src/content/locales/ja.ts',
         overview:
           'Python / DjangoによるREST APIプロジェクトの公開後に差し替えるための予約スロットです。',
         problem:
           '非公開または開発途中のコードベースへ壊れたリンクを張らず、誠実にポートフォリオ構成を示します。',
         architecture:
-          'portfolio.tsの型付きスキーマにURLとスクリーンショットを追加するだけで、ギャラリータブと外部リンクボタンが自動で表示されます。',
+          'locales/ja.tsの型付きスキーマにURLとスクリーンショットを追加するだけで、ギャラリータブと外部リンクボタンが自動で表示されます。',
         highlights: [
           'public/images/projects/ に画像を追加するとスクリーンショットタブを有効化。',
           '検証済みのリポジトリ・公開URL・API仕様URLのみ表示。',
@@ -353,7 +353,7 @@ export const jaPortfolio: PortfolioLocaleContent = {
         actionLabel: '枠を見る',
         isPlaceholder: true,
         placeholderIcon: { light: '/images/tech/spring.svg' },
-        diagramCaption: '公開準備枠 · client/src/content/portfolio.ts',
+        diagramCaption: '公開準備枠 · client/src/content/locales/ja.ts',
         overview:
           'Java / Spring Bootサービスの公開に合わせて差し替えるための予約スロットです。',
         problem:
@@ -393,7 +393,7 @@ export const jaPortfolio: PortfolioLocaleContent = {
       appStoreCta: 'App Store',
       docsCta: 'ドキュメント',
       placeholderNote:
-        '公開前のため外部リンクは未設定です。client/src/content/portfolio.ts から追加できます。',
+        '公開前のため外部リンクは未設定です。client/src/content/locales/ja.ts から追加できます。',
     },
     github: {
       heading: 'GitHub アクティビティ',

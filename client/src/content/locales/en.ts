@@ -317,13 +317,13 @@ export const enPortfolio: PortfolioLocaleContent = {
         actionLabel: 'Preview slot',
         isPlaceholder: true,
         placeholderIcon: { light: '/images/tech/django.svg', dark: '/images/tech/django-dark.svg' },
-        diagramCaption: 'Slot ready · client/src/content/portfolio.ts',
+        diagramCaption: 'Slot ready · client/src/content/locales/en.ts',
         overview:
           'Reserved showcase entry prepared for a public Python / Django REST service once its repository and deployment are ready to share.',
         problem:
           'Maintains honest portfolio visibility without linking private or incomplete codebases.',
         architecture:
-          'Configured directly through the typed ProjectItem schema in portfolio.ts — supports multiple screenshots, architecture diagrams, and Live / Repo / Store buttons.',
+          'Configured directly through the typed ProjectItem schema in locales/en.ts — supports multiple screenshots, architecture diagrams, and Live / Repo / Store buttons.',
         highlights: [
           'Drop screenshots into public/images/projects/ to unlock the Screenshots gallery tab.',
           'Add verified repo, website, or OpenAPI docs URLs inside links.',
@@ -353,7 +353,7 @@ export const enPortfolio: PortfolioLocaleContent = {
         actionLabel: 'Preview slot',
         isPlaceholder: true,
         placeholderIcon: { light: '/images/tech/spring.svg' },
-        diagramCaption: 'Slot ready · client/src/content/portfolio.ts',
+        diagramCaption: 'Slot ready · client/src/content/locales/en.ts',
         overview:
           'Reserved showcase entry prepared for a public Java / Spring Boot microservice once its repository, tests, and deployment are published.',
         problem:
@@ -393,7 +393,7 @@ export const enPortfolio: PortfolioLocaleContent = {
       appStoreCta: 'App Store',
       docsCta: 'Docs',
       placeholderNote:
-        'Public repository and live links are omitted until released. Configure them in client/src/content/portfolio.ts.',
+        'Public repository and live links are omitted until released. Configure them in client/src/content/locales/en.ts.',
     },
     github: {
       heading: 'More on GitHub',

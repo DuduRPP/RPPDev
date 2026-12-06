@@ -1,7 +1,8 @@
 import * as React from 'react';
 import { ArrowLeftRight, Pause, Play, RotateCw, User } from 'lucide-react';
-import { MotionConfig, motion, useReducedMotion } from 'motion/react';
+import { MotionConfig, motion } from 'motion/react';
 import { BorderBeam } from '@/components/ui/border-beam';
+import { useMotionAllowed } from '@/lib/use-motion-allowed';
 import type { PortraitMode } from '@/content/site-config';
 
 interface PortraitFlipCardProps {
@@ -47,8 +48,7 @@ export function PortraitFlipCard({
   caption,
   copy,
 }: PortraitFlipCardProps) {
-  const prefersReduced = useReducedMotion();
-  const [hydrated, setHydrated] = React.useState(false);
+  const motionAllowed = useMotionAllowed();
   const [isAvatar, setIsAvatar] = React.useState(defaultSide === 'coding-avatar');
   const [userPaused, setUserPaused] = React.useState(false);
   const [gifFailed, setGifFailed] = React.useState(false);
@@ -57,17 +57,12 @@ export function PortraitFlipCard({
   const touchStartX = React.useRef<number | null>(null);
   const cardSurfaceRef = React.useRef<HTMLDivElement | null>(null);
 
-  React.useEffect(() => {
-    setHydrated(true);
-  }, []);
-
   const resolvedPoster = `${basePrefix}${avatarPosterSrc}`;
   const resolvedGif = `${basePrefix}${avatarGifSrc}`;
   const resolvedPhoto = photoSrc ? `${basePrefix}${photoSrc}` : null;
 
-  const motionAllowed = prefersReduced === false;
   // Lazy-load 4.9 MB GIF ONLY after hydration, when avatar side is active, unpaused, and reduced motion is off.
-  const shouldPlayGif = Boolean(hydrated && isAvatar && motionAllowed && !userPaused && !gifFailed);
+  const shouldPlayGif = Boolean(isAvatar && motionAllowed && !userPaused && !gifFailed);
   const avatarImageSrc = shouldPlayGif ? resolvedGif : resolvedPoster;
 
   const toggleFlip = React.useCallback(() => {
