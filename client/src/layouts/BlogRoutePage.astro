@@ -1,0 +1,30 @@
+---
+import type { Locale } from '../content/site-config';
+import { portfolioContent } from '../content/portfolio';
+import BaseLayout from './BaseLayout.astro';
+import TopNav from '../components/TopNav.astro';
+import JapaneseBackdrop from '../components/JapaneseBackdrop.astro';
+import BlogComingSoon from '../components/BlogComingSoon.astro';
+import Footer from '../components/Footer.astro';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const content = portfolioContent[locale];
+---
+
+<BaseLayout
+  locale={locale}
+  title={content.meta.blogTitle}
+  description={content.meta.blogDescription}
+  skipLabel={content.nav.skipToContent}
+>
+  <TopNav locale={locale} copy={content.nav} routeSuffix="blog/" />
+  <JapaneseBackdrop />
+  <BlogComingSoon locale={locale} copy={content.blog} />
+  <div class="mx-auto w-full max-w-[840px]">
+    <Footer locale={locale} copy={content.footer} />
+  </div>
+</BaseLayout>

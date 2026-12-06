@@ -1,0 +1,262 @@
+---
+import { organizations, type Locale } from '../content/site-config';
+import { certifications, type PortfolioLocaleContent } from '../content/portfolio';
+import { normalizeBasePath } from '../lib/paths';
+import { formatTenure } from '../lib/tenure';
+import LanguageFlag from './LanguageFlag.astro';
+import { ExperienceEducationTabs } from './ExperienceEducationTabs';
+import { SkillsMarquee } from './SkillsMarquee';
+
+interface Props {
+  locale: Locale;
+  content: PortfolioLocaleContent['about'];
+}
+
+const { locale, content } = Astro.props;
+const basePrefix = normalizeBasePath(import.meta.env.BASE_URL);
+const initialTenure = formatTenure(content.experience.startDate, locale);
+const sidiOrg = organizations.sidi;
+const unicampOrg = organizations.unicamp;
+---
+
+<section
+  id="about"
+  class="border-b border-[var(--border-grid)] py-9 md:py-11"
+>
+  <div class="shoji-lane space-y-6">
+    {/* Section Heading */}
+    <div class="flex items-baseline justify-between gap-4">
+      <h2 class="flex items-baseline gap-2.5 font-display text-[23px] font-bold tracking-[-0.015em] text-[var(--text-primary)] md:text-[26px]">
+        <span>{content.heading}</span>
+        <span
+          aria-hidden="true"
+          class="font-display text-[13px] font-medium tracking-[0.04em] text-[var(--text-muted)] md:text-[14px]"
+        >
+          {content.kanji}
+        </span>
+      </h2>
+      <span
+        aria-hidden="true"
+        class="font-mono text-[11px] text-[var(--text-muted)] tabular-nums md:hidden"
+      >
+        {content.sectionNumber}
+      </span>
+    </div>
+
+    {/* Editorial Narrative Card (strictly two-tone: sumi ink + vermilion accent) */}
+    <div class="rounded-2xl border border-[var(--border-default)] bg-[var(--bg-card)] p-5 text-[14.2px] leading-[1.68] text-[var(--text-secondary)] sm:p-6 md:text-[15px]">
+      {content.paragraphs.map((paragraph, pIdx) => (
+        <p class:list={[pIdx > 0 && 'mt-3.5']}>
+          {paragraph.map((span) => {
+            if (span.tone === 'strong') {
+              return <strong class="font-bold text-[var(--text-primary)]">{span.text}</strong>;
+            }
+            if (span.tone === 'accent') {
+              return <strong class="font-bold text-[var(--accent-text-dark)]">{span.text}</strong>;
+            }
+            return span.text;
+          })}
+        </p>
+      ))}
+    </div>
+
+    {/* Experience | Education Segmented Tabs (stacks both visibly when JS is disabled) */}
+    <ExperienceEducationTabs
+      client:load
+      locale={locale}
+      basePrefix={basePrefix}
+      initialTenure={initialTenure}
+      sidiMonogram={sidiOrg.monogram}
+      unicampMonogram={unicampOrg.monogram}
+      sidiLogo={sidiOrg.logo}
+      unicampLogo={unicampOrg.logo}
+      tabsAriaLabel={content.tabsAriaLabel}
+      experienceTab={content.experienceTab}
+      educationTab={content.educationTab}
+      experience={content.experience}
+      education={content.education}
+    />
+
+    {/* Technical Skills: Marquee ribbon + 3 uniform solid-border chip groups */}
+    <div class="pt-2 space-y-3.5">
+      <div class="flex flex-wrap items-baseline justify-between gap-2">
+        <h3 class="text-[15.5px] font-bold tracking-[-0.01em] text-[var(--text-primary)] md:text-[16px]">
+          {content.skillsHeading}
+        </h3>
+        <span class="font-mono text-[10.5px] text-[var(--text-muted)]">
+          {content.skillsSubtitle}
+        </span>
+      </div>
+
+      <SkillsMarquee basePrefix={basePrefix} />
+
+      <div class="space-y-3.5 pt-1">
+        {content.skillGroups.map((group) => (
+          <div data-skill-group={group.id}>
+            <h4 class="mb-2 text-[11.5px] font-medium text-[var(--text-muted)]">
+              {group.heading}
+            </h4>
+            <ul class="flex list-none flex-wrap gap-2 p-0 m-0">
+              {group.items.map((item) => (
+                <li class="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border-default)] bg-[var(--bg-card)] px-2.5 py-1.5 text-[12.5px] font-semibold text-[var(--text-primary)]">
+                  {item.icon && item.darkIcon && (
+                    <>
+                      <img
+                        src={`${basePrefix}${item.icon}`}
+                        alt=""
+                        width={16}
+                        height={16}
+                        loading="lazy"
+                        class="theme-img-light h-4 w-4 shrink-0 object-contain"
+                      />
+                      <img
+                        src={`${basePrefix}${item.darkIcon}`}
+                        alt=""
+                        width={16}
+                        height={16}
+                        loading="lazy"
+                        class="theme-img-dark h-4 w-4 shrink-0 object-contain"
+                      />
+                    </>
+                  )}
+                  {item.icon && !item.darkIcon && (
+                    <img
+                      src={`${basePrefix}${item.icon}`}
+                      alt=""
+                      width={16}
+                      height={16}
+                      loading="lazy"
+                      class:list={[
+                        'h-4 w-4 shrink-0 object-contain',
+                        item.darkPlate && 'icon-dark-plate',
+                      ]}
+                    />
+                  )}
+                  {item.lucideIcon === 'network' && (
+                    <svg
+                      width="14"
+                      height="14"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                      class="h-3.5 w-3.5 shrink-0 text-[var(--text-muted)]"
+                    >
+                      <rect x="16" y="16" width="6" height="6" rx="1" />
+                      <rect x="2" y="16" width="6" height="6" rx="1" />
+                      <rect x="9" y="2" width="6" height="6" rx="1" />
+                      <path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3" />
+                      <path d="M12 12V8" />
+                    </svg>
+                  )}
+                  {item.lucideIcon === 'layers' && (
+                    <svg
+                      width="14"
+                      height="14"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                      class="h-3.5 w-3.5 shrink-0 text-[var(--text-muted)]"
+                    >
+                      <polygon points="12 2 2 7 12 12 22 7 12 2" />
+                      <polyline points="2 17 12 22 22 17" />
+                      <polyline points="2 12 12 17 22 12" />
+                    </svg>
+                  )}
+                  {item.lucideIcon === 'check-square' && (
+                    <svg
+                      width="14"
+                      height="14"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                      class="h-3.5 w-3.5 shrink-0 text-[var(--text-muted)]"
+                    >
+                      <rect width="18" height="18" x="3" y="3" rx="2" />
+                      <path d="m9 12 2 2 4-4" />
+                    </svg>
+                  )}
+                  <span>{item.label}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </div>
+
+    {/* Certifications: 80x80 desktop / 64x64 mobile transparent AWS Credly badges, zero visible issuer text */}
+    <div class="pt-2 space-y-3">
+      <h3 class="text-[15.5px] font-bold tracking-[-0.01em] text-[var(--text-primary)] md:text-[16px]">
+        {content.certificationsHeading}
+      </h3>
+      <div class="grid grid-cols-1 gap-3 md:grid-cols-2">
+        {certifications.map((cert) => (
+          <a
+            href={cert.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-aws-badge-link={cert.id}
+            aria-label={`${content.certificationVerifyPrefix} ${cert.name} (${cert.code})`}
+            class="group flex min-h-[44px] items-center gap-4 rounded-2xl border border-[var(--border-default)] bg-[var(--bg-card)] px-4 py-3.5 no-underline transition-colors hover:border-[var(--border-strong)]"
+          >
+            <img
+              data-aws-badge-img={cert.id}
+              src={`${basePrefix}${cert.image}`}
+              alt=""
+              width={600}
+              height={600}
+              loading="lazy"
+              class="h-[64px] w-[64px] shrink-0 object-contain md:h-[80px] md:w-[80px]"
+            />
+            <div class="min-w-0 flex-1">
+              <p class="text-[13.5px] font-bold leading-snug text-[var(--text-primary)] md:text-[14px]">
+                {cert.name}
+              </p>
+              <p class="mt-1 inline-flex items-center gap-1 font-mono text-[11px] font-semibold text-[var(--accent-text-dark)] tabular-nums">
+                <span>{cert.code}</span>
+                <span aria-hidden="true" class="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5">↗</span>
+              </p>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+
+    {/* Languages: shared full-detail inline SVG flags, flex-wrap for 320px safety */}
+    <div data-languages class="pt-2 space-y-3">
+      <h3 class="text-[15.5px] font-bold tracking-[-0.01em] text-[var(--text-primary)] md:text-[16px]">
+        {content.languagesHeading}
+      </h3>
+      <ul class="flex list-none flex-col gap-2 p-0 m-0 sm:flex-row sm:flex-wrap">
+        {content.languages.map((lang) => (
+          <li class="flex flex-wrap items-center justify-between gap-x-2.5 gap-y-1 rounded-xl border border-[var(--border-default)] bg-[var(--bg-card)] px-3 py-2 text-[12.5px] sm:justify-start sm:rounded-lg sm:py-1.5">
+            <span class="inline-flex items-center gap-2">
+              <LanguageFlag flag={lang.flag} width={21} height={14} />
+              <strong class="font-bold text-[var(--text-primary)]">{lang.name}</strong>
+            </span>
+            <span
+              class:list={[
+                'font-mono text-[11px] leading-snug',
+                lang.accent ? 'font-semibold text-[var(--accent-text-dark)]' : 'text-[var(--text-muted)]',
+              ]}
+            >
+              {lang.level}
+            </span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</section>
