@@ -64,9 +64,9 @@ export function SocialDock({
 
   const renderItems = (tooltipSide: 'left' | 'top') => (
     <>
-      <Tooltip>
-        <TooltipTrigger asChild>
-          <DockIcon>
+      <DockIcon>
+        <Tooltip>
+          <TooltipTrigger asChild>
             <a
               href={githubUrl}
               target="_blank"
@@ -89,14 +89,14 @@ export function SocialDock({
                 className="theme-img-dark h-[18px] w-[18px]"
               />
             </a>
-          </DockIcon>
-        </TooltipTrigger>
-        <TooltipContent side={tooltipSide}>{labels.github}</TooltipContent>
-      </Tooltip>
+          </TooltipTrigger>
+          <TooltipContent side={tooltipSide}>{labels.github}</TooltipContent>
+        </Tooltip>
+      </DockIcon>
 
-      <Tooltip>
-        <TooltipTrigger asChild>
-          <DockIcon>
+      <DockIcon>
+        <Tooltip>
+          <TooltipTrigger asChild>
             <a
               href={linkedinUrl}
               target="_blank"
@@ -119,14 +119,14 @@ export function SocialDock({
                 className="theme-img-dark h-[18px] w-[18px]"
               />
             </a>
-          </DockIcon>
-        </TooltipTrigger>
-        <TooltipContent side={tooltipSide}>{labels.linkedin}</TooltipContent>
-      </Tooltip>
+          </TooltipTrigger>
+          <TooltipContent side={tooltipSide}>{labels.linkedin}</TooltipContent>
+        </Tooltip>
+      </DockIcon>
 
-      <Tooltip>
-        <TooltipTrigger asChild>
-          <DockIcon>
+      <DockIcon>
+        <Tooltip>
+          <TooltipTrigger asChild>
             <a
               href={`mailto:${email}`}
               aria-label={labels.email}
@@ -147,32 +147,31 @@ export function SocialDock({
                 className="theme-img-dark h-[18px] w-[18px]"
               />
             </a>
-          </DockIcon>
-        </TooltipTrigger>
-        <TooltipContent side={tooltipSide}>{labels.email}</TooltipContent>
-      </Tooltip>
+          </TooltipTrigger>
+          <TooltipContent side={tooltipSide}>{labels.email}</TooltipContent>
+        </Tooltip>
+      </DockIcon>
 
-      <Tooltip>
-        <TooltipTrigger asChild>
-          <DockIcon>
+      <DockIcon>
+        <Tooltip>
+          <TooltipTrigger asChild>
             <a
               href={resumeHref}
               onClick={openResumeModal}
               aria-label={labels.resume}
-              title={labels.resume}
               data-dock-resume
               className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-[var(--accent-solid)] font-mono text-[11px] font-bold tracking-wider text-[#FDFCFA] no-underline shadow-xs transition-colors hover:bg-[var(--accent-solid-hover)]"
             >
               {labels.resumeShort}
             </a>
-          </DockIcon>
-        </TooltipTrigger>
-        <TooltipContent side={tooltipSide}>{labels.resume}</TooltipContent>
-      </Tooltip>
+          </TooltipTrigger>
+          <TooltipContent side={tooltipSide}>{labels.resume}</TooltipContent>
+        </Tooltip>
+      </DockIcon>
 
-      <Tooltip>
-        <TooltipTrigger asChild>
-          <DockIcon>
+      <DockIcon>
+        <Tooltip>
+          <TooltipTrigger asChild>
             <a
               href={blogHref}
               aria-label={labels.blog}
@@ -180,21 +179,21 @@ export function SocialDock({
             >
               <BookOpen className="h-[17px] w-[17px]" strokeWidth={1.85} aria-hidden="true" />
             </a>
-          </DockIcon>
-        </TooltipTrigger>
-        <TooltipContent side={tooltipSide}>{labels.blog}</TooltipContent>
-      </Tooltip>
+          </TooltipTrigger>
+          <TooltipContent side={tooltipSide}>{labels.blog}</TooltipContent>
+        </Tooltip>
+      </DockIcon>
     </>
   );
 
   return (
     <MotionConfig reducedMotion="user">
-      <TooltipProvider delayDuration={180}>
+      <TooltipProvider delayDuration={120}>
         {/* Desktop >= 1080px: right outer viewport rail, never overlaps 840px main lane */}
         <aside
           data-social-dock="desktop"
           aria-label={labels.ariaLabel}
-          className="no-print fixed bottom-10 z-30 hidden min-[1080px]:block"
+          className="social-dock-desktop no-print fixed bottom-10 z-30"
           style={{ left: 'calc(75vw + 182px)' }}
         >
           <Dock orientation="vertical">{renderItems('left')}</Dock>
@@ -207,7 +206,7 @@ export function SocialDock({
           aria-label={labels.ariaLabel}
           aria-hidden={!tabletVisible}
           inert={!tabletVisible || undefined}
-          className="no-print fixed bottom-5 left-1/2 z-30 hidden -translate-x-1/2 transition-[opacity,transform] duration-200 md:block min-[1080px]:hidden"
+          className="social-dock-tablet no-print fixed bottom-5 left-1/2 z-30 transition-[opacity,transform] duration-200"
           style={{
             opacity: tabletVisible ? 1 : 0,
             pointerEvents: tabletVisible ? 'auto' : 'none',

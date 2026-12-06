@@ -84,6 +84,11 @@ test('builds all 9 localized static routes with base-prefixed assets and zero ex
 
     assert.equal($('meta[charset]').attr('charset'), 'utf-8');
     assert.equal($('link[rel="icon"]').attr('href'), `${base}/favicon.svg`);
+    assert.equal($('#top').length, 1, `Expected #top anchor target in ${route}`);
+    const footerTop = $('footer [data-footer-top]');
+    if (footerTop.length > 0) {
+      assert.equal(footerTop.attr('href'), '#top', `Expected footer Top href="#top" in ${route}`);
+    }
 
     // Zero PDF download links when public/resume/*.pdf files are absent
     const pdfLinks = $('a[href$=".pdf"]').toArray();
@@ -174,12 +179,17 @@ for (const route of homeRoutes) {
     assert.ok($('#projects a[href="https://github.com/DuduRPP/RPPDev"]').length >= 1);
     assert.ok($('#projects a[href="https://github.com/DuduRPP/shamu"]').length >= 1);
 
-    // 53-week GitHub heatmap SVG (371 day rects) + 4 terminal rows + View all repos
+    // 53-week GitHub heatmap SVG (371 day rects) + semantic ul/li/a terminal rows + View all repos
     assert.equal($('#github svg[data-github-heatmap] rect[data-date]').length, 371);
-    assert.equal($('#github [data-terminal-repo]').length, 4);
+    assert.equal($('#github ul li > a[data-terminal-repo]').length, 4);
+    assert.equal($('#github a[role="listitem"]').length, 0);
     const shamuRow = $('#github [data-terminal-repo="shamu"]');
     assert.equal(shamuRow.attr('data-language'), '-');
     assert.ok($('#github a[href="https://github.com/DuduRPP?tab=repositories"]').length >= 1);
+
+    // Rust marquee SVG carries dark-mode backplate class (V2)
+    const rustImg = $('#about [data-skills-marquee] img[src$="/images/tech/rust.svg"]').first();
+    assert.ok(rustImg.hasClass('icon-dark-plate'), `Expected icon-dark-plate on rust.svg in ${route}`);
 
     // Recent repo cards
     for (const repoName of ['JapanTrip', 'StickerSmash', 'RustyDagger']) {

@@ -372,9 +372,9 @@ export function ProjectDetailModal({
             {/* 3-Column Technical Breakdown */}
             <div className="mt-3 grid grid-cols-1 gap-2.5 sm:grid-cols-3">
               <div className="rounded-xl border border-[var(--border-grid)] bg-[var(--bg-canvas)]/70 p-3">
-                <h4 className="font-mono text-[9.5px] font-bold tracking-[0.1em] text-[var(--accent-text-dark)]">
+                <h3 className="font-mono text-[9.5px] font-bold tracking-[0.1em] text-[var(--accent-text-dark)]">
                   {modalCopy.overviewHeading}
-                </h4>
+                </h3>
                 <p className="mt-1 text-[12px] leading-[1.52] text-[var(--text-secondary)]">
                   {selected.overview}
                 </p>
@@ -384,18 +384,18 @@ export function ProjectDetailModal({
               </div>
 
               <div className="rounded-xl border border-[var(--border-grid)] bg-[var(--bg-canvas)]/70 p-3">
-                <h4 className="font-mono text-[9.5px] font-bold tracking-[0.1em] text-[var(--accent-text-dark)]">
+                <h3 className="font-mono text-[9.5px] font-bold tracking-[0.1em] text-[var(--accent-text-dark)]">
                   {modalCopy.architectureHeading}
-                </h4>
+                </h3>
                 <p className="mt-1 text-[12px] leading-[1.52] text-[var(--text-secondary)]">
                   {selected.architecture}
                 </p>
               </div>
 
               <div className="rounded-xl border border-[var(--border-grid)] bg-[var(--bg-canvas)]/70 p-3">
-                <h4 className="font-mono text-[9.5px] font-bold tracking-[0.1em] text-[var(--accent-text-dark)]">
+                <h3 className="font-mono text-[9.5px] font-bold tracking-[0.1em] text-[var(--accent-text-dark)]">
                   {modalCopy.highlightsHeading}
-                </h4>
+                </h3>
                 <ul className="mt-1 space-y-1 list-none pl-0 text-[11.5px] leading-[1.5] text-[var(--text-secondary)]">
                   {selected.highlights.map((bullet, idx) => (
                     <li key={idx} className="flex items-start gap-1.5">

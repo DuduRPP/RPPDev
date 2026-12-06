@@ -19,6 +19,7 @@ interface ResumeModalProps {
     downloadPdf: string;
     printSavePdf: string;
     fullPageLink: string;
+    previewDescription: string;
     noPdfNote: string;
   };
   children?: React.ReactNode;
@@ -96,7 +97,7 @@ export function ResumeModal({
               returnFocusRef.current.focus();
             }
           }}
-          className="max-w-[880px] gap-0 p-0"
+          className="max-w-[880px] gap-0 p-0 print:static print:translate-x-0 print:translate-y-0 print:transform-none"
         >
           <div className="no-print sticky top-0 z-20 flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-grid)] bg-[var(--bg-card)] px-4 py-3 sm:px-6">
             <div className="flex flex-wrap items-center gap-2">
@@ -104,7 +105,9 @@ export function ResumeModal({
                 {copy.eyebrow}
               </span>
               <DialogTitle className="sr-only">{triggerLabel}</DialogTitle>
-              <DialogDescription className="sr-only">{copy.noPdfNote}</DialogDescription>
+              <DialogDescription className="sr-only">
+                {pdf.available ? copy.previewDescription : copy.noPdfNote}
+              </DialogDescription>
             </div>
 
             <div className="flex flex-wrap items-center gap-2">
@@ -159,7 +162,7 @@ export function ResumeModal({
             </div>
           </div>
 
-          <div className="bg-[var(--bg-canvas)]/70 p-3 sm:p-5 print:bg-white print:p-0">
+          <div className="relative bg-[var(--bg-canvas)]/70 p-3 sm:p-5 print:bg-white print:p-0">
             {children}
             {!pdf.available && (
               <p className="no-print mt-3 text-center font-mono text-[10.5px] text-[var(--text-muted)]">
@@ -167,6 +170,10 @@ export function ResumeModal({
               </p>
             )}
           </div>
+          <div
+            aria-hidden="true"
+            className="no-print pointer-events-none sticky bottom-0 h-5 w-full bg-gradient-to-t from-[var(--bg-card)]/90 to-transparent"
+          />
         </DialogContent>
       </Dialog>
     </>

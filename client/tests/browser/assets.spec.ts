@@ -66,6 +66,34 @@ test.describe('local assets, official SVGs, and AWS badge sizing (AC-3)', () => 
       expect(broken, `Broken images on ${route}`).toEqual([]);
     }
 
+    // Verify dark-mode swapped SVG variants also decode cleanly with naturalWidth > 0
+    await page.goto('/');
+    await page.getByRole('button', { name: 'Dark mode' }).click();
+    await page.evaluate(async () => {
+      for (const img of Array.from(document.querySelectorAll('img'))) {
+        img.loading = 'eager';
+      }
+      await Promise.all(
+        Array.from(document.querySelectorAll('img'))
+          .filter((img) => getComputedStyle(img).display !== 'none')
+          .map((img) =>
+            img.complete
+              ? Promise.resolve()
+              : new Promise<void>((resolve) => {
+                  img.addEventListener('load', () => resolve(), { once: true });
+                  img.addEventListener('error', () => resolve(), { once: true });
+                }),
+          ),
+      );
+    });
+    const brokenDark = await page.evaluate(() =>
+      Array.from(document.querySelectorAll('img'))
+        .filter((img) => getComputedStyle(img).display !== 'none')
+        .filter((img) => !img.complete || img.naturalWidth <= 0)
+        .map((img) => img.getAttribute('src')),
+    );
+    expect(brokenDark, 'Broken dark-mode images on /').toEqual([]);
+
     expect(externalRequests).toEqual([]);
   });
 

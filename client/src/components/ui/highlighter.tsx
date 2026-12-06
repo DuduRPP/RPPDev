@@ -22,7 +22,7 @@ export function Highlighter({
 
   React.useEffect(() => {
     const element = ref.current;
-    if (!element || prefersReduced) {
+    if (!element || prefersReduced !== false) {
       setAnnotated(false);
       return;
     }

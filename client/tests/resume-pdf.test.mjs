@@ -55,3 +55,22 @@ test('returns available: false for default repository public directory without P
     false,
   );
 });
+
+test('rejects blank and path-traversal filenames', async () => {
+  const dir = await mkdtemp(join(tmpdir(), 'rppdev-pdf-guard-'));
+  try {
+    await writeFile(join(dir, 'secret.pdf'), '%PDF-1.4');
+    await mkdir(join(dir, 'resume', 'nested'), { recursive: true });
+    await writeFile(join(dir, 'resume', 'nested', 'x.pdf'), '%PDF-1.4');
+
+    for (const unsafe of ['', '   ', '../secret.pdf', 'nested/x.pdf', 'nested\\x.pdf', '..\\secret.pdf']) {
+      assert.deepEqual(
+        resolveResumePdf({ filename: unsafe, basePath: '/', publicDir: dir }),
+        { available: false, href: null, downloadName: null },
+        `Expected unsafe filename "${unsafe}" to be rejected`,
+      );
+    }
+  } finally {
+    await rm(dir, { recursive: true, force: true });
+  }
+});

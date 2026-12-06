@@ -9,7 +9,6 @@ interface Props {
 }
 
 const { flag, width = 21, height = 14, class: className = '' } = Astro.props;
-const clipId = `flag-${flag}-${Math.random().toString(36).slice(2, 8)}`;
 ---
 
 {flag === 'br' && (
@@ -19,17 +18,12 @@ const clipId = `flag-${flag}-${Math.random().toString(36).slice(2, 8)}`;
     height={height}
     viewBox="0 0 21 14"
     aria-hidden="true"
-    class:list={['shrink-0 rounded-[2.2px]', className]}
+    class:list={['shrink-0 overflow-hidden rounded-[2.2px]', className]}
   >
-    <defs>
-      <clipPath id={clipId}><rect width="21" height="14" rx="2.2" /></clipPath>
-    </defs>
-    <g clip-path={`url(#${clipId})`}>
-      <rect width="21" height="14" fill="#009B3A" />
-      <polygon points="10.5,1.6 19,7 10.5,12.4 2,7" fill="#FFDF00" />
-      <circle cx="10.5" cy="7" r="3.2" fill="#002776" />
-      <path d="M7.5 6.35C9.4 5.75 11.75 6.2 13.55 7.45" fill="none" stroke="#FFFFFF" stroke-width="0.65" />
-    </g>
+    <rect width="21" height="14" fill="#009B3A" />
+    <polygon points="10.5,1.6 19,7 10.5,12.4 2,7" fill="#FFDF00" />
+    <circle cx="10.5" cy="7" r="3.2" fill="#002776" />
+    <path d="M7.5 6.35C9.4 5.75 11.75 6.2 13.55 7.45" fill="none" stroke="#FFFFFF" stroke-width="0.65" />
     <rect x="0.25" y="0.25" width="20.5" height="13.5" rx="2" fill="none" stroke="rgba(22,27,34,0.14)" stroke-width="0.5" />
   </svg>
 )}
@@ -41,21 +35,16 @@ const clipId = `flag-${flag}-${Math.random().toString(36).slice(2, 8)}`;
     height={height}
     viewBox="0 0 21 14"
     aria-hidden="true"
-    class:list={['shrink-0 rounded-[2.2px]', className]}
+    class:list={['shrink-0 overflow-hidden rounded-[2.2px]', className]}
   >
-    <defs>
-      <clipPath id={clipId}><rect width="21" height="14" rx="2.2" /></clipPath>
-    </defs>
-    <g clip-path={`url(#${clipId})`}>
-      <rect width="21" height="14" fill="#012169" />
-      <path d="M0 0L21 14M21 0L0 14" stroke="#FFFFFF" stroke-width="2.8" />
-      <path d="M0 0L10.5 7" stroke="#C8102E" stroke-width="1.05" transform="translate(0,0.45)" />
-      <path d="M21 14L10.5 7" stroke="#C8102E" stroke-width="1.05" transform="translate(0,-0.45)" />
-      <path d="M21 0L10.5 7" stroke="#C8102E" stroke-width="1.05" transform="translate(-0.45,0)" />
-      <path d="M0 14L10.5 7" stroke="#C8102E" stroke-width="1.05" transform="translate(0.45,0)" />
-      <path d="M10.5 0V14M0 7H21" stroke="#FFFFFF" stroke-width="4.2" />
-      <path d="M10.5 0V14M0 7H21" stroke="#C8102E" stroke-width="2.4" />
-    </g>
+    <rect width="21" height="14" fill="#012169" />
+    <path d="M0 0L21 14M21 0L0 14" stroke="#FFFFFF" stroke-width="2.8" />
+    <path d="M0 0L10.5 7" stroke="#C8102E" stroke-width="1.05" transform="translate(0,0.45)" />
+    <path d="M21 14L10.5 7" stroke="#C8102E" stroke-width="1.05" transform="translate(0,-0.45)" />
+    <path d="M21 0L10.5 7" stroke="#C8102E" stroke-width="1.05" transform="translate(-0.45,0)" />
+    <path d="M0 14L10.5 7" stroke="#C8102E" stroke-width="1.05" transform="translate(0.45,0)" />
+    <path d="M10.5 0V14M0 7H21" stroke="#FFFFFF" stroke-width="4.2" />
+    <path d="M10.5 0V14M0 7H21" stroke="#C8102E" stroke-width="2.4" />
     <rect x="0.25" y="0.25" width="20.5" height="13.5" rx="2" fill="none" stroke="rgba(22,27,34,0.14)" stroke-width="0.5" />
   </svg>
 )}
@@ -67,7 +56,7 @@ const clipId = `flag-${flag}-${Math.random().toString(36).slice(2, 8)}`;
     height={height}
     viewBox="0 0 21 14"
     aria-hidden="true"
-    class:list={['shrink-0 rounded-[2.2px]', className]}
+    class:list={['shrink-0 overflow-hidden rounded-[2.2px]', className]}
   >
     <rect width="21" height="14" rx="2.2" fill="#FFFFFF" />
     <circle cx="10.5" cy="7" r="3.9" fill="#BC002D" />
@@ -82,18 +71,13 @@ const clipId = `flag-${flag}-${Math.random().toString(36).slice(2, 8)}`;
     height={height}
     viewBox="0 0 21 14"
     aria-hidden="true"
-    class:list={['shrink-0 rounded-[2.2px]', className]}
+    class:list={['shrink-0 overflow-hidden rounded-[2.2px]', className]}
   >
-    <defs>
-      <clipPath id={clipId}><rect width="21" height="14" rx="2.2" /></clipPath>
-    </defs>
-    <g clip-path={`url(#${clipId})`}>
-      <rect width="21" height="14" fill="#AA151B" />
-      <rect y="3.5" width="21" height="7" fill="#F1BF00" />
-      <rect x="5" y="5.1" width="2.5" height="3.2" rx="0.6" fill="#AA151B" />
-      <rect x="5.5" y="5.6" width="1.5" height="1.2" fill="#F1BF00" />
-      <rect x="5.3" y="4.5" width="1.9" height="0.55" rx="0.2" fill="#AA151B" />
-    </g>
+    <rect width="21" height="14" fill="#AA151B" />
+    <rect y="3.5" width="21" height="7" fill="#F1BF00" />
+    <rect x="5" y="5.1" width="2.5" height="3.2" rx="0.6" fill="#AA151B" />
+    <rect x="5.5" y="5.6" width="1.5" height="1.2" fill="#F1BF00" />
+    <rect x="5.3" y="4.5" width="1.9" height="0.55" rx="0.2" fill="#AA151B" />
     <rect x="0.25" y="0.25" width="20.5" height="13.5" rx="2" fill="none" stroke="rgba(22,27,34,0.14)" stroke-width="0.5" />
   </svg>
 )}
@@ -105,23 +89,20 @@ const clipId = `flag-${flag}-${Math.random().toString(36).slice(2, 8)}`;
     height={height}
     viewBox="0 0 21 14"
     aria-hidden="true"
-    class:list={['shrink-0 rounded-[2.2px]', className]}
+    class:list={['shrink-0 overflow-hidden rounded-[2.2px]', className]}
   >
     <rect width="21" height="14" rx="2.2" fill="#FFFFFF" />
-    {/* Taegeuk */}
     <g transform="translate(10.5 7) rotate(-30)">
       <path d="M-3 0A3 3 0 0 1 3 0Z" fill="#CD2E3A" />
       <path d="M-3 0A3 3 0 0 0 3 0Z" fill="#0047A0" />
       <circle cx="-1.5" cy="0" r="1.5" fill="#CD2E3A" />
       <circle cx="1.5" cy="0" r="1.5" fill="#0047A0" />
     </g>
-    {/* Top-left: Geon (3 solid bars) */}
     <g transform="translate(4.6 3.5) rotate(-52)" stroke="#161B22" stroke-width="0.6" stroke-linecap="butt">
       <line x1="-1.5" y1="-1" x2="1.5" y2="-1" />
       <line x1="-1.5" y1="0" x2="1.5" y2="0" />
       <line x1="-1.5" y1="1" x2="1.5" y2="1" />
     </g>
-    {/* Bottom-right: Gon (3 broken bars) */}
     <g transform="translate(16.4 10.5) rotate(-52)" stroke="#161B22" stroke-width="0.6" stroke-linecap="butt">
       <line x1="-1.5" y1="-1" x2="-0.25" y2="-1" />
       <line x1="0.25" y1="-1" x2="1.5" y2="-1" />
@@ -130,7 +111,6 @@ const clipId = `flag-${flag}-${Math.random().toString(36).slice(2, 8)}`;
       <line x1="-1.5" y1="1" x2="-0.25" y2="1" />
       <line x1="0.25" y1="1" x2="1.5" y2="1" />
     </g>
-    {/* Top-right: Gam (broken, solid, broken) */}
     <g transform="translate(16.4 3.5) rotate(52)" stroke="#161B22" stroke-width="0.6" stroke-linecap="butt">
       <line x1="-1.5" y1="-1" x2="-0.25" y2="-1" />
       <line x1="0.25" y1="-1" x2="1.5" y2="-1" />
@@ -138,7 +118,6 @@ const clipId = `flag-${flag}-${Math.random().toString(36).slice(2, 8)}`;
       <line x1="-1.5" y1="1" x2="-0.25" y2="1" />
       <line x1="0.25" y1="1" x2="1.5" y2="1" />
     </g>
-    {/* Bottom-left: Ri (solid, broken, solid) */}
     <g transform="translate(4.6 10.5) rotate(52)" stroke="#161B22" stroke-width="0.6" stroke-linecap="butt">
       <line x1="-1.5" y1="-1" x2="1.5" y2="-1" />
       <line x1="-1.5" y1="0" x2="-0.25" y2="0" />

@@ -272,8 +272,22 @@
   animation: map-ping 2.8s cubic-bezier(0, 0, 0.2, 1) infinite;
 }
 
-@keyframes border-beam-spin {
-  to { offset-distance: 100%; }
+/* Explicit viewport ranges for SocialDock (avoids Tailwind v4 rem/px @media ordering collision) */
+.social-dock-desktop,
+.social-dock-tablet {
+  display: none;
+}
+
+@media (min-width: 1080px) {
+  .social-dock-desktop {
+    display: block;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1079px) {
+  .social-dock-tablet {
+    display: block;
+  }
 }
 
 /* Native View Transitions circular reveal support */
@@ -384,6 +398,8 @@ div[id="github"] {
   .no-print,
   header[data-site-nav],
   aside[data-social-dock],
+  .social-dock-desktop,
+  .social-dock-tablet,
   div[data-japanese-backdrop] {
     display: none !important;
   }
@@ -404,7 +420,7 @@ div[id="github"] {
   }
 
   /* When printing while ResumeModal is open on the portfolio page */
-  body[data-resume-modal-open="true"] > *:not([data-radix-portal]) {
+  body[data-resume-modal-open="true"] > *:not([data-resume-dialog-content]) {
     display: none !important;
   }
 
@@ -413,7 +429,11 @@ div[id="github"] {
   }
 
   body[data-resume-modal-open="true"] [data-resume-dialog-content] {
+    display: block !important;
     position: static !important;
+    --tw-translate-x: 0px !important;
+    --tw-translate-y: 0px !important;
+    translate: 0px 0px !important;
     transform: none !important;
     inset: auto !important;
     max-width: none !important;

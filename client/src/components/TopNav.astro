@@ -35,12 +35,13 @@ const sectionHref = (hash: string) => (isHome ? hash : `${homeHref}${hash}`);
       <span class="hidden font-display text-[15px] font-bold tracking-[-0.015em] sm:inline">
         {displayName}
       </span>
-      <span class="font-display text-[15px] font-bold tracking-[-0.015em] sm:hidden">
+      <span class="font-display hidden text-[15px] font-bold tracking-[-0.015em] min-[360px]:inline sm:hidden">
         {shortFirstName}
       </span>
+      <span class="sr-only min-[360px]:hidden">{displayName}</span>
     </a>
 
-    <nav class="hidden items-center gap-1 md:flex" aria-label="Primary">
+    <nav class="hidden items-center gap-1 md:flex" aria-label={copy.primaryAria}>
       <a
         href={sectionHref('#about')}
         class="inline-flex min-h-[44px] items-center rounded-lg px-3 text-[13.5px] font-medium text-[var(--text-secondary)] no-underline transition-colors hover:text-[var(--text-primary)]"
@@ -76,13 +77,13 @@ const sectionHref = (hash: string) => (isHome ? hash : `${homeHref}${hash}`);
     </nav>
 
     <div class="flex items-center gap-1.5">
-      {/* Compact mobile Blog pill */}
+      {/* Compact mobile Blog pill (hidden below 380px where Blog lives in mobile drawer to keep 320px header unclipped) */}
       <a
         href={blogHref}
         data-blog-pill-mobile
         aria-label={`${copy.blog} (${copy.blogSoon})`}
         aria-current={routeSuffix === 'blog/' ? 'page' : undefined}
-        class="inline-flex min-h-[44px] items-center md:hidden"
+        class="hidden min-h-[44px] items-center min-[380px]:inline-flex md:hidden"
       >
         <span class="inline-flex items-center gap-1 rounded-full border border-[var(--accent-border)] bg-[var(--accent-subtle)] px-2.5 py-1 text-[11.5px] font-semibold text-[var(--accent-text-dark)]">
           <span class="h-1.5 w-1.5 rounded-full bg-[var(--accent)]" aria-hidden="true" />
@@ -126,7 +127,7 @@ const sectionHref = (hash: string) => (isHome ? hash : `${homeHref}${hash}`);
           </svg>
         </summary>
         <nav
-          aria-label="Mobile"
+          aria-label={copy.mobileAria}
           class="absolute right-0 top-[calc(100%+6px)] z-50 w-52 rounded-xl border border-[var(--border-default)] bg-[var(--bg-card)] p-1.5 shadow-lg"
         >
           <a

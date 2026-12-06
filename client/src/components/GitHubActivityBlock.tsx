@@ -139,35 +139,35 @@ export function GitHubActivityBlock({
             <span className="font-semibold">{githubActivity.terminalCommand}</span>
           </p>
           {/* Aligned tabular columns so null language ('-') never creates '- · Nov 2026' adjacent punctuation */}
-          <div className="space-y-1.5" role="list">
+          <ul className="m-0 list-none space-y-1.5 p-0">
             {githubActivity.terminalRepos.map((repo, idx) => {
               const langDisplay = formatRepoLanguage(repo.language);
               return (
-                <a
-                  key={repo.name}
-                  role="listitem"
-                  href={repo.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  data-terminal-repo={repo.name}
-                  data-language={langDisplay}
-                  className="grid grid-cols-[minmax(0,1fr)_82px_68px] items-center gap-2 rounded px-1 py-0.5 text-[11px] no-underline transition-colors hover:bg-white/6 tabular-nums"
-                >
-                  <span
-                    className={
-                      idx === 0
-                        ? 'truncate font-semibold text-[#F78871]'
-                        : 'truncate font-medium text-[#F1F4F8]'
-                    }
+                <li key={repo.name}>
+                  <a
+                    href={repo.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    data-terminal-repo={repo.name}
+                    data-language={langDisplay}
+                    className="grid grid-cols-[minmax(0,1fr)_82px_68px] items-center gap-2 rounded px-1 py-0.5 text-[11px] no-underline transition-colors hover:bg-white/6 tabular-nums"
                   >
-                    {repo.name}
-                  </span>
-                  <span className="truncate text-[#B8C3D1]">{langDisplay}</span>
-                  <span className="text-right text-[#96A4B8]">{repo.updated[locale]}</span>
-                </a>
+                    <span
+                      className={
+                        idx === 0
+                          ? 'truncate font-semibold text-[#F78871]'
+                          : 'truncate font-medium text-[#F1F4F8]'
+                      }
+                    >
+                      {repo.name}
+                    </span>
+                    <span className="truncate text-[#B8C3D1]">{langDisplay}</span>
+                    <span className="text-right text-[#96A4B8]">{repo.updated[locale]}</span>
+                  </a>
+                </li>
               );
             })}
-          </div>
+          </ul>
         </Terminal>
 
         <div className="flex flex-col justify-between gap-2">

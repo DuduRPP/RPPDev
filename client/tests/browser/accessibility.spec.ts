@@ -106,6 +106,11 @@ test.describe('accessibility, hit targets, reduced motion, and contrast (AC-12)'
     await page.setViewportSize({ width: 1280, height: 800 });
     await page.goto('/');
     await page.getByRole('button', { name: 'Dark mode' }).click();
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+    await expect(page.locator('[data-blog-pill] > span')).toHaveCSS(
+      'background-color',
+      'rgb(43, 27, 29)',
+    );
 
     const blogColors = await page.locator('[data-blog-pill] > span').evaluate((el) => {
       const style = getComputedStyle(el);

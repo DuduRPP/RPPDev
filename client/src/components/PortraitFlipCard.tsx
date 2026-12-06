@@ -65,8 +65,9 @@ export function PortraitFlipCard({
   const resolvedGif = `${basePrefix}${avatarGifSrc}`;
   const resolvedPhoto = photoSrc ? `${basePrefix}${photoSrc}` : null;
 
+  const motionAllowed = prefersReduced === false;
   // Lazy-load 4.9 MB GIF ONLY after hydration, when avatar side is active, unpaused, and reduced motion is off.
-  const shouldPlayGif = Boolean(hydrated && isAvatar && !prefersReduced && !userPaused && !gifFailed);
+  const shouldPlayGif = Boolean(hydrated && isAvatar && motionAllowed && !userPaused && !gifFailed);
   const avatarImageSrc = shouldPlayGif ? resolvedGif : resolvedPoster;
 
   const toggleFlip = React.useCallback(() => {
@@ -82,7 +83,7 @@ export function PortraitFlipCard({
   );
 
   const handlePointerMove = (event: React.PointerEvent<HTMLDivElement>) => {
-    if (prefersReduced || event.pointerType === 'touch') return;
+    if (!motionAllowed || event.pointerType === 'touch') return;
     const el = cardSurfaceRef.current;
     if (!el) return;
     const rect = el.getBoundingClientRect();
@@ -122,7 +123,7 @@ export function PortraitFlipCard({
   };
 
   const flipAriaLabel = isAvatar ? copy.flipToPhoto : copy.flipToAvatar;
-  const beamActive = Boolean(!prefersReduced && (isHovered || isAvatar));
+  const beamActive = Boolean(motionAllowed && (isHovered || isAvatar));
 
   return (
     <MotionConfig reducedMotion="user">
@@ -134,7 +135,7 @@ export function PortraitFlipCard({
         <div
           ref={cardSurfaceRef}
           className="relative h-[196px] w-[162px] select-none md:h-[300px] md:w-[244px]"
-          style={{ perspective: prefersReduced ? undefined : '1000px' }}
+          style={{ perspective: motionAllowed ? '1000px' : undefined }}
           onPointerEnter={(event) => {
             if (event.pointerType !== 'touch') setIsHovered(true);
           }}
@@ -172,23 +173,23 @@ export function PortraitFlipCard({
             onClick={toggleFlip}
             onKeyDown={handleCardKeyDown}
             animate={
-              prefersReduced
-                ? { rotateX: 0, rotateY: 0 }
-                : {
-                    rotateY: isAvatar ? 180 : 0,
+              motionAllowed
+                ? {
+                    rotateY: (isAvatar ? 180 : 0) + tilt.ry,
                     rotateX: tilt.rx,
                   }
+                : { rotateX: 0, rotateY: 0 }
             }
             transition={
-              prefersReduced
-                ? { duration: 0 }
-                : {
+              motionAllowed
+                ? {
                     rotateY: { type: 'spring', stiffness: 260, damping: 24 },
                     rotateX: { type: 'spring', stiffness: 220, damping: 24 },
                   }
+                : { duration: 0 }
             }
             style={{
-              transformStyle: prefersReduced ? 'flat' : 'preserve-3d',
+              transformStyle: motionAllowed ? 'preserve-3d' : 'flat',
             }}
             className="relative h-full w-full cursor-pointer rounded-[20px] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--accent)]"
           >
@@ -196,8 +197,8 @@ export function PortraitFlipCard({
             <div
               data-portrait-face="front"
               style={{
-                backfaceVisibility: prefersReduced ? 'visible' : 'hidden',
-                display: prefersReduced && isAvatar ? 'none' : 'flex',
+                backfaceVisibility: motionAllowed ? 'hidden' : 'visible',
+                display: !motionAllowed && isAvatar ? 'none' : 'flex',
               }}
               className="absolute inset-0 flex-col justify-between overflow-hidden rounded-[20px] border border-[var(--accent-border)] bg-[var(--bg-card)] p-2.5 shadow-sm md:p-3.5"
             >
@@ -233,7 +234,7 @@ export function PortraitFlipCard({
                     </span>
                   </div>
 
-                  <div className="flex flex-col items-center justify-center gap-2 py-1 text-center">
+                  <div className="flex flex-1 flex-col items-center justify-center gap-2 py-1 text-center">
                     <div className="flex h-12 w-12 items-center justify-center rounded-full border border-dashed border-[var(--border-strong)] bg-[var(--bg-subtle)]/75 text-[var(--text-muted)] md:h-16 md:w-16">
                       <User className="h-5 w-5 md:h-7 md:w-7" strokeWidth={1.6} aria-hidden="true" />
                     </div>
@@ -241,13 +242,16 @@ export function PortraitFlipCard({
                       <p className="text-[11.5px] font-semibold text-[var(--text-primary)] md:text-[13px]">
                         {copy.placeholderTitle}
                       </p>
-                      <p className="text-[9.5px] text-[var(--text-muted)] md:hidden">
+                      <p className="mt-0.5 text-[9.5px] text-[var(--text-muted)] md:hidden">
                         {copy.placeholderHint}
                       </p>
                     </div>
                   </div>
 
-                  <div className="flex items-center justify-between gap-2 rounded-xl border border-[var(--border-default)] bg-[var(--bg-subtle)]/65 px-2 py-1.5 md:px-2.5 md:py-2">
+                  <div
+                    data-portrait-hint-bar
+                    className="hidden items-center justify-between gap-2 rounded-xl border border-[var(--border-default)] bg-[var(--bg-subtle)]/65 px-2.5 py-2 md:flex"
+                  >
                     <div className="flex items-center gap-2 min-w-0">
                       <img
                         src={resolvedPoster}
@@ -273,9 +277,9 @@ export function PortraitFlipCard({
             <div
               data-portrait-face="back"
               style={{
-                backfaceVisibility: prefersReduced ? 'visible' : 'hidden',
-                transform: prefersReduced ? 'none' : 'rotateY(180deg)',
-                display: prefersReduced && !isAvatar ? 'none' : 'flex',
+                backfaceVisibility: motionAllowed ? 'hidden' : 'visible',
+                transform: motionAllowed ? 'rotateY(180deg)' : 'none',
+                display: !motionAllowed && !isAvatar ? 'none' : 'flex',
               }}
               className="absolute inset-0 flex-col justify-between overflow-hidden rounded-[20px] border border-[var(--accent-border)] bg-[var(--bg-card)] p-2.5 shadow-sm md:p-3.5"
             >
@@ -317,7 +321,7 @@ export function PortraitFlipCard({
           </motion.div>
 
           {/* Desktop pause/play sibling button outside role="button" surface to avoid nested interactive controls */}
-          {isAvatar && !prefersReduced && (
+          {isAvatar && motionAllowed && (
             <button
               type="button"
               data-avatar-pause="desktop"
@@ -355,7 +359,7 @@ export function PortraitFlipCard({
             <span>{isAvatar ? copy.flipToPhoto : copy.flipToAvatarMobile}</span>
           </button>
 
-          {isAvatar && !prefersReduced && (
+          {isAvatar && motionAllowed && (
             <button
               type="button"
               data-avatar-pause="mobile"

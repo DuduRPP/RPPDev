@@ -23,10 +23,11 @@ test('enforces verified facts, active positioning, and plain "Resume" in English
   const expectedTenure = formatTenure({ year: 2025, month: 10 }, 'en');
 
   assert.equal($home('html').attr('lang'), 'en');
-  assert.equal(/r[eé]sumé/i.test(homeText), false, 'Accented résumé forbidden in EN home');
-  assert.equal(/r[eé]sumé/i.test(resumeText), false, 'Accented résumé forbidden in EN resume');
-  assert.equal(/r[eé]sumé/i.test($home('title').text()), false, 'Accented résumé forbidden in EN title');
-  assert.equal(/r[eé]sumé/i.test($resume('title').text()), false, 'Accented résumé forbidden in EN resume title');
+  const accentedResume = /résum[eé]|resumé/i;
+  assert.equal(accentedResume.test(homeText), false, 'Accented résumé forbidden in EN home');
+  assert.equal(accentedResume.test(resumeText), false, 'Accented résumé forbidden in EN resume');
+  assert.equal(accentedResume.test($home('title').text()), false, 'Accented résumé forbidden in EN title');
+  assert.equal(accentedResume.test($resume('title').text()), false, 'Accented résumé forbidden in EN resume title');
 
   for (const required of [
     'Eduardo Rambauske',
@@ -45,6 +46,7 @@ test('enforces verified facts, active positioning, and plain "Resume" in English
     '10+ person',
     'H1 2026 Manager-Selected Award',
     'High Performance',
+    'a Chromium-based Windows application',
     '10+ potential',
     'Claude Code, Codex, and Gemini',
     'internal Samsung/SiDi AI tools',
@@ -156,6 +158,8 @@ test('enforces verified pt-BR facts and masculine "no SiDi" on /pt-br/ and /pt-b
     'Eduardo Rambauske',
     'Engenheiro de Software e IA',
     'Backend e Sistemas',
+    'Contribuindo no SiDi',
+    'vagas após a graduação',
     'Engenharia de IA',
     'Estagiário',
     'Samsung',

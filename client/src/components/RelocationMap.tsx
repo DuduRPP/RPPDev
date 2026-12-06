@@ -27,11 +27,13 @@ export function RelocationMap({ copy }: RelocationMapProps) {
       className="mt-4 rounded-2xl border border-[var(--border-default)] bg-[var(--bg-card)] p-4 sm:p-5"
     >
       <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <h3 className="hidden text-[14px] font-bold tracking-[-0.01em] text-[var(--text-primary)] sm:block">
-          {copy.heading}
-        </h3>
-        <h3 className="font-mono text-[11px] font-bold tracking-[0.1em] text-[var(--text-primary)] sm:hidden">
-          {copy.eyebrow}
+        <h3 className="text-[var(--text-primary)]">
+          <span className="hidden text-[14px] font-bold tracking-[-0.01em] sm:inline">
+            {copy.heading}
+          </span>
+          <span className="font-mono text-[11px] font-bold tracking-[0.1em] sm:hidden">
+            {copy.eyebrow}
+          </span>
         </h3>
         <span className="hidden font-mono text-[10.5px] text-[var(--text-muted)] tabular-nums sm:inline">
           {copy.metaRight}

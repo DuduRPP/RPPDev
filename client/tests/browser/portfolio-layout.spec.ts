@@ -21,6 +21,24 @@ test.describe('responsive layout, fold framing, and dock (AC-1, AC-4, AC-5)', ()
           innerWidth: window.innerWidth,
         }));
         expect(metrics.scrollWidth).toBeLessThanOrEqual(metrics.innerWidth);
+
+        // Verify visible sticky header controls stay unclipped inside the viewport (B4)
+        const clipped = await page.evaluate(() => {
+          const vw = window.innerWidth;
+          return Array.from(document.querySelectorAll('header[data-site-nav] a, header[data-site-nav] button, header[data-site-nav] summary'))
+            .filter((el) => {
+              const style = getComputedStyle(el);
+              if (style.display === 'none' || style.visibility === 'hidden') return false;
+              const rect = el.getBoundingClientRect();
+              return rect.width > 0 && rect.height > 0;
+            })
+            .filter((el) => {
+              const rect = el.getBoundingClientRect();
+              return rect.left < -0.5 || rect.right > vw + 0.5;
+            })
+            .map((el) => ({ text: el.textContent?.trim(), rect: el.getBoundingClientRect().toJSON() }));
+        });
+        expect(clipped, `Clipped header controls at ${vp.width}px on ${path}`).toEqual([]);
       });
     }
   }
@@ -77,16 +95,21 @@ test.describe('responsive layout, fold framing, and dock (AC-1, AC-4, AC-5)', ()
       .locator('[data-map-callout]')
       .evaluateAll((els) => els.filter((el) => getComputedStyle(el).display !== 'none').length);
     expect(visibleCallouts).toBe(0);
+
+    // Placeholder bottom desktop hint bar stays hidden on mobile (V3)
+    await expect(page.locator('[data-portrait-hint-bar]')).toBeHidden();
   });
 
-  test('positions SocialDock cleanly across desktop, tablet, and mobile viewports', async ({ page }) => {
+  test('positions SocialDock cleanly across desktop, tablet, and mobile viewports (B2, B3, V1)', async ({ page }) => {
     // Desktop >= 1080px: right outer rail without overlapping 840px main lane
     await page.setViewportSize({ width: 1280, height: 800 });
     await page.goto('/');
 
     const desktopDock = page.locator('[data-social-dock="desktop"]');
+    const tabletDock = page.locator('[data-social-dock="tablet"]');
     const mainFrame = page.locator('.shoji-frame');
     await expect(desktopDock).toBeVisible();
+    await expect(tabletDock).toBeHidden();
 
     const dockBox = await desktopDock.boundingBox();
     const frameBox = await mainFrame.boundingBox();
@@ -94,24 +117,50 @@ test.describe('responsive layout, fold framing, and dock (AC-1, AC-4, AC-5)', ()
     expect(frameBox).not.toBeNull();
     expect(dockBox!.x).toBeGreaterThanOrEqual(frameBox!.x + frameBox!.width - 1);
 
+    // Scrolled desktop must NEVER render duplicate horizontal tablet dock (V1)
+    await page.evaluate(() => window.scrollTo(0, 600));
+    await expect(desktopDock).toBeVisible();
+    await expect(tabletDock).toBeHidden();
+
+    // Radix tooltip opens with plain "Resume" on both hover and keyboard focus (B2)
     const dockResume = desktopDock.locator('[data-dock-resume]');
     await expect(dockResume).toHaveAttribute('aria-label', 'Resume');
+    await dockResume.hover();
+    await expect(page.getByRole('tooltip', { name: 'Resume' })).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(page.getByRole('tooltip', { name: 'Resume' })).toBeHidden();
+    await page.mouse.move(10, 10);
+    await dockResume.focus();
+    await expect(page.getByRole('tooltip', { name: 'Resume' })).toBeVisible();
+
     await dockResume.click();
     await expect(page.getByRole('dialog')).toBeVisible();
     await page.keyboard.press('Escape');
     await expect(page.getByRole('dialog')).toBeHidden();
 
-    // Tablet 900x800: hidden at y = 0, revealed past Hero CTAs
+    // Tablet 900x800: hidden at y = 0, revealed & centered past Hero CTAs (B3)
     await page.setViewportSize({ width: 900, height: 800 });
     await page.evaluate(() => window.scrollTo(0, 0));
-    const tabletDock = page.locator('[data-social-dock="tablet"]');
+    await expect(desktopDock).toBeHidden();
     await expect(tabletDock).toHaveAttribute('data-visible', 'false');
-    await page.evaluate(() => window.scrollTo(0, 520));
+    await page.evaluate(() => window.scrollTo(0, 600));
     await expect(tabletDock).toHaveAttribute('data-visible', 'true');
+    const tabletBox = await tabletDock.boundingBox();
+    expect(tabletBox).not.toBeNull();
+    const boxCenterX = tabletBox!.x + tabletBox!.width / 2;
+    expect(Math.abs(boxCenterX - 450)).toBeLessThanOrEqual(2);
 
     // Mobile 390x844: both docks hidden
     await page.setViewportSize({ width: 390, height: 844 });
     await expect(desktopDock).toBeHidden();
     await expect(tabletDock).toBeHidden();
+  });
+
+  test('resolves Footer Top (#top) anchor on portfolio and /blog/ routes (B6)', async ({ page }) => {
+    for (const route of ['/', '/blog/', '/ja/blog/', '/pt-br/blog/']) {
+      await page.goto(route);
+      await expect(page.locator('#top')).toHaveCount(1);
+      await expect(page.locator('footer [data-footer-top]')).toHaveAttribute('href', '#top');
+    }
   });
 });

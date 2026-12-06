@@ -28,6 +28,29 @@ test.describe('Resume modal, /resume/ route, and print view (AC-10)', () => {
     await expect(trigger).toBeFocused();
   });
 
+  test('renders open ResumeModal visibly when emulating print media (B1)', async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await page.goto('/');
+
+    await page.locator('[data-resume-trigger]').click();
+    const dialog = page.locator('[data-resume-dialog-content]');
+    await expect(dialog).toBeVisible();
+
+    await page.emulateMedia({ media: 'print' });
+    await expect(dialog).toBeVisible();
+    await expect(page.locator('[data-resume-dialog-content] [data-resume-sheet]')).toBeVisible();
+
+    const box = await dialog.boundingBox();
+    expect(box).not.toBeNull();
+    expect(box!.x).toBeGreaterThanOrEqual(0);
+    expect(box!.y).toBeGreaterThanOrEqual(0);
+    expect(box!.width).toBeGreaterThan(200);
+    expect(box!.height).toBeGreaterThan(200);
+
+    // Background page shell stays hidden while printing the modal
+    await expect(page.locator('header[data-site-nav]')).toBeHidden();
+  });
+
   test('navigates to /resume/, toggles theme in toolbar, preserves /resume/ across locales, and hides chrome in print', async ({
     page,
   }) => {

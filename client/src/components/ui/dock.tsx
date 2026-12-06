@@ -27,7 +27,7 @@ export function Dock({
     <DockContext.Provider value={{ mousePos, orientation }}>
       <div
         onMouseMove={(event) => {
-          if (prefersReduced) return;
+          if (prefersReduced !== false) return;
           mousePos.set(orientation === 'vertical' ? event.clientY : event.clientX);
         }}
         onMouseLeave={() => mousePos.set(Infinity)}
@@ -44,47 +44,67 @@ export function Dock({
   );
 }
 
-interface DockIconProps {
+interface DockIconProps extends React.HTMLAttributes<HTMLDivElement> {
   children: React.ReactNode;
-  className?: string;
 }
 
-export function DockIcon({ children, className }: DockIconProps) {
-  const ctx = React.useContext(DockContext);
-  const prefersReduced = useReducedMotion();
-  const ref = React.useRef<HTMLDivElement | null>(null);
-  const fallbackMouse = useMotionValue(Infinity);
-  const mousePos = ctx?.mousePos ?? fallbackMouse;
-  const orientation = ctx?.orientation ?? 'vertical';
+export const DockIcon = React.forwardRef<HTMLDivElement, DockIconProps>(
+  ({ children, className, style, ...props }, forwardedRef) => {
+    const ctx = React.useContext(DockContext);
+    const prefersReduced = useReducedMotion();
+    const innerRef = React.useRef<HTMLDivElement | null>(null);
+    const fallbackMouse = useMotionValue(Infinity);
+    const mousePos = ctx?.mousePos ?? fallbackMouse;
+    const orientation = ctx?.orientation ?? 'vertical';
 
-  const distance = useTransform(mousePos, (val) => {
-    const bounds = ref.current?.getBoundingClientRect();
-    if (!bounds || !Number.isFinite(val)) return Infinity;
-    const center =
-      orientation === 'vertical'
-        ? bounds.top + bounds.height / 2
-        : bounds.left + bounds.width / 2;
-    return val - center;
-  });
-
-  const scaleRaw = useTransform(distance, [-96, 0, 96], [1, 1.12, 1]);
-  const scale = useSpring(scaleRaw, { mass: 0.12, stiffness: 220, damping: 18 });
-
-  if (prefersReduced) {
-    return (
-      <div className={cn('flex items-center justify-center', className)}>
-        {children}
-      </div>
+    const setRefs = React.useCallback(
+      (node: HTMLDivElement | null) => {
+        innerRef.current = node;
+        if (typeof forwardedRef === 'function') {
+          forwardedRef(node);
+        } else if (forwardedRef) {
+          forwardedRef.current = node;
+        }
+      },
+      [forwardedRef],
     );
-  }
 
-  return (
-    <motion.div
-      ref={ref}
-      style={{ scale }}
-      className={cn('flex items-center justify-center', className)}
-    >
-      {children}
-    </motion.div>
-  );
-}
+    const distance = useTransform(mousePos, (val) => {
+      const bounds = innerRef.current?.getBoundingClientRect();
+      if (!bounds || !Number.isFinite(val)) return Infinity;
+      const center =
+        orientation === 'vertical'
+          ? bounds.top + bounds.height / 2
+          : bounds.left + bounds.width / 2;
+      return val - center;
+    });
+
+    const scaleRaw = useTransform(distance, [-96, 0, 96], [1, 1.12, 1]);
+    const scale = useSpring(scaleRaw, { mass: 0.12, stiffness: 220, damping: 18 });
+
+    if (prefersReduced !== false) {
+      return (
+        <div
+          ref={setRefs}
+          style={style}
+          className={cn('flex items-center justify-center', className)}
+          {...props}
+        >
+          {children}
+        </div>
+      );
+    }
+
+    return (
+      <motion.div
+        ref={setRefs}
+        style={{ ...style, scale }}
+        className={cn('flex items-center justify-center', className)}
+        {...(props as Record<string, unknown>)}
+      >
+        {children}
+      </motion.div>
+    );
+  },
+);
+DockIcon.displayName = 'DockIcon';

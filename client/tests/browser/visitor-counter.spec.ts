@@ -82,4 +82,32 @@ test.describe('visitor counter (AC-6)', () => {
     await expect(page.locator('[data-visitor-counter]')).toContainText('--');
     await expect(page.locator('[data-visitor-counter]')).toHaveAttribute('data-state', 'placeholder');
   });
+
+  test('animates and formats localized pt-BR count (1.248) when motion is allowed', async ({ browser }) => {
+    const context = await browser.newContext({ reducedMotion: 'no-preference' });
+    const page = await context.newPage();
+
+    await page.route('http://127.0.0.1:4322/pt-br/', async (route) => {
+      const response = await route.fetch();
+      const body = (await response.text()).replace(
+        '</head>',
+        `<meta name="visitor-counter-api" content="${MOCK_COUNTER_URL}"></head>`,
+      );
+      await route.fulfill({ response, body });
+    });
+
+    await page.route(MOCK_COUNTER_URL, async (route) => {
+      await route.fulfill({
+        status: 200,
+        contentType: 'application/json',
+        body: JSON.stringify({ count: 1248 }),
+      });
+    });
+
+    await page.goto('/pt-br/');
+    const counter = page.locator('[data-visitor-counter]');
+    await expect(counter).toHaveAttribute('data-state', 'live');
+    await expect(counter).toContainText('1.248', { timeout: 5000 });
+    await context.close();
+  });
 });

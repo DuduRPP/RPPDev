@@ -23,16 +23,16 @@ export function WordRotate({ pairs, duration = 3600, className }: WordRotateProp
   }, []);
 
   React.useEffect(() => {
-    if (!hydrated || prefersReduced || pairs.length <= 1) return;
+    if (!hydrated || prefersReduced !== false || pairs.length <= 1) return;
     const timer = window.setInterval(() => {
       setIndex((prev) => (prev + 1) % pairs.length);
     }, duration);
     return () => window.clearInterval(timer);
   }, [duration, hydrated, pairs.length, prefersReduced]);
 
-  const current = prefersReduced ? pairs[0] : pairs[index] ?? pairs[0];
+  const current = prefersReduced !== false ? pairs[0] : pairs[index] ?? pairs[0];
 
-  if (!hydrated || prefersReduced || pairs.length <= 1) {
+  if (!hydrated || prefersReduced !== false || pairs.length <= 1) {
     return (
       <div className={cn('flex flex-wrap items-center gap-x-2.5 gap-y-1.5', className)}>
         <span className="inline-flex items-center rounded-lg border border-[var(--accent-border)] bg-[var(--accent-subtle)] px-2.5 py-1 text-[var(--accent-text-dark)]">
