@@ -1,12 +1,20 @@
 <p align="center"><img src="public/favicon.svg" width="48" height="48" alt=""></p>
 
-<h1 align="center">Cloud Resume</h1>
-<p align="center">A static résumé in English, Japanese, and Brazilian Portuguese.</p>
-<p align="center"><a href="https://github.com/DuduRPP/RPPDev/actions/workflows/client.yml"><img src="https://github.com/DuduRPP/RPPDev/actions/workflows/client.yml/badge.svg" alt="Client verification"></a></p>
+<h1 align="center">RPPDev Client</h1>
+<p align="center">Tri-locale minimalist portfolio, printable one-page Resume, and blog scaffold in English, Japanese, and Brazilian Portuguese.</p>
+<p align="center"><a href="https://github.com/DuduRPP/RPPDev/actions/workflows/client.yml"><img src="https://github.com/DuduRPP/RPPDev/actions/workflows/client.yml/badge.svg?branch=main" alt="Client verification"></a></p>
+
+## Routes
+
+| Locale | Portfolio | Printable Resume | Blog (coming soon) |
+| --- | --- | --- | --- |
+| English (`en`) | `/` | `/resume/` | `/blog/` |
+| Japanese (`ja`) | `/ja/` | `/ja/resume/` | `/ja/blog/` |
+| Portuguese (`pt-BR`) | `/pt-br/` | `/pt-br/resume/` | `/pt-br/blog/` |
 
 ## Run locally
 
-Use Node.js 22.23.4 or later and npm.
+Requires Node.js `>= 22.23.4` (CI uses Node.js `26`). On Windows PowerShell with restricted script policies, invoke `npm.cmd` and `npx.cmd`.
 
 ```sh
 cd client
@@ -14,11 +22,11 @@ npm ci
 npm run astro -- dev --background
 ```
 
-Open the local URL printed by Astro. Use `npm run astro -- dev stop` to stop the background server.
+Stop the background dev server with `npm run astro -- dev stop`.
 
 ## Build and verify
 
-Run these commands from `client/`.
+From `client/`:
 
 ```sh
 npm run build
@@ -27,21 +35,94 @@ npx playwright install chromium
 npm run test:e2e
 ```
 
-The build writes English to `dist/index.html`, Japanese to `dist/ja/index.html`, and Brazilian Portuguese to `dist/pt-br/index.html`. Use `npm test` to check the generated copy and markup. Use Playwright for behavior that needs a browser, such as keyboard interaction, navigation, and theme persistence. Playwright starts Astro Preview for the built site. On Linux, use `npx playwright install --with-deps chromium` to install the browser and its system dependencies.
+GitHub Pages base-path check:
 
-## Structure
+```sh
+ASTRO_BASE_PATH=/RPPDev/ npm run build
+ASTRO_BASE_PATH=/RPPDev/ npm test
+```
 
-Astro builds the three routes from a shared layout and typed résumé content. Light is the default. The theme button remembers the preferred mode across routes when browser storage is available. The language disclosure and all three routes work with JavaScript disabled.
+PowerShell equivalent:
 
-[Architecture](../docs/cloud-resume-architecture.md) · [UI/UX guide](../docs/design-system.md) · [Test specification](../docs/cloud-resume-tests.md) · [License](../LICENSE)
+```powershell
+$env:ASTRO_BASE_PATH='/RPPDev/'; npm.cmd run build; npm.cmd test; Remove-Item Env:ASTRO_BASE_PATH
+```
+
+## Asset and content swap guide (AC-14)
+
+All editable configuration lives under `client/src/content/` and `client/public/`. No external icon CDN or map tile server is required at runtime.
+
+### 1. Portrait photo and coding avatar switcher
+- Edit `siteConfig.portrait` in `src/content/site-config.ts`.
+- Add your 4:5 portrait image under `public/images/` (for example `public/images/portrait.webp`), then set `defaultSide: 'photo'`, `photoSrc: '/images/portrait.webp'`, `photoWidth`, and `photoHeight`.
+- To open directly on the coding avatar, set `defaultSide: 'coding-avatar'`.
+- `coding-avatar.gif` (4.9 MB) loads only after flipping to the avatar side when `prefers-reduced-motion` is not active. `coding-avatar.png` (93 KB) serves initial SSR, paused state, reduced motion, and no-JS views.
+
+### 2. Official tech, social, and greeting SVGs
+- Local brand icons live in `public/images/tech/*.svg` (38 official SVGs bundled locally with zero runtime CDN requests).
+- Dark-theme variants use suffix pairs (`aws` / `aws-dark`, `django` / `django-dark`, `astro` / `astro-dark`, `claude` / `claude-dark`, `mcp-dark`, `linkedin` / `linkedin-dark`, `github-light` / `github-dark`, `mail-light` / `mail-dark`) swapped via `.theme-img-light` / `.theme-img-dark` CSS rules.
+- Set `darkPlate: true` on dark-ink single-file SVGs (`.NET`, `Java`, `GitHub Actions`, `OpenAI`) in `src/content/portfolio.ts` to apply a `#E8EDF5` dark-mode backplate.
+- Keep explicit integer `width` and `height` on every `<img>`.
+
+### 3. Refreshing the GitHub activity snapshot
+- Data lives in `src/content/github-activity.ts` (53 weeks / 371 days, total contributions, snapshot date, `terminalRepos`, `recentRepos`).
+- Refresh the raw contribution calendar via GitHub CLI (`gh`):
+
+```sh
+gh api graphql -f query='{ user(login: "DuduRPP") { contributionsCollection { contributionCalendar { totalContributions weeks { contributionDays { date contributionCount } } } } } }' > gh_contrib.json
+gh repo list DuduRPP --source --visibility public --limit 10 --json name,primaryLanguage,updatedAt,url,homepageUrl
+```
+
+- Update `weeks`, `totalContributions`, `snapshotDate`, `snapshotLabel`, `terminalRepos`, and `recentRepos` in `src/content/github-activity.ts`.
+- Keep `language: null` when GitHub returns no primary language (such as `shamu`); `formatRepoLanguage()` displays `'-'`.
+
+### 4. Relocation map markers (`@magicui/dotted-map`)
+- Edit `contact.map.locations` per locale in `src/content/portfolio.ts` (`lat`, `lng`, `label`, `detail`, `mapLabel`, `isBase`, `labelPlacement`, `labelWidth`).
+- Edit geodesic connections in `ARCS` inside `src/components/RelocationMap.tsx`.
+- The map builds inline SVG points via `svg-dotted-map` at SSR time with zero external network calls. Floating in-map SVG callout pills hide below `640px` so mobile views rely on pins, arcs, and readable legend pills.
+
+### 5. Project detail modal gallery and external links
+- Edit `projects.items` per locale in `src/content/portfolio.ts`.
+- To enable the **Screenshots (N)** tab inside `ProjectDetailModal`, drop optimized images into `public/images/projects/` and append entries to `gallery[]` with `kind: 'screenshot'`, `imageSrc`, `imageAlt`, `width`, `height`, `label`, and `caption`.
+- To add action links, populate any subset of `links`:
+  - `website` (`Live Website`)
+  - `repo` (`GitHub Repo`)
+  - `googlePlay` (`Google Play`)
+  - `appStore` (`App Store`)
+  - `docs` (`Docs`)
+- Optional buttons render only when their URL is defined.
+
+### 6. Localized Resume PDFs (`Download PDF`)
+- Drop real PDF files into `client/public/resume/` matching `siteConfig.resumePdfs` in `src/content/site-config.ts`:
+  - `public/resume/resume-en.pdf`
+  - `public/resume/resume-ja.pdf`
+  - `public/resume/resume-pt-br.pdf`
+- `src/lib/resume-pdf.ts` checks `fs.existsSync` at build time. When absent, the UI omits `.pdf` links (zero 404s) and promotes `Print / Save PDF` to the filled primary button.
+
+### 7. Public contact email
+- Replace `siteConfig.email` (`'eduardo@example.com'`) in `src/content/site-config.ts`. It propagates across Hero, Contact, `Copy email`, `mailto:`, `SocialDock`, and `ResumeSheet`.
+
+### 8. Live visitor counter API
+- Set `PUBLIC_VISITOR_COUNTER_API` at build time (e.g., `PUBLIC_VISITOR_COUNTER_API=https://api.example.com/visits npm run build`).
+- Expected response: HTTP `200` JSON with finite non-negative integer (`{ "count": 1248 }` or `{ "visits": 1248 }`, max `999_999_999`).
+- When unset, timed out (`4000ms`), or invalid, the counter stays `--` silently with zero console errors.
+
+### 9. Optional organization logos
+- Edit `organizations.sidi.logo` or `organizations.unicamp.logo` in `src/content/site-config.ts` with `lightSrc`, optional `darkSrc`, `width`, `height`, and `provenance`. Until set, `SiDi` and `IC` monogram tiles render cleanly.
+
+### 10. Blog routes (`/blog/`)
+- Toggle `siteConfig.blog` flags in `src/content/site-config.ts` and replace `src/components/BlogComingSoon.astro` when publishing real articles. Copy for the coming-soon cards lives under `blog` in `src/content/portfolio.ts`.
 
 ## Image provenance
 
-| Local file | Source | Verified checksum |
+| Local file | Source | Notes |
 | --- | --- | --- |
-| `public/images/coding-avatar.gif` | Public profile GIF (410 × 338, 270 frames, 18s loop, 4,927,518 bytes transfer cost; loaded when motion is allowed) | Git blob `08c6b2c022706f7ae8660cc6412fd94102069ab7` |
-| `public/images/coding-avatar.png` | Transparent first-frame PNG poster extracted from `coding-avatar.gif` (410 × 338; used for initial HTML, reduced motion, paused state, and no-JS fallback) | — |
-| `public/images/aws-certified-cloud-practitioner.png` | [Issuer page](https://www.credly.com/org/amazon-web-services/badge/aws-certified-cloud-practitioner) · [Original PNG](https://images.credly.com/images/00634f82-b07f-4bbd-a6bb-53de397fc3a6/image.png) | SHA-256 `EEFA1B3F5751D05B55A82B7CA266FEC564451350A023AE29318C0253589FB1C7` |
-| `public/images/aws-certified-ai-practitioner.png` | [Issuer page](https://www.credly.com/org/amazon-web-services/badge/aws-certified-ai-practitioner) · [Original PNG](https://images.credly.com/images/4d4693bb-530e-4bca-9327-de07f3aa2348/image.png) | SHA-256 `9D15292D5D90829CCF3107844384272C247F22063B71083FB57E7C72AF9D5F04` |
+| `public/images/coding-avatar.gif` | Public profile GIF (410 × 338, 270 frames, 4,927,518 bytes) | Git blob `08c6b2c022706f7ae8660cc6412fd94102069ab7`; lazy-loaded on flip only |
+| `public/images/coding-avatar.png` | First-frame transparent PNG poster (410 × 338) | Initial SSR, paused state, reduced motion, no-JS fallback |
+| `public/images/aws-certified-cloud-practitioner.png` | [Credly badge page](https://www.credly.com/org/amazon-web-services/badge/aws-certified-cloud-practitioner) (600 × 600 RGBA) | SHA-256 `EEFA1B3F5751D05B55A82B7CA266FEC564451350A023AE29318C0253589FB1C7` |
+| `public/images/aws-certified-ai-practitioner.png` | [Credly badge page](https://www.credly.com/org/amazon-web-services/badge/aws-certified-ai-practitioner) (600 × 600 RGBA) | SHA-256 `9D15292D5D90829CCF3107844384272C247F22063B71083FB57E7C72AF9D5F04` |
+| `public/images/tech/*.svg` | Official SVGs from Devicon, Simple Icons, Fluent Emoji (`waving-hand.svg`), and Lucide (`mail-*.svg`) | 38 locally bundled SVGs; zero runtime icon CDNs |
 
-Both issuer PNGs match the artwork linked by the résumé owner's profile. The AWS Certification Program Agreement §1.5 grants credential holders a limited license to display their badge to indicate certification status. This site serves the original 600 × 600 RGBA bytes locally with a transparent background so the current theme surface shows through. [AWS Certification Program Agreement](https://aws.amazon.com/certification/certification-agreement/) · [AWS badge usage rules](https://aws.amazon.com/certification/policies/general-policies/)
+## Links
+
+[Architecture](../docs/architecture.md) · [Design system](../docs/design-system.md) · [Testing](../docs/testing.md) · [License](../LICENSE)
