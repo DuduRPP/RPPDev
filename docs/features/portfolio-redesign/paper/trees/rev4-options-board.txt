@@ -1,0 +1,144 @@
+Frame "portfolio-redesign / rev4-options-board" (47F-0) 1920×1471
+  Frame "Options Board Header" (47G-0) 1816×72
+    Frame "Frame" (47H-0) 688×53
+      SVG "SVG" (47I-0) 42×42
+        SVGVisualElement <rect> "Rect" (47J-0) 42×42
+        SVGVisualElement <rect> "Rect" (47K-0) 35×35
+        SVGVisualElement <path> "Path" (47L-0) 23×16
+      Frame "Frame" (47M-0) 630×53
+        Text "選択肢比較 · REVISION 4 I…" (47N-0) 630×14 "選択肢比較 · REVISION 4 INTERACTIVE OPTIONS BOARD"
+        Text "Design Options & Off…" (47O-0) 630×36 "Design Options & Official Tech Icon Kit"
+    Frame "Frame" (47P-0) 502×31
+      Text "Font A Confirmed: Sh…" (47Q-0) 482×14 "Font A Confirmed: Shippori Mincho B1 + Plus Jakarta Sans + J"...
+      Text "Recommended options …" (47R-0) 502×14 "Recommended options (H1, G1, M1) are applied on main artboar"...
+  Frame "01 Hero Options" (47S-0) 1816×360
+    Frame "Frame" (47T-0) 1754×26
+      Frame "Frame" (47U-0) 597×26
+        Text "01" (47V-0) 15×16 "01"
+        Text "Hero Composition & M…" (47W-0) 572×26 "Hero Composition & Magic UI Text Animation Options"
+      Text "Bigger scale · Hi, I…" (47X-0) 569×14 "Bigger scale · Hi, I'm 👋 · Only 2× AWS & JLPT N1 pills · Pl"...
+    Frame "Frame" (47Y-0) 1754×264
+      Frame "Frame" (47Z-0) 868×264
+        Frame "Frame" (480-0) 820×20
+          Text "OPTION H1 · APPLIED" (481-0) 114×12 "OPTION H1 · APPLIED"
+          Frame "Frame" (482-0) 79×20
+            ... 1 children
+        Frame "Frame" (484-0) 820×156
+          Frame "Frame" (485-0) 670×113
+            ... 4 children
+          Frame "Frame" (48F-0) 96×118
+            ... 1 children
+        Text "Open airy shoji canv…" (48H-0) 820×16 "Open airy shoji canvas. Maximum readability and Tokyo monogr"...
+      Frame "Frame" (48I-0) 866×264
+        Frame "Frame" (48J-0) 820×22
+          Text "OPTION H2 · DRAMATIC…" (48K-0) 162×12 "OPTION H2 · DRAMATIC EFFECT"
+          Frame "Frame" (48L-0) 93×22
+            ... 1 children
+        Frame "Frame" (48N-0) 820×156
+          Frame "Frame" (48O-0) 670×108
+            ... 4 children
+          Frame "Frame" (48V-0) 96×118
+            ... 1 children
+        Text "Higher visual warmth…" (48X-0) 820×16 "Higher visual warmth and motion punch inside a framed hero c"...
+  Frame "02 Photo GIF Gesture Options" (48Y-0) 1816×346
+    Frame "Frame" (48Z-0) 1754×26
+      Frame "Frame" (490-0) 770×26
+        Text "02" (491-0) 15×16 "02"
+        Text "Photo ⇄ GIF Avatar S…" (492-0) 745×26 "Photo ⇄ GIF Avatar Switcher — Gestures & Animation Spec (3 O"...
+      Text "All 3 lazy-load the …" (493-0) 535×14 "All 3 lazy-load the 4.9MB GIF on flip & show static PNG on p"...
+    Frame "Frame" (494-0) 1754×250
+      Frame "Frame" (495-0) 575×250
+        Frame "Frame" (496-0) 535×20
+          Text "OPTION G1 · APPLIED" (497-0) 114×12 "OPTION G1 · APPLIED"
+          Frame "Frame" (498-0) 74×20
+            ... 1 children
+        Text "3D Spring Card Flip …" (49A-0) 535×18 "3D Spring Card Flip + Stacked Peek + Cursor Tilt"
+        Frame "Frame" (49B-0) 535×110
+          Frame "Frame" (49C-0) 148×84
+            ... 2 children
+          Text "→" (49G-0) 16×20 "→"
+          Frame "Frame" (49H-0) 148×84
+            ... 2 children
+          Text "→" (49L-0) 16×20 "→"
+          Frame "Frame" (49M-0) 148×84
+            ... 2 children
+        Text "Gestures: Click card…" (49P-0) 535×32 "Gestures: Click card/button, horizontal touch swipe (≥40px),"...
+      Frame "Frame" (49Q-0) 573×250
+        Text "OPTION G2 · RADIAL W…" (49R-0) 535×12 "OPTION G2 · RADIAL WIPE"
+        Text "Circular Clip-Path I…" (49S-0) 535×18 "Circular Clip-Path Iris Reveal"
+        Frame "Frame" (49T-0) 535×96
+          Frame "Frame" (49U-0) 72×72
+            ... 1 children
+          Text "clip-path:
+circle(0%…" (49W-0) 92×60 "clip-path:\ncircle(0% → 150%\nat clickX clickY)\n420ms ease-out"
+        Text "Gestures: Click anyw…" (49X-0) 535×32 "Gestures: Click anywhere on portrait; ink-drop ripple expand"...
+      Frame "Frame" (49Y-0) 573×250
+        Text "OPTION G3 · INTERACT…" (49Z-0) 535×12 "OPTION G3 · INTERACTIVE SLIDER"
+        Text "Draggable Before / A…" (4A0-0) 535×18 "Draggable Before / After Split Curtain"
+        Frame "Frame" (4A1-0) 535×96
+          Frame "Frame" (4A2-0) 92×72
+            ... 3 children
+          Text "Drag ⇄ handle
+Double…" (4A7-0) 103×60 "Drag ⇄ handle\nDouble-click toggle\n← / → keyboard\nrole="slide"...
+        Text "Gestures: Grab & dra…" (4A8-0) 535×32 "Gestures: Grab & drag vertical divider to reveal real photo "...
+  Frame "03 GitHub Section Options" (4A9-0) 1816×334
+    Frame "Frame" (4AA-0) 1754×26
+      Frame "Frame" (4AB-0) 551×26
+        Text "03" (4AC-0) 15×16 "03"
+        Text "GitHub Activity & "M…" (4AD-0) 526×26 "GitHub Activity & "More Projects" Section Options"
+      Text "Real verified DuduRP…" (4AE-0) 495×14 "Real verified DuduRPP contribution data: 318 contributions ("...
+    Frame "Frame" (4AF-0) 1754×238
+      Frame "Frame" (4AG-0) 868×238
+        Frame "Frame" (4AH-0) 828×20
+          Text "OPTION M1 · HEATMAP …" (4AI-0) 294×12 "OPTION M1 · HEATMAP + MAGIC UI TERMINAL (APPLIED)"
+          Frame "Frame" (4AJ-0) 74×20
+            ... 1 children
+        Rectangle "file" (4AL-0) 828×78
+        Frame "Frame" (4AM-0) 828×80
+          Frame "Frame" (4AN-0) 461×80
+            ... 1 children
+          Frame "Frame" (4AP-0) 357×80
+            ... 1 children
+      Frame "Frame" (4AR-0) 866×238
+        Text "OPTION M2 · HEATMAP …" (4AS-0) 828×12 "OPTION M2 · HEATMAP + MAGIC UI FILE TREE"
+        Rectangle "file" (4AT-0) 828×78
+        Frame "Frame" (4AU-0) 828×82
+          Frame "Frame" (4AV-0) 462×82
+            ... 1 children
+          Frame "Frame" (4AX-0) 356×82
+            ... 1 children
+  Frame "04 Official Brand SVG Kit and GPT Sol Max Note" (4AZ-0) 1816×151
+    Frame "Frame" (4B0-0) 1136×151
+      Frame "Frame" (4B1-0) 1078×24
+        Text "04 · Authentic Offic…" (4B2-0) 613×24 "04 · Authentic Official Tech Stack SVGs (Devicon + Simple Ic"...
+        Text "Zero AI-drawn placeh…" (4B3-0) 300×12 "Zero AI-drawn placeholder shapes · Bundled locally"
+      Frame "Frame" (4B4-0) 1078×54
+        Rectangle "file" (4B5-0) 28×28
+        Rectangle "file" (4B6-0) 28×28
+        Rectangle "file" (4B7-0) 28×28
+        Rectangle "file" (4B8-0) 28×28
+        Rectangle "file" (4B9-0) 26×26
+        Rectangle "file" (4BA-0) 28×28
+        Rectangle "file" (4BB-0) 28×28
+        Rectangle "file" (4BC-0) 28×28
+        Rectangle "file" (4BD-0) 28×28
+        Rectangle "file" (4BE-0) 34×24
+        Rectangle "file" (4BF-0) 28×28
+        Rectangle "file" (4BG-0) 26×26
+        Rectangle "file" (4BH-0) 28×28
+        Rectangle "file" (4BI-0) 26×26
+        Rectangle "file" (4BJ-0) 28×28
+        Rectangle "file" (4BK-0) 28×28
+        Rectangle "file" (4BL-0) 28×28
+        Rectangle "file" (4BM-0) 26×26
+        Rectangle "file" (4BN-0) 28×28
+        Rectangle "file" (4BO-0) 26×26
+        Rectangle "file" (4BP-0) 26×26
+        Rectangle "file" (4BQ-0) 26×26
+        Rectangle "file" (4BR-0) 26×26
+        Rectangle "file" (4BS-0) 26×26
+        Rectangle "file" (4BT-0) 26×26
+    Frame "Frame" (4BU-0) 660×151
+      Text "OPTIONAL MOTION ASSE…" (4BV-0) 606×12 "OPTIONAL MOTION ASSET ORCHESTRATION"
+      Text "GPT Sol Max Carve-Ou…" (4BW-0) 606×22 "GPT Sol Max Carve-Out"
+      Text "Per maintainer autho…" (4BX-0) 606×51 "Per maintainer authorization, bespoke animated Japanese SVG "...

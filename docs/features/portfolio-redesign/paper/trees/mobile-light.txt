@@ -1,0 +1,208 @@
+Frame "portfolio-redesign / mobile-light" (PK-0) 390×5049
+  Frame "Status bar" (PO-0) 390×62
+    Frame "Time" (PP-0) 94×22
+      Text "9:41" (PQ-0) 31×22 "9:41"
+    Frame "Icons" (PR-0) 94×22
+      SVG "SVG" (PS-0) 82×22
+        SVGVisualElement <path> "Path" (PT-0) 19×12
+        SVGVisualElement <path> "Path" (PU-0) 17×12
+        SVGVisualElement <path> "Path" (PV-0) 25×13
+        SVGVisualElement <path> "Path" (PW-0) 21×9
+        SVGVisualElement <path> "Path" (PX-0) 1×4
+  Frame "Mobile Light Body Rev5" (66J-0) 390×4987
+    Frame "Mobile Sticky Nav Light" (66K-0) 390×57
+      Frame "Frame" (66L-0) 390×56
+        Frame "Frame" (66M-0) 99×28
+          Frame "Frame" (66N-0) 28×28
+            ... 1 children
+          Text "Eduardo" (66Q-0) 63×18 "Eduardo"
+        Frame "Frame" (66R-0) 180×32
+          Frame "Frame" (66S-0) 54×32
+            ... 2 children
+          Frame "Frame" (66V-0) 44×32
+            ... 2 children
+          Frame "Frame" (66Y-0) 32×32
+            ... 1 children
+          Frame "Frame" (671-0) 32×32
+            ... 1 children
+    Frame "Mobile Hero Light" (676-0) 390×821
+      SVG "SVG" (677-0) 220×120
+        SVGVisualElement <g> "Group" (678-0) 203×120
+          SVGVisualElement <circle> "Circle" (679-0) 28×28
+          SVGVisualElement <circle> "Circle" (67A-0) 48×48
+          SVGVisualElement <circle> "Circle" (67B-0) 68×68
+          SVGVisualElement <circle> "Circle" (67C-0) 88×88
+          SVGVisualElement <circle> "Circle" (67D-0) 28×28
+          SVGVisualElement <circle> "Circle" (67E-0) 48×48
+          SVGVisualElement <circle> "Circle" (67F-0) 68×68
+          SVGVisualElement <circle> "Circle" (67G-0) 88×88
+          SVGVisualElement <circle> "Circle" (67H-0) 28×28
+          SVGVisualElement <circle> "Circle" (67I-0) 48×48
+          SVGVisualElement <circle> "Circle" (67J-0) 68×68
+          SVGVisualElement <circle> "Circle" (67K-0) 28×28
+          SVGVisualElement <circle> "Circle" (67L-0) 48×48
+          SVGVisualElement <circle> "Circle" (67M-0) 68×68
+          SVGVisualElement <circle> "Circle" (67N-0) 28×28
+          SVGVisualElement <circle> "Circle" (67O-0) 48×48
+          SVGVisualElement <circle> "Circle" (67P-0) 68×68
+      SVG "SVG" (67Q-0) 52×52
+        SVGVisualElement <path> "Path" (67R-0) 8×17
+        SVGVisualElement <path> "Path" (67S-0) 6×10
+        SVGVisualElement <path> "Path" (67T-0) 5×9
+      SVG "SVG" (67U-0) 36×44
+        SVGVisualElement <path> "Path" (67V-0) 8×15
+        SVGVisualElement <circle> "Circle" (67W-0) 4×4
+      Frame "Frame" (67X-0) 350×22
+        Frame "Frame" (67Y-0) 72×20
+          Rectangle "file" (67Z-0) 20×20
+          Text "Hi, I'm" (680-0) 44×18 "Hi, I'm"
+        Frame "Frame" (681-0) 87×22
+          Rectangle "Rectangle" (682-0) 6×6
+          Text "Visits --" (683-0) 54×12 "Visits --"
+      Frame "Frame" (684-0) 350×114
+        Text "Eduardo Rambauske" (685-0) 350×78 "Eduardo Rambauske"
+        Frame "Frame" (686-0) 350×26
+          Frame "Frame" (687-0) 167×26
+            ... 1 children
+          Text "· Backend & Systems" (689-0) 132×16 "· Backend & Systems"
+      Frame "Frame" (68A-0) 350×292
+        Frame "Frame" (68B-0) 196×212
+          Frame "Frame" (68C-0) 162×196
+            ... 1 children
+          Frame "Frame" (68E-0) 162×196
+            ... 3 children
+        Frame "Frame" (68T-0) 158×36
+          Frame "Frame" (68U-0) 158×36
+            ... 2 children
+        Text "エドアルド · 22.9°S · Cam…" (68X-0) 200×12 "エドアルド · 22.9°S · Campinas, BR"
+      Text "Contributing to a pr…" (68Y-0) 350×46 "Contributing to a production app for >100,000 MAU, backend s"...
+      Frame "Frame" (68Z-0) 350×50
+        Frame "Frame" (690-0) 350×28
+          Frame "Frame" (691-0) 141×28
+            ... 2 children
+          Frame "Frame" (694-0) 86×28
+            ... 2 children
+        Text "Open to Brazil · Jap…" (699-0) 350×14 "Open to Brazil · Japan · Europe"
+      Frame "Frame" (69A-0) 350×102
+        Frame "Frame" (69B-0) 350×46
+          SVG "SVG" (69C-0) 16×16
+            ... 4 children
+          Text "Resume" (69H-0) 57×18 "Resume"
+        Frame "Frame" (69I-0) 350×44
+          Frame "Frame" (69J-0) 143×44
+            ... 2 children
+          Frame "Frame" (69M-0) 143×44
+            ... 2 children
+          Frame "Frame" (69P-0) 48×44
+            ... 1 children
+      Frame "Frame" (69R-0) 350×32
+        Frame "Frame" (69S-0) 144×26
+          Text "Scroll to explore" (69T-0) 102×12 "Scroll to explore"
+          Text "↓" (69U-0) 6×12 "↓"
+    Frame "Frame" (69V-0) 390×4109
+      Frame "Mobile About Light" (69W-0) 350×2097
+        Frame "Frame" (69X-0) 350×28
+          Frame "Frame" (69Y-0) 104×28
+            ... 2 children
+          Text "01" (6A1-0) 12×12 "01"
+        Frame "Frame" (6A2-0) 350×348
+          Text "I build software foc…" (6A3-0) 312×110 "I build software focused on reliability and clarity. With 1+"...
+          Text "Currently shipping f…" (6A4-0) 312×110 "Currently shipping features for a >100,000 MAU Windows app a"...
+          Text "Seeking full-time So…" (6A5-0) 312×66 "Seeking full-time Software or AI Engineering roles starting "...
+        Frame "Frame" (6A6-0) 350×788
+          Frame "Frame" (6A7-0) 316×46
+            ... 2 children
+          Frame "Frame" (6AC-0) 316×76
+            ... 3 children
+          Frame "Frame" (6AO-0) 316×50
+            ... 2 children
+          Text "Agile Kanban (10+ pe…" (6AS-0) 316×30 "Agile Kanban (10+ person teams) · Jira & Confluence · Claude"...
+          Frame "Frame" (6AT-0) 316×496
+            ... 3 children
+        Frame "Frame" (6BC-0) 350×381
+          Text "Technical skills" (6BD-0) 350×22 "Technical skills"
+          Frame "Frame" (6BE-0) 350×42
+            ... 9 children
+          Frame "Frame" (6BO-0) 350×77
+            ... 2 children
+          Frame "Frame" (6CI-0) 350×109
+            ... 2 children
+          Frame "Frame" (6DF-0) 350×77
+            ... 2 children
+        Frame "Frame" (6E2-0) 350×228
+          Text "Certifications" (6E3-0) 350×22 "Certifications"
+          Frame "Frame" (6E4-0) 350×90
+            ... 3 children
+          Frame "Frame" (6EA-0) 350×90
+            ... 3 children
+        Frame "Frame" (6EG-0) 350×234
+          Text "Languages" (6EH-0) 350×22 "Languages"
+          Frame "Frame" (6EI-0) 350×196
+            ... 5 children
+      Rectangle "Rectangle" (6G1-0) 350×1
+      Frame "Mobile Projects Light" (6G2-0) 350×1183
+        Frame "Frame" (6G3-0) 350×28
+          Frame "Frame" (6G4-0) 126×28
+            ... 2 children
+          Text "02" (6G7-0) 12×12 "02"
+        Frame "Frame" (6G8-0) 350×288
+          Frame "Frame" (6G9-0) 316×70
+            ... 2 children
+          Frame "Frame" (6GP-0) 316×103
+            ... 2 children
+          Frame "Frame" (6GS-0) 316×24
+            ... 3 children
+          Frame "Frame" (6GZ-0) 316×21
+            ... 2 children
+        Frame "Frame" (6H2-0) 350×287
+          Frame "Frame" (6H3-0) 316×88
+            ... 3 children
+          Frame "Frame" (6HH-0) 316×84
+            ... 2 children
+          Frame "Frame" (6HK-0) 316×24
+            ... 4 children
+          Frame "Frame" (6HT-0) 316×21
+            ... 2 children
+        Frame "Frame" (6HY-0) 350×130
+          Frame "Frame" (6HZ-0) 350×60
+            ... 2 children
+          Frame "Frame" (6I6-0) 350×60
+            ... 2 children
+        Frame "Frame" (6ID-0) 350×378
+          Frame "Frame" (6IE-0) 316×24
+            ... 2 children
+          Frame "Frame" (6IK-0) 316×87
+            ... 2 children
+          Frame "Frame" (6IN-0) 316×117
+            ... 5 children
+          Frame "Frame" (6J1-0) 316×28
+            ... 3 children
+          Frame "Frame" (6J8-0) 316×40
+            ... 1 children
+      Rectangle "Rectangle" (6JA-0) 350×1
+      Frame "Mobile Contact Light" (6JB-0) 350×533
+        Frame "Frame" (6JC-0) 350×28
+          Frame "Frame" (6JD-0) 122×28
+            ... 2 children
+          Text "03" (6JG-0) 12×12 "03"
+        Frame "Frame" (6JH-0) 350×255
+          Text "Open to Software & A…" (6JI-0) 312×63 "Open to Software & AI Engineering roles starting August 2027"...
+          Frame "Frame" (6JJ-0) 312×38
+            ... 1 children
+          Frame "Frame" (6JL-0) 312×44
+            ... 2 children
+          Frame "Frame" (6JQ-0) 312×30
+            ... 2 children
+        Frame "Frame" (6JX-0) 350×218
+          Frame "Frame" (6JY-0) 320×12
+            ... 2 children
+          Rectangle "Mobile Relocation Map Light" (73Z-0) 320×102
+          Frame "Frame" (6K2-0) 320×54
+            ... 3 children
+      Frame "Mobile Footer Light" (6K9-0) 350×46
+        Frame "Frame" (6KA-0) 150×27
+          Frame "Frame" (6KB-0) 26×26
+            ... 1 children
+          Frame "Frame" (6KD-0) 115×27
+            ... 2 children
+        Text "Top ↑" (6KG-0) 27×12 "Top ↑"

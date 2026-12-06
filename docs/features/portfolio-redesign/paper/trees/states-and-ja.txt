@@ -1,0 +1,7 @@
+{
+  "summary": "",
+  "nodeId": "PN-0",
+  "depth": 5,
+  "truncated": true,
+  "truncatedMessage": "Not summarized: earlier subtrees in this call used its 1000-node limit. Summarize this node on its own."
+}

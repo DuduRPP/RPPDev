@@ -1,0 +1,141 @@
+Frame "portfolio-redesign / desktop-light" (1-0) 1280×3945
+  Frame "Top nav rev4 light" (4BZ-0) 1280×67
+    Frame "Frame" (4C0-0) 1280×64
+      Frame "Frame" (4C1-0) 840×64
+        Frame "Frame" (4C2-0) 192×26
+          SVG "SVG" (4C3-0) 26×26
+            ... 3 children
+          Text "Eduardo Rambauske" (4C7-0) 156×18 "Eduardo Rambauske"
+        Frame "Frame" (4C8-0) 296×32
+          Text "About" (4C9-0) 39×16 "About"
+          Text "Projects" (4CA-0) 53×16 "Projects"
+          Text "Contact" (4CB-0) 52×16 "Contact"
+          Frame "Frame" (4CC-0) 98×32
+            ... 3 children
+        Frame "Frame" (4CH-0) 116×34
+          Frame "Frame" (4CI-0) 74×34
+            ... 3 children
+          Frame "Frame" (4CS-0) 34×34
+            ... 1 children
+    Rectangle "Rectangle" (4CV-0) 1280×2
+  Frame "Desktop 3-col shell rev5 light" (5EO-0) 1280×3878
+    Frame "Left Japanese rail light" (5EP-0) 220×3878
+      SVG "SVG" (5EQ-0) 104×94
+        SVGVisualElement <g> "Group" (5ER-0) 34×37
+          SVGVisualElement <path> "Path" (5ES-0) 9×18
+          SVGVisualElement <path> "Path" (5ET-0) 17×10
+          SVGVisualElement <path> "Path" (5EU-0) 9×19
+          SVGVisualElement <path> "Path" (5EV-0) 17×10
+          SVGVisualElement <path> "Path" (5EW-0) 13×15
+        SVGVisualElement <circle> "Circle" (5EX-0) 5×5
+        SVGVisualElement <path> "Path" (5EY-0) 13×14
+        SVGVisualElement <path> "Path" (5EZ-0) 10×10
+        SVGVisualElement <path> "Path" (5F0-0) 9×8
+      Frame "Frame" (5F1-0) 29×213
+        Text "設" (5F2-0) 29×33 "設"
+        Text "計" (5F3-0) 29×33 "計"
+        Text "・" (5F4-0) 16×33 "・"
+        Text "開" (5F5-0) 29×33 "開"
+        Text "発" (5F6-0) 29×33 "発"
+      Rectangle "Rectangle" (5F7-0) 1×112
+      Text "22.9°S · 47.0°W" (5F8-0) 97×12 "22.9°S · 47.0°W"
+    Frame "Main shoji column rev5 light" (5F9-0) 840×3878
+      Frame "Hero rev5 light" (5FA-0) 838×473
+        SVG "SVG" (5FB-0) 440×175
+          SVGVisualElement <g> "Group" (5FC-0) 444×128
+            ... 33 children
+        Frame "Frame" (5GA-0) 766×362
+          Frame "Frame" (5GB-0) 470×362
+            ... 5 children
+          Frame "Frame" (5HG-0) 264×335
+            ... 2 children
+        Frame "Scroll cue" (5I1-0) 766×30
+          Rectangle "Rectangle" (5I2-0) 295×1
+          Frame "Frame" (5I3-0) 157×24
+            ... 2 children
+          Rectangle "Rectangle" (5I8-0) 295×1
+      Frame "About restrained editorial" (5I9-0) 838×1634
+        Frame "Frame" (5IA-0) 766×255
+          Frame "Frame" (5IB-0) 766×32
+            ... 2 children
+          Frame "Frame" (5IE-0) 766×212
+            ... 2 children
+        Frame "Experience Tab Card rev5" (5IH-0) 766×608
+          Frame "Frame" (5II-0) 724×44
+            ... 2 children
+          Frame "Frame" (5IO-0) 724×507
+            ... 5 children
+        Frame "Frame" (5JV-0) 766×350
+          Frame "Frame" (5JW-0) 766×18
+            ... 2 children
+          Frame "Frame" (5JZ-0) 766×43
+            ... 16 children
+          Frame "Frame" (5KG-0) 766×263
+            ... 3 children
+        Frame "Frame" (5N4-0) 766×138
+          Text "Certifications" (5N5-0) 766×18 "Certifications"
+          Frame "Frame" (5N6-0) 766×110
+            ... 2 children
+        Frame "Frame" (5NH-0) 766×96
+          Text "Languages" (5NI-0) 766×18 "Languages"
+          Frame "Frame" (5NJ-0) 766×68
+            ... 5 children
+      Frame "Projects and GitHub light" (5OM-0) 838×1110
+        Frame "Frame" (5ON-0) 766×32
+          Frame "Frame" (5OO-0) 143×32
+            ... 2 children
+          Text "Select any project f…" (5OR-0) 309×14 "Select any project for architecture & screenshots"
+        Frame "Frame" (5OS-0) 766×395
+          Frame "Frame" (5OT-0) 400×395
+            ... 5 children
+          Frame "Frame" (5PS-0) 352×395
+            ... 5 children
+        Frame "Frame" (5QQ-0) 766×154
+          Frame "Frame" (5QR-0) 376×154
+            ... 4 children
+          Frame "Frame" (5R1-0) 376×154
+            ... 4 children
+        Frame "More on GitHub 53wk light" (5RB-0) 766×380
+          Frame "Frame" (5RC-0) 724×26
+            ... 2 children
+          Frame "Frame" (5RL-0) 724×134
+            ... 2 children
+          Frame "Frame" (5RX-0) 724×152
+            ... 2 children
+      Frame "Contact and World Map light" (5SN-0) 838×661
+        Frame "Frame" (5SO-0) 766×32
+          Text "Contact" (5SP-0) 100×32 "Contact"
+          Text "連絡" (5SQ-0) 28×18 "連絡"
+        Frame "Frame" (5SR-0) 766×184
+          Text "Open to post-graduat…" (5SS-0) 720×42 "Open to post-graduation Software & AI Engineer roles startin"...
+          Frame "Frame" (5ST-0) 720×56
+            ... 2 children
+          Frame "Frame" (5T2-0) 720×16
+            ... 2 children
+        Frame "Relocation DottedMap card" (5T9-0) 766×286
+          Frame "Frame" (5TA-0) 728×16
+            ... 2 children
+          Rectangle "file" (5TD-0) 728×204
+          Frame "Frame" (5TE-0) 728×12
+            ... 3 children
+        Frame "Frame" (5TI-0) 766×31
+          Frame "Frame" (5TJ-0) 323×18
+            ... 2 children
+          Text "Resume · Blog (soon)…" (5TP-0) 185×14 "Resume · Blog (soon) · Top ↑"
+    Frame "Frame" (5TQ-0) 220×3878
+      SVG "SVG" (5TR-0) 78×66
+        SVGVisualElement <path> "Path" (5TS-0) 14×14
+        SVGVisualElement <path> "Path" (5TT-0) 11×12
+      Frame "Frame" (5TU-0) 58×263
+        Frame "Frame" (5TV-0) 40×40
+          Rectangle "file" (5TW-0) 18×18
+        Frame "Frame" (5TX-0) 40×40
+          Rectangle "file" (5TY-0) 17×17
+        Frame "Frame" (5TZ-0) 40×40
+          Rectangle "file" (5U0-0) 17×17
+        Rectangle "Rectangle" (5U1-0) 24×1
+        Frame "Frame" (5U2-0) 40×40
+          Text "CV" (5U3-0) 12×12 "CV"
+        Frame "Frame" (5U4-0) 40×40
+          SVG "SVG" (5U5-0) 15×15
+            ... 1 children
