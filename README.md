@@ -59,11 +59,11 @@ Status against the [official AWS challenge](https://cloudresumechallenge.dev/doc
 
 | Steps | Status | Current state / next step |
 | --- | --- | --- |
-| 1–3 · Certification, HTML, CSS | In place | Displays verified AWS Certified Cloud Practitioner and AI Practitioner badges across all 3 locales. |
-| 4–6 · Static hosting, HTTPS, DNS | Pending | Currently live on GitHub Pages. Next: S3 + CloudFront + custom domain over HTTPS. |
-| 7–10 · Visitor counter, API, DB | Pending | Frontend client ready (`PUBLIC_VISITOR_COUNTER_API`, falls back to `--`). Next: API Gateway, Lambda, DynamoDB. |
-| 11–12 · Backend tests & IaC | Pending | Add API tests and SAM/Terraform infrastructure definitions. |
-| 13–15 · Source control & CI/CD | Partial | GitHub Actions verifies Node unit tests, Playwright E2E tests, and `/RPPDev/` builds on every PR. |
+| 1 to 3 · Certification, HTML, CSS | In place | Displays verified AWS Certified Cloud Practitioner and AI Practitioner badges across all 3 locales. |
+| 4 to 6 · Static hosting, HTTPS, DNS | Pending | Currently live on GitHub Pages. Next: S3 + CloudFront + custom domain over HTTPS. |
+| 7 to 10 · Visitor counter, API, DB | Pending | Frontend client ready (`PUBLIC_VISITOR_COUNTER_API`, falls back to `--`). Next: API Gateway, Lambda, DynamoDB. |
+| 11 to 12 · Backend tests & IaC | Pending | Add API tests and SAM/Terraform infrastructure definitions. |
+| 13 to 15 · Source control & CI/CD | Partial | GitHub Actions verifies Node unit tests, Playwright E2E tests, and `/RPPDev/` builds on every PR. |
 | 16 · Blog post | Pending | Localized `/blog/` coming-soon routes are in place for future write-ups. |
 
 ## Project docs

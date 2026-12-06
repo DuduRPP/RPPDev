@@ -61,15 +61,16 @@ All editable configuration lives under `client/src/content/` and `client/public/
 ### 2. Official tech, social, and greeting SVGs
 - Local brand icons live in `public/images/tech/*.svg` (38 official SVGs bundled locally with zero runtime CDN requests).
 - Dark-theme variants use suffix pairs (`aws` / `aws-dark`, `django` / `django-dark`, `astro` / `astro-dark`, `claude` / `claude-dark`, `mcp-dark`, `linkedin` / `linkedin-dark`, `github-light` / `github-dark`, `mail-light` / `mail-dark`) swapped via `.theme-img-light` / `.theme-img-dark` CSS rules.
-- Set `darkPlate: true` on dark-ink single-file SVGs (`.NET`, `Java`, `GitHub Actions`, `OpenAI`) in `src/content/portfolio.ts` to apply a `#E8EDF5` dark-mode backplate.
+- Set `darkPlate: true` on dark-ink single-file SVGs (`.NET`, `Java`, `GitHub Actions`, `OpenAI`, `Rust`) in `src/content/portfolio-types.ts` (and `src/content/locales/*.ts` for AI items) to apply a `#E8EDF5` dark-mode backplate.
 - Keep explicit integer `width` and `height` on every `<img>`.
+- Replace issuer URLs inside `certifications[].url` in `src/content/portfolio-types.ts` with individual earned Credly verification links once available.
 
 ### 3. Refreshing the GitHub activity snapshot
 - Data lives in `src/content/github-activity.ts` (53 weeks / 371 days, total contributions, snapshot date, `terminalRepos`, `recentRepos`).
 - Refresh the raw contribution calendar via GitHub CLI (`gh`):
 
 ```sh
-gh api graphql -f query='{ user(login: "DuduRPP") { contributionsCollection { contributionCalendar { totalContributions weeks { contributionDays { date contributionCount } } } } } }' > gh_contrib.json
+gh api graphql -f query='{ user(login: "DuduRPP") { contributionsCollection { contributionCalendar { totalContributions weeks { contributionDays { date contributionCount contributionLevel } } } } } }' > gh_contrib.json
 gh repo list DuduRPP --source --visibility public --limit 10 --json name,primaryLanguage,updatedAt,url,homepageUrl
 ```
 
@@ -77,12 +78,13 @@ gh repo list DuduRPP --source --visibility public --limit 10 --json name,primary
 - Keep `language: null` when GitHub returns no primary language (such as `shamu`); `formatRepoLanguage()` displays `'-'`.
 
 ### 4. Relocation map markers (`@magicui/dotted-map`)
-- Edit `contact.map.locations` per locale in `src/content/portfolio.ts` (`lat`, `lng`, `label`, `detail`, `mapLabel`, `isBase`, `labelPlacement`, `labelWidth`).
+- Edit `contact.map.locations` per locale in `src/content/locales/{en,ja,pt-br}.ts` (`lat`, `lng`, `label`, `detail`, `mapLabel`, `isBase`, `labelPlacement`, `labelWidth`).
 - Edit geodesic connections in `ARCS` inside `src/components/RelocationMap.tsx`.
 - The map builds inline SVG points via `svg-dotted-map` at SSR time with zero external network calls. Floating in-map SVG callout pills hide below `640px` so mobile views rely on pins, arcs, and readable legend pills.
 
 ### 5. Project detail modal gallery and external links
-- Edit `projects.items` per locale in `src/content/portfolio.ts`.
+- Edit `projects.items` per locale in `src/content/locales/{en,ja,pt-br}.ts`.
+- When promoting the `Django Backend API` or `Spring Boot Backend API` placeholder slots to shipped projects, set `isPlaceholder: false`, update `badgeLabel` and `badgeVariant`, and populate `links`.
 - To enable the **Screenshots (N)** tab inside `ProjectDetailModal`, drop optimized images into `public/images/projects/` and append entries to `gallery[]` with `kind: 'screenshot'`, `imageSrc`, `imageAlt`, `width`, `height`, `label`, and `caption`.
 - To add action links, populate any subset of `links`:
   - `website` (`Live Website`)
@@ -103,7 +105,7 @@ gh repo list DuduRPP --source --visibility public --limit 10 --json name,primary
 - Replace `siteConfig.email` (`'eduardo@example.com'`) in `src/content/site-config.ts`. It propagates across Hero, Contact, `Copy email`, `mailto:`, `SocialDock`, and `ResumeSheet`.
 
 ### 8. Live visitor counter API
-- Set `PUBLIC_VISITOR_COUNTER_API` at build time (e.g., `PUBLIC_VISITOR_COUNTER_API=https://api.example.com/visits npm run build`).
+- Set `PUBLIC_VISITOR_COUNTER_API` at build time (for example, `PUBLIC_VISITOR_COUNTER_API=https://api.example.com/visits npm run build`).
 - Expected response: HTTP `200` JSON with finite non-negative integer (`{ "count": 1248 }` or `{ "visits": 1248 }`, max `999_999_999`).
 - When unset, timed out (`4000ms`), or invalid, the counter stays `--` silently with zero console errors.
 
@@ -111,7 +113,7 @@ gh repo list DuduRPP --source --visibility public --limit 10 --json name,primary
 - Edit `organizations.sidi.logo` or `organizations.unicamp.logo` in `src/content/site-config.ts` with `lightSrc`, optional `darkSrc`, `width`, `height`, and `provenance`. Until set, `SiDi` and `IC` monogram tiles render cleanly.
 
 ### 10. Blog routes (`/blog/`)
-- Toggle `siteConfig.blog` flags in `src/content/site-config.ts` and replace `src/components/BlogComingSoon.astro` when publishing real articles. Copy for the coming-soon cards lives under `blog` in `src/content/portfolio.ts`.
+- Toggle `siteConfig.blog` flags in `src/content/site-config.ts` and replace `src/components/BlogComingSoon.astro` when publishing real articles. Copy for the coming-soon cards lives under `blog` in `src/content/locales/{en,ja,pt-br}.ts`.
 
 ## Image provenance
 
