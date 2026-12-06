@@ -1,0 +1,65 @@
+Frame "portfolio-redesign / resume-print" (PM-0) 920×1256
+  Frame "Resume Print Page Rev5" (6YG-0) 920×1184
+    Frame "Resume Toolbar" (6YH-0) 824×62
+      Text "← Back to portfolio" (6YI-0) 125×18 "← Back to portfolio"
+      Frame "Frame" (6YJ-0) 289×36
+        Frame "Frame" (6YK-0) 56×36
+          Text "EN" (6YL-0) 14×14 "EN"
+          Text "▾" (6YM-0) 8×12 "▾"
+        Frame "Frame" (6YN-0) 86×36
+          SVG "SVG" (6YO-0) 14×14
+            ... 1 children
+          Text "Theme" (6YQ-0) 40×16 "Theme"
+        Frame "Frame" (6YR-0) 127×36
+          Text "Print / Save PDF" (6YS-0) 95×16 "Print / Save PDF"
+    Frame "Resume Paper Sheet" (6YT-0) 824×1000
+      Frame "Frame" (6YU-0) 734×70
+        Frame "Frame" (6YV-0) 365×52
+          Frame "Frame" (6YW-0) 40×40
+            ... 1 children
+          Frame "Frame" (6YZ-0) 311×52
+            ... 2 children
+        Frame "Frame" (6Z2-0) 334×51
+          Text "Campinas, SP, Brazil…" (6Z3-0) 328×15 "Campinas, SP, Brazil · Open to Brazil, Japan, Europe"
+          Text "eduardo@example.com …" (6Z4-0) 246×15 "eduardo@example.com · European passport"
+          Text "github.com/DuduRPP ·…" (6Z5-0) 334×15 "github.com/DuduRPP · linkedin.com/in/eduardorambauske"
+      Frame "Frame" (6Z6-0) 734×58
+        Text "SUMMARY" (6Z7-0) 734×12 "SUMMARY"
+        Text "Software & AI Engine…" (6Z8-0) 734×40 "Software & AI Engineer (1+ yr experience) contributing to a "...
+      Frame "Frame" (6Z9-0) 734×241
+        Text "EXPERIENCE" (6ZA-0) 734×12 "EXPERIENCE"
+        Frame "Frame" (6ZB-0) 734×27
+          Frame "Frame" (6ZC-0) 413×20
+            ... 3 children
+          Text "Oct 2025 – Present (…" (6ZH-0) 290×14 "Oct 2025 – Present (1 yr 2 mos) · Campinas, SP"
+        Text "H1 2026 Manager-Sele…" (6ZI-0) 734×28 "H1 2026 Manager-Selected Award · High Performance · Agile Ka"...
+        Frame "Frame" (6ZJ-0) 734×147
+          Text "• Windows App & Clou…" (6ZK-0) 734×57 "• Windows App & Cloud Sync (>100,000 MAU): C++ Chromium-base"...
+          Text "• Internal Network T…" (6ZL-0) 734×38 "• Internal Network Testing Tool: C#, .NET, UWP, WinUI 2 app "...
+          Text "• Notebook EC, Drive…" (6ZM-0) 734×38 "• Notebook EC, Drivers & UEFI Firmware: Supported early-stag"...
+      Frame "Frame" (6ZN-0) 734×136
+        Text "EDUCATION" (6ZO-0) 734×12 "EDUCATION"
+        Frame "Frame" (6ZP-0) 734×25
+          Text "University of Campin…" (6ZQ-0) 239×18 "University of Campinas (Unicamp)"
+          Text "2021 – Expected Aug …" (6ZR-0) 246×14 "2021 – Expected Aug 2027 · Campinas, SP"
+        Text "Computer Engineering…" (6ZS-0) 734×16 "Computer Engineering · Computer Systems track (enrolled)"
+        Frame "Frame" (6ZT-0) 734×59
+          Text "• Ranked #3 in QS Wo…" (6ZU-0) 734×36 "• Ranked #3 in QS World University Rankings: Latin America &"...
+          Text "• Coursework: Algori…" (6ZV-0) 734×18 "• Coursework: Algorithms & Data Structures, OOP, Databases, "...
+      Frame "Frame" (6ZW-0) 734×108
+        Text "PROJECTS" (6ZX-0) 734×12 "PROJECTS"
+        Rectangle "Rectangle" (6ZY-0) 734×1
+        Frame "Frame" (6ZZ-0) 734×79
+          Text "Shamu (github.com/Du…" (700-0) 734×36 "Shamu (github.com/DuduRPP/shamu) · AI-Driven Development & M"...
+          Text "RPPDev Cloud Resume …" (701-0) 734×36 "RPPDev Cloud Resume (dudurpp.github.io/RPPDev · github.com/D"...
+      Frame "Frame" (702-0) 734×91
+        Text "TECHNICAL SKILLS" (703-0) 734×12 "TECHNICAL SKILLS"
+        Rectangle "Rectangle" (704-0) 734×1
+        Frame "Frame" (705-0) 734×64
+          Text "Systems & engineerin…" (706-0) 734×18 "Systems & engineering: C#, .NET, C++, SQL / PostgreSQL, WinU"...
+          Text "Backend, web & cloud…" (707-0) 734×18 "Backend, web & cloud: Python, Java, Django, Spring Boot, AWS"...
+          Text "AI Engineering: Clau…" (708-0) 734×18 "AI Engineering: Claude Code, Codex / LLM APIs, Gemini, MCP, "...
+      Frame "Frame" (709-0) 734×86
+        Text "CERTIFICATIONS & LAN…" (70A-0) 734×12 "CERTIFICATIONS & LANGUAGES"
+        Rectangle "Rectangle" (70B-0) 734×1
+        Frame "Frame" (70C-0) 734×59

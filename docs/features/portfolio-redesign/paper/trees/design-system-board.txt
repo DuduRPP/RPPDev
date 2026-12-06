@@ -1,0 +1,328 @@
+Frame "portfolio-redesign / design-system-board" (254-0) 1920×2205
+  Frame "Board header" (255-0) 1816×86
+    Frame "Frame" (256-0) 759×64
+      SVG "SVG" (257-0) 48×48
+        SVGVisualElement <rect> "Rect" (258-0) 46×46
+        SVGVisualElement <rect> "Rect" (259-0) 38×38
+        SVGVisualElement <line> "Line" (25A-0) ?×27
+        SVGVisualElement <path> "Path" (25B-0) 9×22
+        SVGVisualElement <path> "Path" (25C-0) 9×22
+      Frame "Frame" (25D-0) 693×64
+        Text "設計体系 · RPPDEV DESIGN…" (25E-0) 693×16 "設計体系 · RPPDEV DESIGN SYSTEM & ARCHITECTURE BOARD"
+        Text "Eduardo Rambauske Po…" (25F-0) 693×44 "Eduardo Rambauske Portfolio System"
+    Frame "Frame" (25G-0) 454×36
+      Text "Issue #27 · Revision…" (25H-0) 159×16 "Issue #27 · Revision 3"
+      Text "Astro 7 · React 19 I…" (25I-0) 454×16 "Astro 7 · React 19 Islands · Tailwind v4 · shadcn/ui · Magic"...
+  Frame "01 Typography comparisons" (25J-0) 1816×344
+    Frame "Frame" (25K-0) 1816×24
+      Text "01 · Font Pairing Ex…" (25L-0) 476×24 "01 · Font Pairing Explorations (4 Expressive Options)"
+      Text "Live Paper renders ·…" (25M-0) 692×16 "Live Paper renders · EN + PT-BR diacritics + Japanese Kana/K"...
+    Frame "Frame" (25N-0) 1816×304
+      Frame "Frame" (25O-0) 441×304
+        Frame "Frame" (25P-0) 393×16
+          Text "OPTION A · APPLIED" (25Q-0) 119×14 "OPTION A · APPLIED"
+          Frame "Frame" (25R-0) 95×16
+            ... 1 children
+        Frame "Frame" (25T-0) 393×93
+          Text "エドアルド ハンバウスケ · 設計開発" (25U-0) 393×16 "エドアルド ハンバウスケ · 設計開発"
+          Text "Eduardo Rambauske" (25V-0) 393×36 "Eduardo Rambauske"
+          Text "Software Engineer · …" (25W-0) 393×20 "Software Engineer · Engenharia · ç ã é ê"
+        Text "Tokyo Fontworks Minc…" (25X-0) 393×57 "Tokyo Fontworks Mincho serif inspired by Tsukiji lead type p"...
+        Frame "Frame" (25Y-0) 393×48
+          Text "Display: Shippori Mi…" (25Z-0) 393×14 "Display: Shippori Mincho B1 (600–800)"
+          Text "Body: Plus Jakarta S…" (260-0) 393×14 "Body: Plus Jakarta Sans + Zen Kaku Gothic New"
+          Text "Mono: JetBrains Mono…" (261-0) 393×14 "Mono: JetBrains Mono · 1,248 · >100k MAU"
+      Frame "Frame" (262-0) 439×304
+        Frame "Frame" (263-0) 393×16
+          Text "OPTION B · EXPRESSIV…" (264-0) 172×14 "OPTION B · EXPRESSIVE SANS"
+          Frame "Frame" (265-0) 82×16
+            ... 1 children
+        Frame "Frame" (267-0) 393×93
+          Text "エドアルド ハンバウスケ · 設計開発" (268-0) 393×16 "エドアルド ハンバウスケ · 設計開発"
+          Text "Eduardo Rambauske" (269-0) 393×36 "Eduardo Rambauske"
+          Text "Software Engineer · …" (26A-0) 393×20 "Software Engineer · Engenharia · ç ã é ê"
+        Text "Lively contemporary …" (26B-0) 393×38 "Lively contemporary grotesk with sculpted ink-trap terminals"...
+        Frame "Frame" (26C-0) 393×48
+          Text "Display: Bricolage G…" (26D-0) 393×14 "Display: Bricolage Grotesque (600–800)"
+          Text "Body: DM Sans + Zen …" (26E-0) 393×14 "Body: DM Sans + Zen Kaku Gothic New"
+          Text "Mono: JetBrains Mono…" (26F-0) 393×14 "Mono: JetBrains Mono · 1,248 · >100k MAU"
+      Frame "Frame" (26G-0) 439×304
+        Frame "Frame" (26H-0) 393×16
+          Text "OPTION C · WARM EDIT…" (26I-0) 165×14 "OPTION C · WARM EDITORIAL"
+          Frame "Frame" (26J-0) 75×16
+            ... 1 children
+        Frame "Frame" (26L-0) 393×93
+          Text "エドアルド ハンバウスケ · 設計開発" (26M-0) 393×16 "エドアルド ハンバウスケ · 設計開発"
+          Text "Eduardo Rambauske" (26N-0) 393×36 "Eduardo Rambauske"
+          Text "Software Engineer · …" (26O-0) 393×20 "Software Engineer · Engenharia · ç ã é ê"
+        Text "Tactile old-style va…" (26P-0) 393×38 "Tactile old-style variable serif with soft organic curves pa"...
+        Frame "Frame" (26Q-0) 393×48
+          Text "Display: Fraunces (5…" (26R-0) 393×14 "Display: Fraunces (500–700) + Zen Old Mincho"
+          Text "Body: Manrope + IBM …" (26S-0) 393×14 "Body: Manrope + IBM Plex Sans JP"
+          Text "Mono: JetBrains Mono…" (26T-0) 393×14 "Mono: JetBrains Mono · 1,248 · >100k MAU"
+      Frame "Frame" (26U-0) 439×304
+        Frame "Frame" (26V-0) 393×16
+          Text "OPTION D · AVANT-GAR…" (26W-0) 146×14 "OPTION D · AVANT-GARDE"
+          Frame "Frame" (26X-0) 75×16
+            ... 1 children
+        Frame "Frame" (26Z-0) 393×93
+          Text "エドアルド ハンバウスケ · 設計開発" (270-0) 393×16 "エドアルド ハンバウスケ · 設計開発"
+          Text "Eduardo Rambauske" (271-0) 393×36 "Eduardo Rambauske"
+          Text "Software Engineer · …" (272-0) 393×20 "Software Engineer · Engenharia · ç ã é ê"
+        Text "Wide architectural g…" (273-0) 393×38 "Wide architectural geometry with bold studio drama. Best if "...
+        Frame "Frame" (274-0) 393×42
+          Text "Display: Syne (600–8…" (275-0) 393×12 "Display: Syne (600–800)"
+          Text "Body: Plus Jakarta S…" (276-0) 393×12 "Body: Plus Jakarta Sans + Zen Kaku Gothic New"
+          Text "Mono: Space Mono · 1…" (277-0) 393×12 "Mono: Space Mono · 1,248 · >100k MAU"
+  Frame "02 Color Tokens and WCAG" (279-0) 1816×416
+    Frame "Frame" (27A-0) 1750×28
+      Frame "Frame" (27B-0) 548×28
+        Text "02" (27C-0) 16×16 "02"
+        Text "Semantic Color Token…" (27D-0) 520×28 "Semantic Color Tokens & WCAG Contrast Matrix"
+      Text "All semantic text pa…" (27E-0) 594×14 "All semantic text pairs >= 5.21:1 (WCAG AA+) · Light Shikkui"...
+    Frame "Frame" (27F-0) 1750×244
+      Frame "Light Palette" (27G-0) 865×244
+        Frame "Frame" (27H-0) 827×16
+          Text "Light Default · Hime…" (27I-0) 224×16 "Light Default · Himeji Shikkui Plaster"
+          Text ":root" (27J-0) 33×14 ":root"
+        Frame "Frame" (27K-0) 827×180
+          Frame "Frame" (27L-0) 112×86
+            ... 3 children
+          Frame "Frame" (27P-0) 112×86
+            ... 3 children
+          Frame "Frame" (27T-0) 112×86
+            ... 3 children
+          Frame "Frame" (27X-0) 112×86
+            ... 3 children
+          Frame "Frame" (281-0) 112×86
+            ... 3 children
+          Frame "Frame" (285-0) 112×86
+            ... 3 children
+          Frame "Frame" (289-0) 112×86
+            ... 3 children
+      Frame "Dark Palette" (28D-0) 865×244
+        Frame "Frame" (28E-0) 827×16
+          Text "Dark Mode · Tokyo Tw…" (28F-0) 211×16 "Dark Mode · Tokyo Twilight Indigo"
+          Text "[data-theme="dark"]" (28G-0) 126×14 "[data-theme="dark"]"
+        Frame "Frame" (28H-0) 827×180
+          Frame "Frame" (28I-0) 112×86
+            ... 3 children
+          Frame "Frame" (28M-0) 112×86
+            ... 3 children
+          Frame "Frame" (28Q-0) 112×86
+            ... 3 children
+          Frame "Frame" (28U-0) 112×86
+            ... 3 children
+          Frame "Frame" (28Y-0) 112×86
+            ... 3 children
+          Frame "Frame" (292-0) 112×86
+            ... 3 children
+          Frame "Frame" (296-0) 112×86
+            ... 3 children
+    Frame "Frame" (29A-0) 1750×50
+      Text "Rev 3 Expressive Acc…" (29B-0) 165×14 "Rev 3 Expressive Accents:"
+      Frame "Frame" (29C-0) 162×24
+        Rectangle "Rectangle" (29D-0) 14×14
+        Text "Sakura Light #F2C2CB" (29E-0) 120×12 "Sakura Light #F2C2CB"
+      Frame "Frame" (29F-0) 156×24
+        Rectangle "Rectangle" (29G-0) 14×14
+        Text "Sakura Dark #E6A2B0" (29H-0) 114×12 "Sakura Dark #E6A2B0"
+      Frame "Frame" (29I-0) 234×24
+        Rectangle "Rectangle" (29J-0) 14×14
+        Text "Kintsugi Gold #C9973…" (29K-0) 192×12 "Kintsugi Gold #C9973E (confetti)"
+      Frame "Frame" (29L-0) 198×24
+        Rectangle "Rectangle" (29M-0) 14×14
+        Text "LinkedIn #0A66C2 / #…" (29N-0) 156×12 "LinkedIn #0A66C2 / #4DA3FF"
+      Frame "Frame" (29O-0) 186×24
+        Rectangle "Rectangle" (29P-0) 14×14
+        Text "GitHub #24292F / #F1…" (29Q-0) 144×12 "GitHub #24292F / #F1F4F8"
+      Frame "Frame" (29R-0) 234×24
+        Rectangle "Rectangle" (29S-0) 14×14
+        Text "--accent-subtle #F9E…" (29T-0) 192×12 "--accent-subtle #F9EAE7 (5.21:1)"
+  Frame "03 Japanese Motifs and Patterns" (29U-0) 1816×318
+    Frame "Frame" (29V-0) 1750×28
+      Frame "Frame" (29W-0) 582×28
+        Text "03" (29X-0) 16×16 "03"
+        Text "Japanese Architectur…" (29Y-0) 554×28 "Japanese Architectural Motifs & Inline SVG Patterns"
+      Text "Zero stock photos (A…" (29Z-0) 660×14 "Zero stock photos (AC-3) · Pure inline SVG · 4-7% ambient op"...
+    Frame "Frame" (2A0-0) 1750×214
+      Frame "Frame" (2A1-0) 349×214
+        Frame "Frame" (2A2-0) 315×112
+          SVG "SVG" (2A3-0) 260×100
+            ... 1 children
+        Text "Seigaiha · 青海波" (2AQ-0) 315×16 "Seigaiha · 青海波"
+        Text "Concentric wave back…" (2AR-0) 315×32 "Concentric wave backdrop behind Hero top band and portrait m"...
+      Frame "Frame" (2AS-0) 349×214
+        Frame "Frame" (2AT-0) 315×112
+          SVG "SVG" (2AU-0) 240×96
+            ... 1 children
+        Text "Asanoha · 麻の葉" (2B9-0) 315×16 "Asanoha · 麻の葉"
+        Text "Hemp-leaf geometric …" (2BA-0) 315×32 "Hemp-leaf geometric lattice used in section header dividers "...
+      Frame "Frame" (2BB-0) 349×214
+        Frame "Frame" (2BC-0) 315×112
+          SVG "SVG" (2BD-0) 42×42
+            ... 2 children
+          SVG "SVG" (2BL-0) 100×72
+            ... 4 children
+        Text "Sakura Petals · 桜" (2BQ-0) 315×16 "Sakura Petals · 桜"
+        Text "Sparse ambient SVG b…" (2BR-0) 315×32 "Sparse ambient SVG blossoms (6-8 petals in outer Hero rails)"...
+      Frame "Frame" (2BS-0) 349×214
+        Frame "Frame" (2BT-0) 315×112
+          Frame "Frame" (2BU-0) 17×83
+            ... 4 children
+          Frame "Frame" (2BZ-0) 135×76
+            ... 4 children
+        Text "Vertical Kanji & Sec…" (2C4-0) 315×16 "Vertical Kanji & Section Glyphs"
+        Text "Tategaki outer-rail …" (2C5-0) 315×32 "Tategaki outer-rail watermark (8% opacity, aria-hidden) + qu"...
+      Frame "Frame" (2C6-0) 290×214
+        Frame "Frame" (2C7-0) 256×112
+          SVG "SVG" (2C8-0) 20×20
+            ... 3 children
+          SVG "SVG" (2CC-0) 28×28
+            ... 3 children
+          SVG "SVG" (2CG-0) 40×40
+            ... 3 children
+          SVG "SVG" (2CK-0) 56×56
+            ... 3 children
+        Text "Carved Kaku-in Seal …" (2CO-0) 256×16 "Carved Kaku-in Seal · ER"
+        Text "20 / 28 / 40 / 56px …" (2CP-0) 256×30 "20 / 28 / 40 / 56px · radius 3px · Nav, résumé sheet, and fo"...
+  Frame "04 Type Scale Grid and Radii" (2CR-0) 1816×369
+    Frame "Type Scale Card" (2CS-0) 956×369
+      Frame "Frame" (2CT-0) 894×24
+        Frame "Frame" (2CU-0) 330×24
+          Text "04A" (2CV-0) 22×16 "04A"
+          Text "Type Scale · Option …" (2CW-0) 298×24 "Type Scale · Option A Applied"
+        Text "Shippori Mincho B1 +…" (2CX-0) 330×12 "Shippori Mincho B1 + Plus Jakarta Sans + JetBrains Mono"
+      Frame "Frame" (2CY-0) 894×277
+        Frame "Frame" (2CZ-0) 894×59
+          Text "Eduardo Rambauske" (2D0-0) 378×42 "Eduardo Rambauske"
+          Text "H1 · 48/52px · 700 ·…" (2D1-0) 174×12 "H1 · 48/52px · 700 · -0.025em"
+        Frame "Frame" (2D2-0) 894×46
+          Text "Selected projects 制作" (2D3-0) 217×33 "Selected projects 制作"
+          Text "H2 · 24/30px · 700 ·…" (2D4-0) 174×12 "H2 · 24/30px · 700 · -0.015em"
+        Frame "Frame" (2D5-0) 894×37
+          Text "Software Engineer · …" (2D6-0) 327×24 "Software Engineer · Backend & Systems"
+          Text "Subtitle · 17/25px ·…" (2D7-0) 144×12 "Subtitle · 17/25px · 600"
+        Frame "Frame" (2D8-0) 894×36
+          Text "Maintaining a Chromi…" (2D9-0) 447×23 "Maintaining a Chromium-based Windows app (>100,000 MAU)."
+          Text "Body · 15/24px · 400" (2DA-0) 120×12 "Body · 15/24px · 400"
+        Frame "Frame" (2DB-0) 894×35
+          Text "エドアルド ハンバウスケ · Samsu…" (2DC-0) 338×22 "エドアルド ハンバウスケ · Samsung向けプロジェクト"
+          Text "JA Body · Zen Kaku ·…" (2DD-0) 144×12 "JA Body · Zen Kaku · 500"
+        Frame "Frame" (2DE-0) 894×24
+          Text "OCT 2025 - PRESENT ·…" (2DF-0) 375×16 "OCT 2025 - PRESENT · FIG. 01 · VISITS 1,248 · 22.9°S"
+          Text "Mono · 12/18px · tab…" (2DG-0) 174×12 "Mono · 12/18px · tabular-nums"
+    Frame "Shoji Grid and Radii Card" (2DH-0) 840×369
+      Frame "Frame" (2DI-0) 778×24
+        Frame "Frame" (2DJ-0) 323×24
+          Text "04B" (2DK-0) 22×16 "04B"
+          Text "Shoji Grid, Side Doc…" (2DL-0) 291×24 "Shoji Grid, Side Dock & Radii"
+        Text "4px base spacing" (2DM-0) 96×12 "4px base spacing"
+      Frame "Frame" (2DN-0) 778×118
+        Frame "Frame" (2DO-0) 140×116
+          Text "設計" (2DP-0) 28×18 "設計"
+          Text "230px left rail" (2DQ-0) 81×12 "230px left rail"
+          Text "Kanji + Sakura" (2DR-0) 68×10 "Kanji + Sakura"
+        Frame "Frame" (2DS-0) 496×116
+          Text "820px Main Shoji Lan…" (2DT-0) 212×14 "820px Main Shoji Lane (51.25rem)"
+          Text "1px vertical hairlin…" (2DU-0) 410×14 "1px vertical hairlines · 32px desktop gutters · 1280x800 fol"...
+          Frame "Frame" (2DV-0) 472×26
+            ... 2 children
+        Frame "Frame" (2E0-0) 140×116
+          Frame "Frame" (2E1-0) 54×24
+            ... 2 children
+          Frame "Frame" (2E4-0) 20×50
+            ... 3 children
+      Frame "Frame" (2E8-0) 778×58
+        Frame "Frame" (2E9-0) 149×58
+          Rectangle "Rectangle" (2EA-0) 24×24
+          Text "3px Hanko" (2EB-0) 49×12 "3px Hanko"
+        Frame "Frame" (2EC-0) 149×58
+          Rectangle "Rectangle" (2ED-0) 24×24
+          Text "6px Chips" (2EE-0) 49×12 "6px Chips"
+        Frame "Frame" (2EF-0) 149×58
+          Rectangle "Rectangle" (2EG-0) 24×24
+          Text "8px Buttons" (2EH-0) 60×12 "8px Buttons"
+        Frame "Frame" (2EI-0) 149×58
+          Rectangle "Rectangle" (2EJ-0) 24×24
+          Text "12px Cards" (2EK-0) 54×12 "12px Cards"
+        Frame "Frame" (2EL-0) 149×58
+          Rectangle "Rectangle" (2EM-0) 34×20
+          Text "Full Pill" (2EN-0) 49×12 "Full Pill"
+      Frame "Frame" (2EO-0) 778×12
+        Text "Side dock: >=1080px …" (2EP-0) 252×12 "Side dock: >=1080px right rail (0 overlap)"
+        Text "·" (2EQ-0) 6×12 "·"
+        Text "Bottom dock: 768-107…" (2ER-0) 222×12 "Bottom dock: 768-1079px auto-fallback"
+        Text "·" (2ES-0) 6×12 "·"
+        Text "Mobile <768px: hidde…" (2ET-0) 126×12 "Mobile <768px: hidden"
+  Frame "05 Components and System Architecture" (2EV-0) 1816×392
+    Frame "Frame" (2EW-0) 1750×28
+      Frame "Frame" (2EX-0) 705×28
+        Text "05" (2EY-0) 15×16 "05"
+        Text "Component Kit, High-…" (2EZ-0) 678×28 "Component Kit, High-Res Iconography & System Architecture"
+      Text "Astro 7 static SSG +…" (2F0-0) 548×14 "Astro 7 static SSG + React 19 islands + Tailwind v4 + shadcn"...
+    Frame "Frame" (2F1-0) 1750×288
+      Frame "Controls and Socials" (2F2-0) 532×288
+        Text "SINGLE CV SPLIT BUTT…" (2F3-0) 494×12 "SINGLE CV SPLIT BUTTON · BLOG PILL · COLORFUL SOCIALS"
+        Frame "Frame" (2F4-0) 494×36
+          Frame "Frame" (2F5-0) 165×36
+            ... 2 children
+          Frame "Frame" (2FG-0) 105×36
+            ... 3 children
+        Frame "Frame" (2FL-0) 494×32
+          Frame "Frame" (2FM-0) 88×32
+            ... 2 children
+          Frame "Frame" (2FQ-0) 95×32
+            ... 2 children
+          Frame "Frame" (2FV-0) 78×32
+            ... 2 children
+        Frame "Frame" (2G0-0) 494×20
+          Text "INLINE SVG FLAGS (NO…" (2G1-0) 295×12 "INLINE SVG FLAGS (NO WINDOWS EMOJI TOFU BOXES)"
+        Frame "Frame" (2G2-0) 494×26
+          Frame "Frame" (2G3-0) 60×26
+            ... 2 children
+          Frame "Frame" (2GA-0) 62×26
+            ... 2 children
+          Frame "Frame" (2GI-0) 59×26
+            ... 2 children
+          Frame "Frame" (2GN-0) 61×26
+            ... 2 children
+          Frame "Frame" (2GT-0) 64×26
+            ... 2 children
+      Frame "Uniform Skills and Big AWS Badges" (2H0-0) 556×288
+        Text "BIG 76px AWS CREDLY …" (2H1-0) 518×12 "BIG 76px AWS CREDLY BADGES (ZERO ISSUER TEXT)"
+        Frame "Frame" (2H2-0) 518×90
+          Frame "Frame" (2H3-0) 252×90
+            ... 2 children
+          Frame "Frame" (2H8-0) 252×90
+            ... 2 children
+        Frame "Frame" (2HD-0) 518×18
+          Text "UNIFORM HIGH-RES SKI…" (2HE-0) 340×12 "UNIFORM HIGH-RES SKILL CHIPS (NO DASHED AI HIGHLIGHT)"
+        Frame "Frame" (2HF-0) 518×58
+          Frame "Frame" (2HG-0) 94×26
+            ... 2 children
+          Frame "Frame" (2HK-0) 65×26
+            ... 2 children
+          Frame "Frame" (2HO-0) 80×26
+            ... 2 children
+          Frame "Frame" (2HS-0) 68×26
+            ... 2 children
+          Frame "Frame" (2HW-0) 81×26
+            ... 2 children
+          Frame "Frame" (2I0-0) 125×26
+            ... 2 children
+        Text "All 3 skill groups s…" (2I4-0) 518×24 "All 3 skill groups share identical crisp chip styling. Hones"...
+      Frame "Magic UI Registry and Architecture" (2I5-0) 630×288
+        Frame "Frame" (2I6-0) 592×12
+          Text "SYSTEM ARCHITECTURE …" (2I7-0) 333×12 "SYSTEM ARCHITECTURE & MAGIC UI MAP (9 STATIC ROUTES)"
+          Text "Zero-FOUC · Works w/…" (2I8-0) 130×12 "Zero-FOUC · Works w/o JS"
+        Frame "Frame" (2I9-0) 592×116
+          Frame "Frame" (2IA-0) 181×116
+            ... 2 children
+          Frame "Frame" (2ID-0) 221×116
+            ... 2 children
+          Frame "Frame" (2IG-0) 173×116
+            ... 2 children
+        Frame "Frame" (2IJ-0) 592×26
+          Text "MotionConfig reduced…" (2IK-0) 405×12 "MotionConfig reducedMotion="user" · CSS sakura paused · GIF "...
+          Text "ASTRO_BASE_PATH safe" (2IL-0) 108×12 "ASTRO_BASE_PATH safe"

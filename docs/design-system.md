@@ -34,7 +34,7 @@ Japanese atmosphere is built strictly from inline SVG and optional maintainer-au
 
 ### Paper prototype artboards
 
-Paper file: `RPPDev` (`https://app.paper.design/file/01M93DE0MYH8ZJCVRJTZMPJRQX/p-1-0`).
+Paper file: `RPPDev` (`https://app.paper.design/file/01M93DE0MYH8ZJCVRJTZMPJRQX/p-1-0`). An offline archive of all 8 artboard renders, layer trees, portable JSX exports, tokens, and canvas metadata is stored in [docs/features/portfolio-redesign/paper/README.md](features/portfolio-redesign/paper/README.md) for agents working when Paper MCP is unavailable.
 
 - **Prior pre-implementation recruiter reviews**: Rev 2 cleared at `9.53 / 10` (`13 / 13` guardrails). Rev 3 Round 3 scored `9.17 / 10`; Rev 3b Round 4 cleared at `9.57 / 10`. Rev 4 Round 5 cleared at `9.57 / 10` (`Hireability 9.4`, `Aesthetic 9.6`, `Creativity 9.7`).
 - **Revision 5 comparative pre-implementation review (Round 6 and Round 6b)**: Cold independent comparative review against the local reference portfolios (`tedawf.com`, `mirayavandiepen.com`, `bencodes.de`, `hollowww.dev`, `rafaelamaral.dev`, `thegr8binil.me`, `sahilverma.dev`) initially scored `9.33 / 10` (`11 / 15` guardrails) and flagged five Paper defects (shrunken `2-3px` in-map mobile pin labels, `27px` `Details ->` offset on `desktop-light`, `44` vs `53` cached heatmap columns, omitted dark-mode skill group and section headings, and a stray green dot on mobile dark `Visits`). After fixing all five defects plus the printable Resume `2027.` summary widow, Round 6b cleared the `9.5` target at **`9.57 / 10`** (`Hireability 9.6`, `Aesthetic 9.5`, `Creativity 9.6`, `15 / 15` guardrails passing, zero blocking findings).
