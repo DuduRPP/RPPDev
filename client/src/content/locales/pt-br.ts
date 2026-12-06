@@ -323,7 +323,7 @@ export const ptBrPortfolio: PortfolioLocaleContent = {
         problem:
           'Mantém o portfólio transparente sem expor links quebrados ou projetos incompletos.',
         architecture:
-          'Configurado via esquema tipado ProjectItem em locales/pt-br.ts — suporta galeria de capturas, diagramas e links verificados.',
+          'Configurado via esquema tipado ProjectItem em client/src/content/portfolio-types.ts — suporta galeria de capturas, diagramas e links verificados.',
         highlights: [
           'Adicione capturas em public/images/projects/ para ativar a aba de imagens.',
           'Insira URLs verificadas em links para exibir botões de repositório e site.',

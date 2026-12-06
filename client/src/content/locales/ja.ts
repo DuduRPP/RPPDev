@@ -323,7 +323,7 @@ export const jaPortfolio: PortfolioLocaleContent = {
         problem:
           '非公開または開発途中のコードベースへ壊れたリンクを張らず、誠実にポートフォリオ構成を示します。',
         architecture:
-          'locales/ja.tsの型付きスキーマにURLとスクリーンショットを追加するだけで、ギャラリータブと外部リンクボタンが自動で表示されます。',
+          'client/src/content/portfolio-types.ts の型付き ProjectItem スキーマに沿って locales/ja.ts にURLとスクリーンショットを追加するだけで、ギャラリータブと外部リンクボタンが自動で表示されます。',
         highlights: [
           'public/images/projects/ に画像を追加するとスクリーンショットタブを有効化。',
           '検証済みのリポジトリ・公開URL・API仕様URLのみ表示。',
