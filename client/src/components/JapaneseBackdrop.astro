@@ -1,0 +1,92 @@
+---
+import { siteConfig } from '../content/site-config';
+---
+
+<div
+  data-japanese-backdrop
+  aria-hidden="true"
+  class="no-print pointer-events-none fixed inset-0 z-0 hidden overflow-hidden min-[1080px]:block"
+>
+  {/* Left outer viewport rail (Sakura blossom + drifting petals + vertical ghost Kanji + coordinates) */}
+  <div
+    class="fixed top-[120px] flex flex-col items-center gap-12"
+    style="left: max(16px, calc((50vw - 420px) / 2 - 48px)); width: 96px;"
+  >
+    <svg
+      width="84"
+      height="74"
+      viewBox="0 0 84 74"
+      fill="none"
+      class="animate-sakura-drift opacity-80 dark:opacity-65"
+    >
+      {/* 5-petal sakura blossom */}
+      <g transform="translate(26 26) rotate(-14)">
+        <path d="M0 -4C-5 -10 -4 -19 0 -17C4 -19 5 -10 0 -4Z" fill="var(--color-sakura)" stroke="var(--color-sakura-stroke)" stroke-width="0.8" />
+        <path d="M0 -4C-5 -10 -4 -19 0 -17C4 -19 5 -10 0 -4Z" fill="var(--color-sakura)" stroke="var(--color-sakura-stroke)" stroke-width="0.8" transform="rotate(72)" />
+        <path d="M0 -4C-5 -10 -4 -19 0 -17C4 -19 5 -10 0 -4Z" fill="var(--color-sakura)" stroke="var(--color-sakura-stroke)" stroke-width="0.8" transform="rotate(144)" />
+        <path d="M0 -4C-5 -10 -4 -19 0 -17C4 -19 5 -10 0 -4Z" fill="var(--color-sakura)" stroke="var(--color-sakura-stroke)" stroke-width="0.8" transform="rotate(216)" />
+        <path d="M0 -4C-5 -10 -4 -19 0 -17C4 -19 5 -10 0 -4Z" fill="var(--color-sakura)" stroke="var(--color-sakura-stroke)" stroke-width="0.8" transform="rotate(288)" />
+        <circle cx="0" cy="0" r="2.2" fill="var(--accent)" fill-opacity="0.55" />
+      </g>
+      {/* Drifting single petals */}
+      <path
+        d="M66 36C61 36 58 41 61 45C64 49 71 48 73 43C74 39 71 36 66 36Z"
+        fill="var(--color-sakura)"
+        stroke="var(--color-sakura-stroke)"
+        stroke-width="0.85"
+      />
+      <path
+        d="M16 55C12 56 10 60 13 62C16 64 20 62 20 59C20 56 18 55 16 55Z"
+        fill="var(--color-sakura)"
+        stroke="var(--color-sakura-stroke)"
+        stroke-width="0.75"
+      />
+      <path
+        d="M44 59C41 60 40 63 42 65C44 66 48 64 48 62C48 60 46 59 44 59Z"
+        fill="var(--color-sakura)"
+        stroke="var(--color-sakura-stroke)"
+        stroke-width="0.75"
+      />
+    </svg>
+
+    <span
+      class="select-none font-[var(--font-display)] text-[26px] font-medium tracking-[0.55em] text-[var(--text-primary)] opacity-[0.16] dark:opacity-[0.17]"
+      style="writing-mode: vertical-rl;"
+    >
+      設計・開発
+    </span>
+
+    <span class="h-24 w-px bg-[var(--border-strong)] opacity-45" />
+
+    <span class="whitespace-nowrap font-mono text-[10px] tracking-[0.06em] text-[var(--text-muted)] opacity-80 tabular-nums">
+      {siteConfig.coordinates}
+    </span>
+  </div>
+
+  {/* Right outer viewport rail subtle drifting petals above floating dock */}
+  <div
+    class="fixed top-[168px]"
+    style="right: max(16px, calc((50vw - 420px) / 2 - 36px));"
+  >
+    <svg
+      width="72"
+      height="58"
+      viewBox="0 0 72 58"
+      fill="none"
+      class="animate-sakura-drift-slow opacity-76 dark:opacity-62"
+    >
+      <path
+        d="M18 14C12 15 9 21 13 26C16 30 24 28 26 22C27 17 23 13 18 14Z"
+        fill="var(--color-sakura)"
+        stroke="var(--color-sakura-stroke)"
+        stroke-width="0.85"
+      />
+      <path
+        d="M52 34C47 35 45 40 48 43C51 46 57 45 58 40C59 36 56 33 52 34Z"
+        fill="var(--color-sakura)"
+        stroke="var(--color-sakura-stroke)"
+        stroke-width="0.8"
+      />
+    </svg>
+  </div>
+</div>

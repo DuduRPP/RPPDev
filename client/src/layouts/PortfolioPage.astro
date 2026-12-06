@@ -1,0 +1,57 @@
+---
+import { languages, siteConfig, type Locale } from '../content/site-config';
+import { portfolioContent } from '../content/portfolio';
+import { normalizeBasePath, resolveLocaleRoute } from '../lib/paths';
+import BaseLayout from './BaseLayout.astro';
+import TopNav from '../components/TopNav.astro';
+import JapaneseBackdrop from '../components/JapaneseBackdrop.astro';
+import HeroSection from '../components/HeroSection.astro';
+import AboutSection from '../components/AboutSection.astro';
+import ProjectsSection from '../components/ProjectsSection.astro';
+import ContactSection from '../components/ContactSection.astro';
+import Footer from '../components/Footer.astro';
+import { SocialDock } from '../components/SocialDock';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const content = portfolioContent[locale];
+const basePath = import.meta.env.BASE_URL;
+const basePrefix = normalizeBasePath(basePath);
+const currentLang = languages.find((item) => item.locale === locale) ?? languages[0];
+const resumeHref = resolveLocaleRoute(currentLang.prefix, 'resume/', basePath);
+const blogHref = resolveLocaleRoute(currentLang.prefix, 'blog/', basePath);
+---
+
+<BaseLayout
+  locale={locale}
+  title={content.meta.homeTitle}
+  description={content.meta.homeDescription}
+  skipLabel={content.nav.skipToContent}
+>
+  <TopNav locale={locale} copy={content.nav} routeSuffix="" />
+  <JapaneseBackdrop />
+
+  <div class="shoji-frame relative z-10">
+    <main id="main-content">
+      <HeroSection locale={locale} content={content} />
+      <AboutSection locale={locale} content={content.about} />
+      <ProjectsSection locale={locale} content={content.projects} />
+      <ContactSection content={content.contact} />
+    </main>
+    <Footer locale={locale} copy={content.footer} />
+  </div>
+
+  <SocialDock
+    client:load
+    basePrefix={basePrefix}
+    githubUrl={siteConfig.socials.github}
+    linkedinUrl={siteConfig.socials.linkedin}
+    email={siteConfig.email}
+    resumeHref={resumeHref}
+    blogHref={blogHref}
+    labels={content.dock}
+  />
+</BaseLayout>

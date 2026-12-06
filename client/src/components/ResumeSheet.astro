@@ -1,0 +1,225 @@
+---
+import { displayName, displayNameKatakana, monogram, siteConfig, type Locale } from '../content/site-config';
+import type { PortfolioLocaleContent } from '../content/portfolio';
+import { formatTenure } from '../lib/tenure';
+
+interface Props {
+  locale: Locale;
+  content: PortfolioLocaleContent;
+  compact?: boolean;
+}
+
+const { locale, content, compact = false } = Astro.props;
+const sheet = content.resumeSheet;
+const exp = content.about.experience;
+const edu = content.about.education;
+const tenure = formatTenure(exp.startDate, locale);
+const dateWithTenure = `${exp.dateRangePrefix} (${tenure})`;
+const NameTag = compact ? 'h2' : 'h1';
+---
+
+<article
+  data-resume-sheet
+  class:list={[
+    'resume-sheet mx-auto w-full rounded-2xl border border-[var(--border-default)] bg-[var(--bg-card)] text-[var(--text-primary)] shadow-xs',
+    compact ? 'p-5 sm:p-7 text-[12px]' : 'max-w-[820px] p-6 sm:p-10 md:p-11 text-[12.5px]',
+  ]}
+>
+  {/* Header */}
+  <header class="resume-sheet-block flex flex-col justify-between gap-3 border-b-2 border-[var(--accent)] pb-4 sm:flex-row sm:items-start">
+    <div class="flex items-start gap-3">
+      <span class="hanko-seal h-11 w-11 text-[16px]" aria-hidden="true">{monogram}</span>
+      <div>
+        <NameTag class="font-[var(--font-display)] text-[24px] font-bold leading-tight tracking-[-0.02em] text-[var(--text-primary)] sm:text-[28px]">
+          {displayName}
+        </NameTag>
+        {locale === 'ja' && (
+          <p class="mt-0.5 text-[11px] font-semibold tracking-[0.06em] text-[var(--text-muted)]">
+            {displayNameKatakana}
+          </p>
+        )}
+        <p class="mt-0.5 text-[12.5px] font-semibold text-[var(--accent-text-dark)]">
+          {sheet.subtitle}
+        </p>
+      </div>
+    </div>
+
+    <div class="space-y-0.5 font-mono text-[10.5px] leading-[1.55] text-[var(--text-secondary)] sm:text-right">
+      <p>{sheet.locationHeader}</p>
+      <p>
+        <a
+          href={`mailto:${siteConfig.email}`}
+          class="text-[var(--text-primary)] no-underline hover:underline"
+        >
+          {siteConfig.email}
+        </a>
+        {' · '}
+        {sheet.passportHeader}
+      </p>
+      <p>
+        <a
+          href={siteConfig.socials.github}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="text-[var(--text-secondary)] no-underline hover:text-[var(--accent-text-dark)] hover:underline"
+        >
+          {siteConfig.socials.githubHandle}
+        </a>
+        {' · '}
+        <a
+          href={siteConfig.socials.linkedin}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="text-[var(--text-secondary)] no-underline hover:text-[var(--accent-text-dark)] hover:underline"
+        >
+          {siteConfig.socials.linkedinHandle}
+        </a>
+      </p>
+    </div>
+  </header>
+
+  {/* SUMMARY */}
+  <section class="resume-sheet-block mt-4">
+    <h2 class="font-mono text-[10px] font-bold tracking-[0.14em] text-[var(--accent-text-dark)]">
+      {sheet.summaryHeading}
+    </h2>
+    <p
+      data-resume-summary
+      class="mt-1.5 text-[12.2px] leading-[1.6] text-[var(--text-secondary)]"
+    >
+      {sheet.summary}
+    </p>
+  </section>
+
+  {/* EXPERIENCE */}
+  <section class="resume-sheet-block mt-4">
+    <h2 class="font-mono text-[10px] font-bold tracking-[0.14em] text-[var(--accent-text-dark)]">
+      {sheet.experienceHeading}
+    </h2>
+    <div class="mt-1.5 flex flex-col justify-between gap-1 sm:flex-row sm:items-baseline">
+      <div class="flex flex-wrap items-center gap-1.5">
+        <span class="text-[13.5px] font-bold text-[var(--text-primary)]">
+          {sheet.experienceRoleLine}
+        </span>
+        <span class="inline-flex items-center rounded border border-[var(--border-default)] bg-[var(--bg-subtle)] px-1.5 py-0.5 text-[10.5px] font-medium text-[var(--text-muted)]">
+          {exp.internBadge}
+        </span>
+        <span class="text-[12px] text-[var(--text-secondary)]">
+          · {sheet.experienceClientSuffix}
+        </span>
+      </div>
+      <span
+        data-tenure-display
+        data-start-year={exp.startDate.year}
+        data-start-month={exp.startDate.month}
+        data-locale={locale}
+        class="font-mono text-[10.5px] text-[var(--text-muted)] tabular-nums"
+      >
+        {dateWithTenure} · {exp.location.replace(/\s*\([^)]*\)/, '')}
+      </span>
+    </div>
+
+    <p class="mt-1 text-[11px] font-medium leading-[1.5] text-[var(--accent-text-dark)]">
+      {sheet.experienceMetaLine}
+    </p>
+
+    <ul class="mt-2 space-y-1.5 pl-0 list-none text-[11.8px] leading-[1.55] text-[var(--text-secondary)]">
+      {sheet.experienceBullets.map((item) => (
+        <li>
+          <span aria-hidden="true" class="mr-1 font-bold text-[var(--text-primary)]">•</span>
+          <strong class="font-semibold text-[var(--text-primary)]">{item.lead}</strong>{' '}
+          {item.body}
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  {/* EDUCATION */}
+  <section class="resume-sheet-block mt-4">
+    <h2 class="font-mono text-[10px] font-bold tracking-[0.14em] text-[var(--accent-text-dark)]">
+      {sheet.educationHeading}
+    </h2>
+    <div class="mt-1.5 flex flex-col justify-between gap-1 sm:flex-row sm:items-baseline">
+      <span class="text-[13.5px] font-bold text-[var(--text-primary)]">
+        {edu.institution}
+      </span>
+      <span class="font-mono text-[10.5px] text-[var(--text-muted)] tabular-nums">
+        {edu.period} · {edu.location}
+      </span>
+    </div>
+    <p class="mt-0.5 text-[12px] font-semibold text-[var(--text-primary)]">
+      {sheet.educationDegreeLine}
+    </p>
+    <ul class="mt-1.5 space-y-1 pl-0 list-none text-[11.8px] leading-[1.55] text-[var(--text-secondary)]">
+      {sheet.educationBullets.map((bullet) => (
+        <li>
+          <span aria-hidden="true" class="mr-1 font-bold text-[var(--text-primary)]">•</span>
+          {bullet}
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  {/* PROJECTS */}
+  <section class="resume-sheet-block mt-4">
+    <h2 class="font-mono text-[10px] font-bold tracking-[0.14em] text-[var(--accent-text-dark)]">
+      {sheet.projectsHeading}
+    </h2>
+    <div class="mt-1.5 space-y-2 text-[11.8px] leading-[1.55] text-[var(--text-secondary)]">
+      {sheet.projectsRows.map((row) => (
+        <p>
+          <strong class="font-semibold text-[var(--text-primary)]">{row.name}</strong>{' '}
+          <span class="font-mono text-[10.5px] text-[var(--text-muted)]">
+            ({row.urls.map((url, idx) => (
+              <>
+                {idx > 0 && ' · '}
+                <a
+                  href={`https://${url}${url.endsWith('/RPPDev') && url.startsWith('dudurpp') ? '/' : ''}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="text-[var(--text-muted)] no-underline hover:text-[var(--accent-text-dark)] hover:underline"
+                >
+                  {url}
+                </a>
+              </>
+            ))})
+          </span>
+          {' · '}
+          {row.description}
+        </p>
+      ))}
+    </div>
+  </section>
+
+  {/* TECHNICAL SKILLS */}
+  <section class="resume-sheet-block mt-4">
+    <h2 class="font-mono text-[10px] font-bold tracking-[0.14em] text-[var(--accent-text-dark)]">
+      {sheet.skillsHeading}
+    </h2>
+    <div class="mt-1.5 space-y-1 text-[11.8px] leading-[1.55] text-[var(--text-secondary)]">
+      {sheet.skillsRows.map((row) => (
+        <p>
+          <strong class="font-semibold text-[var(--text-primary)]">{row.label}</strong>{' '}
+          {row.value}
+        </p>
+      ))}
+    </div>
+  </section>
+
+  {/* CERTIFICATIONS & LANGUAGES */}
+  <section class="resume-sheet-block mt-4">
+    <h2 class="font-mono text-[10px] font-bold tracking-[0.14em] text-[var(--accent-text-dark)]">
+      {sheet.certificationsLanguagesHeading}
+    </h2>
+    <div class="mt-1.5 space-y-1 text-[11.8px] leading-[1.55] text-[var(--text-secondary)]">
+      <p>
+        <strong class="font-semibold text-[var(--text-primary)]">{sheet.certificationsLabel}</strong>{' '}
+        {sheet.certificationsValue}
+      </p>
+      <p>
+        <strong class="font-semibold text-[var(--text-primary)]">{sheet.languagesLabel}</strong>{' '}
+        {sheet.languagesValue}
+      </p>
+    </div>
+  </section>
+</article>

@@ -1,0 +1,159 @@
+---
+import { siteConfig } from '../content/site-config';
+import type { PortfolioLocaleContent } from '../content/portfolio';
+import { normalizeBasePath } from '../lib/paths';
+import { CopyEmailButton } from './CopyEmailButton';
+import { RelocationMap } from './RelocationMap';
+
+interface Props {
+  content: PortfolioLocaleContent['contact'];
+}
+
+const { content } = Astro.props;
+const basePrefix = normalizeBasePath(import.meta.env.BASE_URL);
+const emailElementId = 'public-contact-email';
+---
+
+<section id="contact" class="py-9 md:py-11">
+  <div class="shoji-lane">
+    <div class="mb-5 flex items-baseline justify-between gap-4">
+      <h2 class="flex items-baseline gap-2.5 font-[var(--font-display)] text-[23px] font-bold tracking-[-0.015em] text-[var(--text-primary)] md:text-[26px]">
+        <span>{content.heading}</span>
+        <span
+          aria-hidden="true"
+          class="font-[var(--font-display)] text-[13px] font-medium tracking-[0.04em] text-[var(--text-muted)] md:text-[14px]"
+        >
+          {content.kanji}
+        </span>
+      </h2>
+      <span
+        aria-hidden="true"
+        class="font-mono text-[11px] text-[var(--text-muted)] tabular-nums md:hidden"
+      >
+        {content.sectionNumber}
+      </span>
+    </div>
+
+    <div class="rounded-2xl border border-[var(--border-default)] bg-[var(--bg-card)] p-5 sm:p-6">
+      <p class="text-[14.2px] leading-[1.65] text-[var(--text-secondary)] md:text-[15px]">
+        {content.lead.map((span) => {
+          if (span.tone === 'strong') {
+            return <strong class="font-bold text-[var(--text-primary)]">{span.text}</strong>;
+          }
+          if (span.tone === 'accent') {
+            return <strong class="font-bold text-[var(--accent-text-dark)]">{span.text}</strong>;
+          }
+          return span.text;
+        })}
+      </p>
+
+      {/* Selectable visible email bar + Copy email (with Confetti) + mailto */}
+      <div class="mt-4 flex flex-col gap-2.5 rounded-xl border border-[var(--border-default)] bg-[var(--bg-canvas)]/70 p-3 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:px-4">
+        <div class="flex min-w-0 items-center justify-center gap-2.5 py-1 sm:justify-start">
+          <img
+            src={`${basePrefix}/images/tech/mail-light.svg`}
+            alt=""
+            width={17}
+            height={17}
+            loading="lazy"
+            class="theme-img-light h-[17px] w-[17px] shrink-0"
+          />
+          <img
+            src={`${basePrefix}/images/tech/mail-dark.svg`}
+            alt=""
+            width={17}
+            height={17}
+            loading="lazy"
+            class="theme-img-dark h-[17px] w-[17px] shrink-0"
+          />
+          <span
+            id={emailElementId}
+            data-contact-email
+            class="select-all break-all font-mono text-[13px] font-medium text-[var(--text-primary)]"
+          >
+            {siteConfig.email}
+          </span>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <CopyEmailButton
+            client:load
+            email={siteConfig.email}
+            copyLabel={content.copyEmail}
+            copiedLabel={content.copiedEmail}
+            failedHint={content.copyFailedHint}
+            emailElementId={emailElementId}
+          />
+
+          <a
+            href={`mailto:${siteConfig.email}`}
+            class="inline-flex min-h-[44px] flex-1 items-center justify-center gap-1 rounded-xl border border-[var(--border-default)] bg-[var(--bg-card)] px-4 text-xs font-semibold text-[var(--text-primary)] no-underline transition-colors hover:border-[var(--border-strong)] hover:bg-[var(--bg-subtle)]/55 sm:flex-none"
+          >
+            <span>{content.sendEmail}</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+
+      {/* Official GitHub & LinkedIn SVG links */}
+      <div class="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 text-[12.5px] font-mono">
+        <a
+          href={siteConfig.socials.github}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex min-h-[44px] items-center gap-2 text-[var(--text-secondary)] no-underline transition-colors hover:text-[var(--text-primary)]"
+        >
+          <img
+            src={`${basePrefix}/images/tech/github-light.svg`}
+            alt=""
+            width={16}
+            height={16}
+            loading="lazy"
+            class="theme-img-light h-4 w-4 shrink-0"
+          />
+          <img
+            src={`${basePrefix}/images/tech/github-dark.svg`}
+            alt=""
+            width={16}
+            height={16}
+            loading="lazy"
+            class="theme-img-dark h-4 w-4 shrink-0"
+          />
+          <span>{siteConfig.socials.githubHandle}</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+
+        <a
+          href={siteConfig.socials.linkedin}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex min-h-[44px] items-center gap-2 text-[var(--text-secondary)] no-underline transition-colors hover:text-[var(--text-primary)]"
+        >
+          <img
+            src={`${basePrefix}/images/tech/linkedin.svg`}
+            alt=""
+            width={16}
+            height={16}
+            loading="lazy"
+            class="theme-img-light h-4 w-4 shrink-0"
+          />
+          <img
+            src={`${basePrefix}/images/tech/linkedin-dark.svg`}
+            alt=""
+            width={16}
+            height={16}
+            loading="lazy"
+            class="theme-img-dark h-4 w-4 shrink-0"
+          />
+          <span>{siteConfig.socials.linkedinHandle}</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  {/* RelocationMap placed strictly LAST direct child inside #contact */}
+  <div data-relocation-map class="shoji-lane">
+    <RelocationMap copy={content.map} />
+  </div>
+</section>
