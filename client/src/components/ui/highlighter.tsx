@@ -14,7 +14,7 @@ export function Highlighter({
   children,
   className,
   strokeWidth = 2,
-  animationDuration = 650,
+  animationDuration = 400,
 }: HighlighterProps) {
   const ref = React.useRef<HTMLSpanElement | null>(null);
   const prefersReduced = useReducedMotion();
@@ -28,8 +28,10 @@ export function Highlighter({
     }
 
     let annotation: ReturnType<typeof annotate> | null = null;
+    let cancelled = false;
 
-    const applyAnnotation = () => {
+    const applyAnnotation = (animate: boolean) => {
+      if (cancelled) return;
       annotation?.remove();
       const computedAccent = getComputedStyle(document.documentElement)
         .getPropertyValue('--accent')
@@ -38,27 +40,35 @@ export function Highlighter({
         type: 'underline',
         color: computedAccent,
         strokeWidth,
+        animate,
         animationDuration,
         iterations: 1,
         padding: 1,
-        multiline: true,
+        multiline: false,
       });
       annotation.show();
       setAnnotated(true);
     };
 
-    applyAnnotation();
+    if (document.fonts?.ready) {
+      document.fonts.ready.then(() => applyAnnotation(true));
+    } else {
+      applyAnnotation(true);
+    }
 
-    const observer = new MutationObserver(() => {
-      applyAnnotation();
-    });
-    observer.observe(document.documentElement, {
+    const themeObserver = new MutationObserver(() => applyAnnotation(false));
+    themeObserver.observe(document.documentElement, {
       attributes: true,
       attributeFilter: ['data-theme'],
     });
 
+    const resizeObserver = new ResizeObserver(() => applyAnnotation(false));
+    resizeObserver.observe(element);
+
     return () => {
-      observer.disconnect();
+      cancelled = true;
+      themeObserver.disconnect();
+      resizeObserver.disconnect();
       annotation?.remove();
     };
   }, [animationDuration, prefersReduced, strokeWidth]);
@@ -67,7 +77,7 @@ export function Highlighter({
     <span
       ref={ref}
       className={cn(
-        'relative inline font-bold text-[var(--text-primary)]',
+        'relative inline whitespace-nowrap font-bold text-[var(--text-primary)]',
         !annotated && 'highlighter-static',
         className,
       )}

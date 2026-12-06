@@ -119,9 +119,7 @@ export function CopyEmailButton({
         className={
           status === 'failed'
             ? 'mt-2 basis-full rounded-lg border border-[var(--accent-border)] bg-[var(--accent-subtle)] px-3 py-1.5 font-mono text-[11px] text-[var(--accent-text-dark)]'
-            : status === 'copied'
-              ? 'sr-only'
-              : 'sr-only'
+            : 'sr-only'
         }
       >
         {status === 'copied' ? copiedLabel : status === 'failed' ? failedHint : ''}

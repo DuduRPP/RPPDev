@@ -1,7 +1,6 @@
 import * as React from 'react';
 import { X } from 'lucide-react';
 import { MotionConfig } from 'motion/react';
-import { BentoGrid } from '@/components/ui/bento-grid';
 import { MagicCard } from '@/components/ui/magic-card';
 import {
   Dialog,
@@ -58,7 +57,7 @@ export function ProjectDetailModal({
     <MotionConfig reducedMotion="user">
       <div className="space-y-4">
         {/* Featured 2-column Bento grid with aligned footer action rows */}
-        <BentoGrid>
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
           {featured.map((project) => (
             <MagicCard key={project.id} data-project-card={project.id} className="p-4 sm:p-5">
               <ProjectDiagram
@@ -71,7 +70,7 @@ export function ProjectDetailModal({
 
               <div className="mt-4 flex flex-1 flex-col justify-between gap-4">
                 <div>
-                  <h3 className="font-[var(--font-display)] text-[19px] font-bold leading-snug tracking-[-0.01em] text-[var(--text-primary)]">
+                  <h3 className="font-display text-[19px] font-bold leading-snug tracking-[-0.01em] text-[var(--text-primary)]">
                     {project.title}
                   </h3>
                   <p className="mt-1.5 text-[13.5px] leading-[1.6] text-[var(--text-secondary)]">
@@ -139,10 +138,10 @@ export function ProjectDetailModal({
               </div>
             </MagicCard>
           ))}
-        </BentoGrid>
+        </div>
 
         {/* Dashed Placeholder Row (Django & Spring Boot slots) */}
-        <BentoGrid>
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
           {placeholders.map((project) => (
             <MagicCard
               key={project.id}
@@ -218,7 +217,7 @@ export function ProjectDetailModal({
               </div>
             </MagicCard>
           ))}
-        </BentoGrid>
+        </div>
       </div>
 
       {/* Scrollable Multi-Media Project Detail Dialog */}
@@ -240,7 +239,7 @@ export function ProjectDetailModal({
                 trigger.focus();
               }
             }}
-            className="max-w-[780px] gap-0 p-5 sm:p-6"
+            className="max-w-[780px] gap-0 p-4 sm:p-5"
           >
             {/* Single-line eyebrow header */}
             <div className="flex items-center justify-between gap-3">
@@ -265,9 +264,9 @@ export function ProjectDetailModal({
             </div>
 
             {/* Title + non-wrapping tech line + optional Screenshots tab (ONLY when real screenshots exist) */}
-            <div className="mt-4 flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
+            <div className="mt-3 flex flex-col justify-between gap-2.5 sm:flex-row sm:items-end">
               <div className="min-w-0">
-                <DialogTitle className="font-[var(--font-display)] text-[24px] font-bold leading-tight tracking-[-0.02em] sm:text-[26px]">
+                <DialogTitle className="font-display text-[22px] font-bold leading-tight tracking-[-0.02em] sm:text-[25px]">
                   {selected.title}
                 </DialogTitle>
                 <DialogDescription className="mt-1 overflow-x-auto whitespace-nowrap font-mono text-[11px] text-[var(--text-muted)]">
@@ -320,8 +319,8 @@ export function ProjectDetailModal({
             <div
               className={
                 activeSlides.length > 1
-                  ? 'mt-4 grid grid-cols-1 gap-3 sm:grid-cols-[minmax(0,1fr)_168px]'
-                  : 'mt-4'
+                  ? 'mt-3 grid grid-cols-1 gap-3 sm:grid-cols-[minmax(0,1fr)_168px]'
+                  : 'mt-3'
               }
             >
               <div>
@@ -371,33 +370,33 @@ export function ProjectDetailModal({
             </div>
 
             {/* 3-Column Technical Breakdown */}
-            <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-3">
-              <div className="rounded-xl border border-[var(--border-grid)] bg-[var(--bg-canvas)]/70 p-3.5">
+            <div className="mt-3 grid grid-cols-1 gap-2.5 sm:grid-cols-3">
+              <div className="rounded-xl border border-[var(--border-grid)] bg-[var(--bg-canvas)]/70 p-3">
                 <h4 className="font-mono text-[9.5px] font-bold tracking-[0.1em] text-[var(--accent-text-dark)]">
                   {modalCopy.overviewHeading}
                 </h4>
-                <p className="mt-1.5 text-[12.5px] leading-[1.58] text-[var(--text-secondary)]">
+                <p className="mt-1 text-[12px] leading-[1.52] text-[var(--text-secondary)]">
                   {selected.overview}
                 </p>
-                <p className="mt-2 text-[12px] leading-[1.55] text-[var(--text-muted)]">
+                <p className="mt-1.5 text-[11.5px] leading-[1.5] text-[var(--text-muted)]">
                   {selected.problem}
                 </p>
               </div>
 
-              <div className="rounded-xl border border-[var(--border-grid)] bg-[var(--bg-canvas)]/70 p-3.5">
+              <div className="rounded-xl border border-[var(--border-grid)] bg-[var(--bg-canvas)]/70 p-3">
                 <h4 className="font-mono text-[9.5px] font-bold tracking-[0.1em] text-[var(--accent-text-dark)]">
                   {modalCopy.architectureHeading}
                 </h4>
-                <p className="mt-1.5 text-[12.5px] leading-[1.58] text-[var(--text-secondary)]">
+                <p className="mt-1 text-[12px] leading-[1.52] text-[var(--text-secondary)]">
                   {selected.architecture}
                 </p>
               </div>
 
-              <div className="rounded-xl border border-[var(--border-grid)] bg-[var(--bg-canvas)]/70 p-3.5">
+              <div className="rounded-xl border border-[var(--border-grid)] bg-[var(--bg-canvas)]/70 p-3">
                 <h4 className="font-mono text-[9.5px] font-bold tracking-[0.1em] text-[var(--accent-text-dark)]">
                   {modalCopy.highlightsHeading}
                 </h4>
-                <ul className="mt-1.5 space-y-1.5 list-none pl-0 text-[12px] leading-[1.55] text-[var(--text-secondary)]">
+                <ul className="mt-1 space-y-1 list-none pl-0 text-[11.5px] leading-[1.5] text-[var(--text-secondary)]">
                   {selected.highlights.map((bullet, idx) => (
                     <li key={idx} className="flex items-start gap-1.5">
                       <span aria-hidden="true" className="text-[var(--accent-text-dark)]">•</span>
@@ -409,7 +408,7 @@ export function ProjectDetailModal({
             </div>
 
             {/* Verified Typed Link Buttons (optional store/docs links render ONLY when configured) */}
-            <div className="mt-5 flex flex-wrap items-center gap-2.5 border-t border-[var(--border-grid)] pt-4">
+            <div className="mt-3.5 flex flex-wrap items-center gap-2.5 border-t border-[var(--border-grid)] pt-3">
               {selected.links.website && (
                 <a
                   href={selected.links.website}

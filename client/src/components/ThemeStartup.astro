@@ -6,6 +6,7 @@
       const preference = localStorage.getItem('resume-theme');
       if (preference === 'dark') {
         root.dataset.theme = 'dark';
+        document.querySelector('meta[name="theme-color"]')?.setAttribute('content', '#0E1520');
       } else {
         delete root.dataset.theme;
       }

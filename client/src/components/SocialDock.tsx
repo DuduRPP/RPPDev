@@ -207,7 +207,7 @@ export function SocialDock({
           aria-label={labels.ariaLabel}
           aria-hidden={!tabletVisible}
           inert={!tabletVisible || undefined}
-          className="no-print fixed bottom-5 left-1/2 z-30 hidden -translate-x-1/2 transition-all duration-200 md:block min-[1080px]:hidden"
+          className="no-print fixed bottom-5 left-1/2 z-30 hidden -translate-x-1/2 transition-[opacity,transform] duration-200 md:block min-[1080px]:hidden"
           style={{
             opacity: tabletVisible ? 1 : 0,
             pointerEvents: tabletVisible ? 'auto' : 'none',

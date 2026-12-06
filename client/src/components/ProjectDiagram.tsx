@@ -24,7 +24,7 @@ export function ProjectDiagram({
     <div
       className={
         large
-          ? 'flex min-h-[192px] flex-col justify-between rounded-xl border border-[var(--border-default)] bg-[var(--bg-subtle)]/75 p-4 sm:p-5'
+          ? 'flex min-h-[138px] flex-col justify-between rounded-xl border border-[var(--border-default)] bg-[var(--bg-subtle)]/75 p-3.5 sm:p-4'
           : 'flex min-h-[158px] flex-col justify-between rounded-xl border border-[var(--border-grid)] bg-[var(--bg-subtle)]/70 p-3.5'
       }
     >

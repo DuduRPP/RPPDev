@@ -109,6 +109,22 @@
     overflow-x: clip;
   }
 
+  h1,
+  h2 {
+    text-wrap: balance;
+  }
+
+  a,
+  button,
+  summary {
+    touch-action: manipulation;
+  }
+
+  ::selection {
+    background-color: var(--accent-subtle);
+    color: var(--accent-text-dark);
+  }
+
   :focus-visible {
     outline: 2px solid var(--accent);
     outline-offset: 2px;

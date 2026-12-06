@@ -23,6 +23,9 @@ function applyTheme(dark: boolean): void {
   } else {
     delete root.dataset.theme;
   }
+  document
+    .querySelector('meta[name="theme-color"]')
+    ?.setAttribute('content', dark ? '#0E1520' : '#F7F5F0');
   try {
     localStorage.setItem(STORAGE_KEY, dark ? 'dark' : 'light');
   } catch {

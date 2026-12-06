@@ -6,12 +6,12 @@ interface Props {
 const { label } = Astro.props;
 ---
 
-<div class="relative mt-6 flex items-center justify-center md:mt-7">
+<div class="relative mt-3 flex items-center justify-center md:mt-7">
   <span class="h-px flex-1 bg-[var(--border-grid)]" aria-hidden="true" />
   <a
     href="#about"
     data-scroll-cue
-    class="group mx-3 inline-flex min-h-[44px] items-center justify-center text-decoration-none no-underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
+    class="group mx-3 inline-flex min-h-[44px] items-center justify-center no-underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
   >
     <span class="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-default)] bg-[var(--bg-card)] px-3.5 py-1.5 font-mono text-[11px] font-medium tracking-[0.02em] text-[var(--text-secondary)] shadow-2xs transition-colors group-hover:border-[var(--border-strong)] group-hover:text-[var(--text-primary)]">
       <span>{label}</span>

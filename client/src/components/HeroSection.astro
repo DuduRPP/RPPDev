@@ -37,7 +37,7 @@ const pdf = resolveResumePdf({
 
 <section
   id="hero"
-  class="relative overflow-hidden border-b border-[var(--border-grid)] pt-7 pb-6 md:pt-[34px] md:pb-[22px]"
+  class="relative overflow-hidden border-b border-[var(--border-grid)] pt-5 pb-4 md:pt-[34px] md:pb-[22px]"
 >
   {/* Seigaiha (青海波) concentric wave motif behind upper-right corner */}
   <svg
@@ -126,7 +126,7 @@ const pdf = resolveResumePdf({
           <VisitorCounter client:load label={hero.visitsLabel} locale={locale} />
         </div>
 
-        <h1 class="mt-3 font-[var(--font-display)] text-[36px] font-bold leading-[1.05] tracking-[-0.025em] text-[var(--text-primary)] md:mt-3.5 md:text-[54px] md:leading-[1.03]">
+        <h1 class="mt-2.5 font-display text-[35px] font-bold leading-[1.06] tracking-[-0.025em] text-[var(--text-primary)] md:mt-3.5 md:text-[54px] md:leading-[1.03]">
           {displayName}
         </h1>
 
@@ -136,19 +136,13 @@ const pdf = resolveResumePdf({
           </p>
         )}
 
-        <div class="mt-3 flex flex-wrap items-center gap-x-2.5 gap-y-1.5 text-[13px] font-semibold tracking-[-0.01em] md:text-[15px]">
-          <span class="inline-flex items-center rounded-lg border border-[var(--accent-border)] bg-[var(--accent-subtle)] px-2.5 py-1 text-[var(--accent-text-dark)]">
-            <WordRotate client:load words={hero.roleRotate} />
-          </span>
-          <span class="text-[var(--text-secondary)]">
-            <span aria-hidden="true" class="mr-1.5 text-[var(--text-muted)]">·</span>
-            {hero.roleSuffix}
-          </span>
+        <div class="mt-2.5 text-[13px] font-semibold tracking-[-0.01em] md:mt-3 md:text-[15px]">
+          <WordRotate client:load pairs={hero.rolePairs} />
         </div>
       </div>
 
       {/* 2. Stacked 3D Portrait Flip Card (centered below role on mobile; right column spanning rows on desktop) */}
-      <div class="hero-portrait my-6 flex justify-center md:my-0 md:justify-end md:pt-2">
+      <div class="hero-portrait my-4 flex justify-center md:my-0 md:justify-end md:pt-2">
         <PortraitFlipCard
           client:load
           basePrefix={basePrefix}
@@ -208,7 +202,7 @@ const pdf = resolveResumePdf({
         </div>
 
         {/* Actions: plain Resume button (opens ResumeModal) + official bundled social SVGs */}
-        <div class="mt-5 flex flex-col gap-2.5 md:flex-row md:flex-wrap md:items-center">
+        <div class="mt-3.5 flex flex-col gap-2 md:mt-5 md:flex-row md:flex-wrap md:items-center md:gap-2.5">
           <ResumeModal
             client:load
             resumeHref={resumeHref}

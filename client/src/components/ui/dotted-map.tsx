@@ -38,7 +38,7 @@ export function DottedMap({
   width = 180,
   height = 76,
   mapSamples = 2900,
-  dotRadius = 0.56,
+  dotRadius = 0.72,
   markers,
   arcs = [],
   ariaLabel,
@@ -103,9 +103,9 @@ export function DottedMap({
             <path
               key={`${arc.from}-${arc.to}`}
               d={`M ${x1.toFixed(1)} ${y1.toFixed(1)} Q ${mx.toFixed(1)} ${my.toFixed(1)} ${x2.toFixed(1)} ${y2.toFixed(1)}`}
-              strokeWidth="1.65"
+              strokeWidth="2.0"
               strokeDasharray="4.5 4.5"
-              strokeOpacity="0.82"
+              strokeOpacity="0.88"
             />
           );
         })}
@@ -143,7 +143,7 @@ export function DottedMap({
               <circle
                 cx={cx}
                 cy={cy}
-                r={marker.isBase ? 4.8 : 4.2}
+                r={marker.isBase ? 5.4 : 4.8}
                 fill="var(--accent)"
                 stroke="var(--bg-card)"
                 strokeWidth="1.8"

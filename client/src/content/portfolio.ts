@@ -142,8 +142,7 @@ export interface PortfolioLocaleContent {
     greeting: string;
     showKatakana: boolean;
     visitsLabel: string;
-    roleRotate: readonly string[];
-    roleSuffix: string;
+    rolePairs: readonly { primary: string; secondary: string }[];
     taglineBefore: string;
     taglineHighlight: string;
     taglineMiddle: string;
@@ -474,8 +473,11 @@ export const portfolioContent: Record<Locale, PortfolioLocaleContent> = {
       greeting: "Hi, I'm",
       showKatakana: false,
       visitsLabel: 'Visits',
-      roleRotate: ['Software & AI Engineer', 'Backend & Systems', 'Multi-Agent Workflows'],
-      roleSuffix: 'Backend & Systems',
+      rolePairs: [
+        { primary: 'Software & AI Engineer', secondary: 'Backend & Systems' },
+        { primary: 'Backend & Systems', secondary: 'C++ / C# & Distributed' },
+        { primary: 'Multi-Agent Workflows', secondary: 'AI Engineering' },
+      ],
       taglineBefore: 'Contributing to a production app for ',
       taglineHighlight: '>100,000 MAU',
       taglineMiddle: ', scalable backend systems, and ',
@@ -1029,8 +1031,11 @@ export const portfolioContent: Record<Locale, PortfolioLocaleContent> = {
       greeting: 'こんにちは、',
       showKatakana: true,
       visitsLabel: '訪問数',
-      roleRotate: ['ソフトウェア・AIエンジニア', 'バックエンド・システム', 'マルチエージェント開発'],
-      roleSuffix: 'バックエンド・システム',
+      rolePairs: [
+        { primary: 'ソフトウェア・AIエンジニア', secondary: 'バックエンド・システム' },
+        { primary: 'バックエンド・システム', secondary: 'C++ / C#・分散システム' },
+        { primary: 'マルチエージェント開発', secondary: 'AI Engineering' },
+      ],
       taglineBefore: 'SiDi（Samsung向けプロジェクト）にてMAU ',
       taglineHighlight: '10万人超',
       taglineMiddle: ' のWindowsアプリを保守・開発。スケーラブルな基盤と',
@@ -1583,8 +1588,11 @@ export const portfolioContent: Record<Locale, PortfolioLocaleContent> = {
       greeting: 'Olá, eu sou',
       showKatakana: false,
       visitsLabel: 'Visitas',
-      roleRotate: ['Engenheiro de Software e IA', 'Backend e Sistemas', 'Fluxos Multiagentes'],
-      roleSuffix: 'Backend e Sistemas',
+      rolePairs: [
+        { primary: 'Engenheiro de Software e IA', secondary: 'Backend e Sistemas' },
+        { primary: 'Backend e Sistemas', secondary: 'C++ / C# e Distribuídos' },
+        { primary: 'Fluxos Multiagentes', secondary: 'Engenharia de IA' },
+      ],
       taglineBefore: 'Mantendo no SiDi um aplicativo Windows com ',
       taglineHighlight: '>100.000 MAU',
       taglineMiddle: ', sistemas backend escaláveis e ',

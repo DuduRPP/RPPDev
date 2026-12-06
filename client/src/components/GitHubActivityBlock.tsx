@@ -37,7 +37,7 @@ export function GitHubActivityBlock({
     >
       {/* Header */}
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h3 className="flex items-center gap-2 font-[var(--font-display)] text-[18px] font-bold tracking-[-0.01em] text-[var(--text-primary)] sm:text-[19px]">
+        <h3 className="flex items-center gap-2 font-display text-[18px] font-bold tracking-[-0.01em] text-[var(--text-primary)] sm:text-[19px]">
           <img
             src={`${basePrefix}/images/tech/github-light.svg`}
             alt=""
@@ -57,7 +57,7 @@ export function GitHubActivityBlock({
           <span>{copy.heading}</span>
           <span
             aria-hidden="true"
-            className="font-[var(--font-display)] text-[12.5px] font-medium text-[var(--text-muted)]"
+            className="font-display text-[12.5px] font-medium text-[var(--text-muted)]"
           >
             {copy.kanji}
           </span>
@@ -90,7 +90,7 @@ export function GitHubActivityBlock({
             viewBox={`0 0 ${vbWidth} ${vbHeight}`}
             role="img"
             aria-label={copy.heatmapAriaLabel}
-            className="block h-auto w-full min-w-[440px]"
+            className="block h-auto w-full min-w-[295px]"
           >
             {githubActivity.weeks.map((week, colIdx) => (
               <g key={colIdx} transform={`translate(${colIdx * step}, 0)`}>

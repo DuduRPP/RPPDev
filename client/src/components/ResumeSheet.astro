@@ -30,7 +30,7 @@ const NameTag = compact ? 'h2' : 'h1';
     <div class="flex items-start gap-3">
       <span class="hanko-seal h-11 w-11 text-[16px]" aria-hidden="true">{monogram}</span>
       <div>
-        <NameTag class="font-[var(--font-display)] text-[24px] font-bold leading-tight tracking-[-0.02em] text-[var(--text-primary)] sm:text-[28px]">
+        <NameTag class="font-display text-[24px] font-bold leading-tight tracking-[-0.02em] text-[var(--text-primary)] sm:text-[28px]">
           {displayName}
         </NameTag>
         {locale === 'ja' && (

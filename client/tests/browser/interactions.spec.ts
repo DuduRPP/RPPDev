@@ -37,6 +37,15 @@ test.describe('interactive islands (AC-4, AC-7, AC-8, AC-9)', () => {
     await surface.focus();
     await page.keyboard.press('Enter');
     await expect(card).toHaveAttribute('data-side', 'photo');
+
+    // Horizontal touch swipe (>= 40px) flips to avatar
+    await surface.evaluate((el) => {
+      const start = new Touch({ identifier: 1, target: el, clientX: 200, clientY: 120 });
+      const end = new Touch({ identifier: 1, target: el, clientX: 130, clientY: 120 });
+      el.dispatchEvent(new TouchEvent('touchstart', { bubbles: true, touches: [start], changedTouches: [start] }));
+      el.dispatchEvent(new TouchEvent('touchend', { bubbles: true, touches: [], changedTouches: [end] }));
+    });
+    await expect(card).toHaveAttribute('data-side', 'avatar');
   });
 
   test('never requests coding-avatar.gif under reduced motion', async ({ browser }) => {
