@@ -1,12 +1,29 @@
+import * as React from 'react';
 import { Terminal } from '@/components/ui/terminal';
-import { formatRepoLanguage, githubActivity } from '@/content/github-activity';
+import {
+  formatRepoLanguage,
+  githubActivity,
+  githubStatusCopy,
+} from '@/content/github-activity';
 import type { Locale } from '@/content/site-config';
 import type { PortfolioLocaleContent } from '@/content/portfolio';
+import {
+  readGitHubCache,
+  refreshGitHubActivity,
+  type GitHubActivityData,
+  type GitHubDataSource,
+} from '@/lib/github-api';
 
 interface GitHubActivityBlockProps {
   locale: Locale;
   basePrefix: string;
   copy: PortfolioLocaleContent['projects']['github'];
+}
+
+interface GitHubBlockState {
+  data: GitHubActivityData;
+  heatmapStatus: GitHubDataSource;
+  reposStatus: GitHubDataSource;
 }
 
 const HEATMAP_FILLS = [
@@ -17,15 +34,78 @@ const HEATMAP_FILLS = [
   'var(--heatmap-4)',
 ] as const;
 
+const BUNDLED_DATA: GitHubActivityData = {
+  totalContributions: githubActivity.totalContributions,
+  weeks: githubActivity.weeks,
+  terminalRepos: githubActivity.terminalRepos,
+  recentRepos: githubActivity.recentRepos,
+};
+
+const INITIAL_STATE: GitHubBlockState = {
+  data: BUNDLED_DATA,
+  heatmapStatus: 'snapshot',
+  reposStatus: 'snapshot',
+};
+
 export function GitHubActivityBlock({
   locale,
   basePrefix,
   copy,
 }: GitHubActivityBlockProps) {
+  const [state, setState] = React.useState<GitHubBlockState>(INITIAL_STATE);
+
+  React.useEffect(() => {
+    const cached = readGitHubCache();
+    if (cached) {
+      setState({
+        data: cached.data,
+        heatmapStatus: 'cached',
+        reposStatus: 'cached',
+      });
+      if (cached.isFresh) {
+        return;
+      }
+    }
+
+    const controller = new AbortController();
+    refreshGitHubActivity({
+      username: githubActivity.username,
+      fallback: cached ? cached.data : BUNDLED_DATA,
+      fallbackStatus: cached ? 'cached' : 'snapshot',
+      signal: controller.signal,
+    }).then((result) => {
+      if (!controller.signal.aborted && result) {
+        setState(result);
+      }
+    });
+
+    return () => {
+      controller.abort();
+    };
+  }, []);
+
+  const { data, heatmapStatus, reposStatus } = state;
+  const overallStatus: GitHubDataSource =
+    heatmapStatus === 'live' || reposStatus === 'live'
+      ? 'live'
+      : heatmapStatus === 'cached' || reposStatus === 'cached'
+        ? 'cached'
+        : 'snapshot';
+  const statusNote =
+    heatmapStatus === 'live'
+      ? githubStatusCopy.liveNote[locale]
+      : heatmapStatus === 'cached'
+        ? githubStatusCopy.cachedNote[locale]
+        : copy.snapshotNote;
+  const heatmapAriaLabel =
+    heatmapStatus === 'snapshot'
+      ? copy.heatmapAriaLabel
+      : githubStatusCopy.formatHeatmapAriaLabel(locale, data.totalContributions);
+
   const cellSize = 10;
   const gap = 3;
   const step = cellSize + gap;
-  const cols = githubActivity.weeks.length; // 53
+  const cols = data.weeks.length; // 53
   const rows = 7;
   const vbWidth = cols * step - gap;
   const vbHeight = rows * step - gap;
@@ -33,6 +113,9 @@ export function GitHubActivityBlock({
   return (
     <div
       id="github"
+      data-github-status={overallStatus}
+      data-heatmap-status={heatmapStatus}
+      data-repos-status={reposStatus}
       className="mt-6 rounded-2xl border border-[var(--border-default)] bg-[var(--bg-card)] p-4 sm:p-5"
     >
       {/* Header */}
@@ -65,10 +148,10 @@ export function GitHubActivityBlock({
 
         <div className="flex flex-wrap items-center gap-3">
           <span className="hidden font-mono text-[11px] font-semibold text-[var(--accent-text-dark)] tabular-nums sm:inline">
-            {githubActivity.totalContributions} {copy.contributionsSuffix}
+            {data.totalContributions} {copy.contributionsSuffix}
           </span>
           <span className="inline-flex items-center rounded-full border border-[var(--accent-border)] bg-[var(--accent-subtle)] px-2.5 py-0.5 font-mono text-[10.5px] font-semibold text-[var(--accent-text-dark)] tabular-nums sm:hidden">
-            {githubActivity.totalContributions} {copy.contributionsShortSuffix}
+            {data.totalContributions} {copy.contributionsShortSuffix}
           </span>
           <a
             href={githubActivity.allReposUrl}
@@ -89,10 +172,10 @@ export function GitHubActivityBlock({
             data-github-heatmap
             viewBox={`0 0 ${vbWidth} ${vbHeight}`}
             role="img"
-            aria-label={copy.heatmapAriaLabel}
+            aria-label={heatmapAriaLabel}
             className="block h-auto w-full min-w-[295px]"
           >
-            {githubActivity.weeks.map((week, colIdx) => (
+            {data.weeks.map((week, colIdx) => (
               <g key={colIdx} transform={`translate(${colIdx * step}, 0)`}>
                 {week.days.map((day, rowIdx) => (
                   <rect
@@ -116,7 +199,7 @@ export function GitHubActivityBlock({
         </div>
 
         <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2 font-mono text-[10px] text-[var(--text-muted)]">
-          <span>{copy.snapshotNote}</span>
+          <span data-github-note>{statusNote}</span>
           <div className="inline-flex items-center gap-1" aria-hidden="true">
             <span className="mr-0.5">{copy.legendLess}</span>
             {HEATMAP_FILLS.map((fill, idx) => (
@@ -140,7 +223,7 @@ export function GitHubActivityBlock({
           </p>
           {/* Aligned tabular columns so null language ('-') never creates '- · Nov 2026' adjacent punctuation */}
           <ul className="m-0 list-none space-y-1.5 p-0">
-            {githubActivity.terminalRepos.map((repo, idx) => {
+            {data.terminalRepos.map((repo, idx) => {
               const langDisplay = formatRepoLanguage(repo.language);
               return (
                 <li key={repo.name}>
@@ -171,7 +254,7 @@ export function GitHubActivityBlock({
         </Terminal>
 
         <div className="flex flex-col justify-between gap-2">
-          {githubActivity.recentRepos.map((repo) => (
+          {data.recentRepos.map((repo) => (
             <a
               key={repo.name}
               href={repo.url}
