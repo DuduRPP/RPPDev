@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "./motifs.css";
 
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
@@ -356,10 +357,19 @@ div[id="github"] {
   .animate-cue-bob,
   .animate-sakura-drift,
   .animate-sakura-drift-slow,
+  [data-motif],
+  .sakura-petal,
+  .sakura-tumble,
+  .seigaiha-rings,
+  .asanoha-panel::after,
   .animate-marquee,
   .animate-map-ping {
     animation: none !important;
     transform: none !important;
+  }
+
+  .sakura-petal {
+    top: var(--petal-rest);
   }
 
   .marquee-track-duplicate {

@@ -1,0 +1,169 @@
+.motif-rail {
+  position: absolute;
+  inset-block: 0;
+  width: calc((100% - var(--shoji-lane)) / 2);
+}
+
+.motif-rail--left {
+  left: 0;
+}
+
+.motif-rail--right {
+  right: 0;
+}
+
+.sakura-track {
+  top: 64px;
+  overflow: hidden;
+  container-type: size;
+  --sakura-opacity: 0.78;
+}
+
+.sakura-track.motif-rail--left {
+  max-height: 480px;
+}
+
+.sakura-track.motif-rail--right {
+  /* The dock occupies the bottom of the right rail. */
+  bottom: 300px;
+}
+
+.sakura-petal {
+  position: absolute;
+  top: -20px;
+  left: var(--petal-offset);
+  opacity: var(--sakura-opacity);
+  animation: sakura-fall var(--petal-duration) linear var(--petal-delay) infinite;
+}
+
+@keyframes sakura-fall {
+  0% {
+    transform: translateY(0);
+    opacity: 0;
+  }
+  12%, 82% {
+    opacity: var(--sakura-opacity);
+  }
+  100% {
+    transform: translateY(calc(100cqh + 20px));
+    opacity: 0;
+  }
+}
+
+.sakura-tumble {
+  fill: var(--color-sakura);
+  stroke: var(--color-sakura-stroke);
+  stroke-width: 0.85px;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: sakura-tumble 6.5s ease-in-out var(--petal-delay, -2s) infinite;
+}
+
+@keyframes sakura-tumble {
+  0%, 100% {
+    transform: translateX(calc(-7px * var(--petal-sway, 0.35))) rotate(-18deg);
+  }
+  40% {
+    transform: translateX(calc(7px * var(--petal-sway, 0.35))) rotate(39deg) scaleX(0.62);
+  }
+  72% {
+    transform: rotate(12deg) scaleX(0.9);
+  }
+}
+
+.sakura-accent {
+  overflow: visible;
+  opacity: 0.73;
+}
+
+.sakura-accent .sakura-tumble:nth-child(2) {
+  --petal-delay: -4.2s;
+  --petal-sway: -0.3;
+}
+
+.sakura-accent .sakura-tumble:nth-child(3) {
+  --petal-delay: -5.7s;
+}
+
+.seigaiha {
+  opacity: 0.46;
+}
+
+.seigaiha-rings {
+  opacity: 0.87;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: seigaiha-ripple 5.8s ease-in-out var(--wave-delay) infinite;
+}
+
+@keyframes seigaiha-ripple {
+  0%, 42%, 100% {
+    transform: scale(1);
+    opacity: 0.87;
+  }
+  18% {
+    transform: scale(1.035);
+    opacity: 1;
+  }
+}
+
+.asanoha-panel {
+  position: absolute;
+  width: min(31%, 76px);
+  height: 110px;
+  mask-image: radial-gradient(ellipse at center, #000 20%, transparent 74%);
+}
+
+.asanoha-panel::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--color-motif-stroke);
+  /* A hexagon subdivided into six leaves, repeated on staggered rows. */
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='84' viewBox='0 0 48 84'%3E%3Cdefs%3E%3Cpath id='leaf' d='M24 0 48 14v28L24 56 0 42V14Z M24 0v56 M0 14l48 28 M48 14 0 42 M0 28h48 M12 7l24 42 M36 7 12 49'/%3E%3C/defs%3E%3Cg fill='none' stroke='black' stroke-width='1.15'%3E%3Cuse href='%23leaf'/%3E%3Cuse href='%23leaf' x='-24' y='-42'/%3E%3Cuse href='%23leaf' x='24' y='-42'/%3E%3Cuse href='%23leaf' x='-24' y='42'/%3E%3Cuse href='%23leaf' x='24' y='42'/%3E%3C/g%3E%3C/svg%3E") center / 38px 66.5px;
+  opacity: 0.38;
+  animation: asanoha-breathe 8s ease-in-out var(--asanoha-delay, 0s) infinite;
+}
+
+.asanoha-panel--left {
+  top: 96px;
+  left: 5%;
+}
+
+.asanoha-panel--right {
+  top: 86px;
+  right: 4%;
+  --asanoha-delay: -3.5s;
+}
+
+.asanoha-panel--hero {
+  display: none;
+  bottom: 0;
+  left: 0;
+  width: 36px;
+  height: 96px;
+  --asanoha-delay: -2s;
+}
+
+@media (min-width: 1080px) {
+  .asanoha-panel--hero {
+    display: block;
+  }
+}
+
+@keyframes asanoha-breathe {
+  0%, 100% { opacity: 0.26; }
+  50% { opacity: 0.47; }
+}
+
+:root[data-theme="dark"] .sakura-track {
+  --sakura-opacity: 0.63;
+}
+
+:root[data-theme="dark"] .sakura-accent {
+  opacity: 0.6;
+}
+
+:root[data-theme="dark"] .seigaiha {
+  opacity: 0.44;
+}
