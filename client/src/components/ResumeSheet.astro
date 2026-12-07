@@ -28,7 +28,7 @@ const NameTag = compact ? 'h2' : 'h1';
   {/* Header */}
   <header class="resume-sheet-block flex flex-col justify-between gap-3 border-b-2 border-[var(--accent)] pb-4 sm:flex-row sm:items-start">
     <div class="flex items-start gap-3">
-      <span class="hanko-seal h-11 w-11 text-[16px]" aria-hidden="true">{monogram}</span>
+      <span class="hanko-seal h-11 w-11 text-[13px] leading-none tracking-[-0.01em]" aria-hidden="true">{monogram}</span>
       <div>
         <NameTag class="font-display text-[24px] font-bold leading-tight tracking-[-0.02em] text-[var(--text-primary)] sm:text-[28px]">
           {displayName}
@@ -97,26 +97,31 @@ const NameTag = compact ? 'h2' : 'h1';
       {sheet.experienceHeading}
     </h2>
     <div class="mt-1.5 flex flex-col justify-between gap-1 sm:flex-row sm:items-baseline">
-      <div class="flex flex-wrap items-center gap-1.5">
+      <div class="flex flex-wrap items-baseline gap-1.5">
         <span class="text-[13.5px] font-bold text-[var(--text-primary)]">
           {sheet.experienceRoleLine}
-        </span>
-        <span class="inline-flex items-center rounded border border-[var(--border-default)] bg-[var(--bg-subtle)] px-1.5 py-0.5 text-[10.5px] font-medium text-[var(--text-muted)]">
-          {exp.internBadge}
         </span>
         <span class="text-[12px] text-[var(--text-secondary)]">
           · {sheet.experienceClientSuffix}
         </span>
       </div>
-      <span
-        data-tenure-display
-        data-start-year={exp.startDate.year}
-        data-start-month={exp.startDate.month}
-        data-locale={locale}
-        class="font-mono text-[10.5px] text-[var(--text-muted)] tabular-nums"
-      >
-        {dateWithTenure} · {exp.location.replace(/\s*(?:\([^)]*\)|（[^）]*）)/, '')}
-      </span>
+      <div class="flex flex-col sm:items-end sm:text-right">
+        <span
+          data-tenure-display
+          data-start-year={exp.startDate.year}
+          data-start-month={exp.startDate.month}
+          data-locale={locale}
+          class="font-mono text-[10.5px] text-[var(--text-muted)] tabular-nums"
+        >
+          {dateWithTenure} · {exp.location.replace(/\s*(?:\([^)]*\)|（[^）]*）)/, '')}
+        </span>
+        <span
+          data-resume-intern
+          class="font-mono text-[9.5px] leading-tight text-[var(--text-muted)]"
+        >
+          {exp.internBadge}
+        </span>
+      </div>
     </div>
 
     <p class="mt-1 text-[11px] font-medium leading-[1.5] text-[var(--accent-text-dark)]">

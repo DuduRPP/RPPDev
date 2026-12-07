@@ -31,7 +31,7 @@ const sectionHref = (hash: string) => (isHome ? hash : `${homeHref}${hash}`);
       href={homeHref}
       class="inline-flex min-h-[44px] items-center gap-2.5 text-[var(--text-primary)] no-underline transition-opacity hover:opacity-85 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
     >
-      <span class="hanko-seal h-7 w-7 text-[12px]" aria-hidden="true">{monogram}</span>
+      <span class="hanko-seal h-7 w-7 text-[9.5px] leading-none tracking-[-0.02em]" aria-hidden="true">{monogram}</span>
       <span class="hidden font-display text-[15px] font-bold tracking-[-0.015em] sm:inline">
         {displayName}
       </span>

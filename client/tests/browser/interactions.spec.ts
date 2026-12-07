@@ -238,7 +238,7 @@ test.describe('interactive islands (AC-4, AC-7, AC-8, AC-9)', () => {
     await page.locator('[data-copy-email]').click();
     await expect(page.locator('[data-copy-status]')).toContainText('Copied!');
     const copied = await page.evaluate(() => (window as unknown as { __copied?: string }).__copied);
-    expect(copied).toBe('eduardo@example.com');
+    expect(copied).toBe('dudurpp1@gmail.com');
     await motionCtx.close();
 
     // 2. Reduced motion skips canvas-confetti <canvas>
