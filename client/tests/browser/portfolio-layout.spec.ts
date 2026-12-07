@@ -101,29 +101,32 @@ test.describe('responsive layout, fold framing, and dock (AC-1, AC-4, AC-5)', ()
   });
 
   test('positions SocialDock cleanly across desktop, tablet, and mobile viewports (B2, B3, V1)', async ({ page }) => {
-    // Desktop >= 1080px: right outer rail without overlapping 840px main lane
+    // Desktop >= 1080px: centered bottom toggle pill collapsed by default, zero lateral rail docks
     await page.setViewportSize({ width: 1280, height: 800 });
     await page.goto('/');
 
-    const desktopDock = page.locator('[data-social-dock="desktop"]');
-    const tabletDock = page.locator('[data-social-dock="tablet"]');
-    const mainFrame = page.locator('.shoji-frame');
-    await expect(desktopDock).toBeVisible();
-    await expect(tabletDock).toBeHidden();
+    await expect(page.locator('[data-social-dock="desktop"]')).toHaveCount(0);
+    await expect(page.locator('[data-social-dock="tablet"]')).toHaveCount(0);
 
-    const dockBox = await desktopDock.boundingBox();
-    const frameBox = await mainFrame.boundingBox();
-    expect(dockBox).not.toBeNull();
-    expect(frameBox).not.toBeNull();
-    expect(dockBox!.x).toBeGreaterThanOrEqual(frameBox!.x + frameBox!.width - 1);
+    const dock = page.locator('[data-social-dock]');
+    await expect(dock).toBeVisible();
+    await expect(dock).toHaveAttribute('data-expanded', 'false');
 
-    // Scrolled desktop must NEVER render duplicate horizontal tablet dock (V1)
-    await page.evaluate(() => window.scrollTo(0, 600));
-    await expect(desktopDock).toBeVisible();
-    await expect(tabletDock).toBeHidden();
+    const toggle = dock.locator('[data-dock-toggle][data-dock-expand]');
+    await expect(toggle).toBeVisible();
+    const collapsedBox = await dock.boundingBox();
+    expect(collapsedBox).not.toBeNull();
+    expect(Math.abs(collapsedBox!.x + collapsedBox!.width / 2 - 640)).toBeLessThanOrEqual(2);
+
+    // Click to expand into centered horizontal social dock
+    await toggle.click();
+    await expect(dock).toHaveAttribute('data-expanded', 'true');
+    const expandedBox = await dock.boundingBox();
+    expect(expandedBox).not.toBeNull();
+    expect(Math.abs(expandedBox!.x + expandedBox!.width / 2 - 640)).toBeLessThanOrEqual(2);
 
     // Radix tooltip opens with plain "Resume" on both hover and keyboard focus (B2)
-    const dockResume = desktopDock.locator('[data-dock-resume]');
+    const dockResume = dock.locator('[data-dock-resume]');
     await expect(dockResume).toHaveAttribute('aria-label', 'Resume');
     await dockResume.hover();
     await expect(page.getByRole('tooltip', { name: 'Resume' })).toBeVisible();
@@ -138,22 +141,16 @@ test.describe('responsive layout, fold framing, and dock (AC-1, AC-4, AC-5)', ()
     await page.keyboard.press('Escape');
     await expect(page.getByRole('dialog')).toBeHidden();
 
-    // Tablet 900x800: hidden at y = 0, revealed & centered past Hero CTAs (B3)
+    // Tablet 900x800: visible and centered
     await page.setViewportSize({ width: 900, height: 800 });
-    await page.evaluate(() => window.scrollTo(0, 0));
-    await expect(desktopDock).toBeHidden();
-    await expect(tabletDock).toHaveAttribute('data-visible', 'false');
-    await page.evaluate(() => window.scrollTo(0, 600));
-    await expect(tabletDock).toHaveAttribute('data-visible', 'true');
-    const tabletBox = await tabletDock.boundingBox();
+    await expect(dock).toBeVisible();
+    const tabletBox = await dock.boundingBox();
     expect(tabletBox).not.toBeNull();
-    const boxCenterX = tabletBox!.x + tabletBox!.width / 2;
-    expect(Math.abs(boxCenterX - 450)).toBeLessThanOrEqual(2);
+    expect(Math.abs(tabletBox!.x + tabletBox!.width / 2 - 450)).toBeLessThanOrEqual(2);
 
-    // Mobile 390x844: both docks hidden
+    // Mobile 390x844: dock hidden
     await page.setViewportSize({ width: 390, height: 844 });
-    await expect(desktopDock).toBeHidden();
-    await expect(tabletDock).toBeHidden();
+    await expect(dock).toBeHidden();
   });
 
   test('resolves Footer Top (#top) anchor on portfolio and /blog/ routes (B6)', async ({ page }) => {

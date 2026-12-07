@@ -16,7 +16,7 @@ interface DockProps extends React.HTMLAttributes<HTMLDivElement> {
 }
 
 export function Dock({
-  orientation = 'vertical',
+  orientation = 'horizontal',
   className,
   children,
   ...props
@@ -61,7 +61,7 @@ export const DockIcon = React.forwardRef<HTMLDivElement, DockIconProps>(
     const innerRef = React.useRef<HTMLDivElement | null>(null);
     const fallbackMouse = useMotionValue(Infinity);
     const mousePos = ctx?.mousePos ?? fallbackMouse;
-    const orientation = ctx?.orientation ?? 'vertical';
+    const orientation = ctx?.orientation ?? 'horizontal';
 
     const setRefs = React.useCallback(
       (node: HTMLDivElement | null) => {

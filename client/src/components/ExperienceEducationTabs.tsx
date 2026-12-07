@@ -118,24 +118,16 @@ export function ExperienceEducationTabs({
             <div className="flex items-start gap-3">
               <OrgMark monogram={sidiMonogram} logo={sidiLogo} basePrefix={basePrefix} />
               <div className="min-w-0">
-                <div className="flex flex-wrap items-center gap-2">
-                  <h3 className="text-[15.5px] font-bold leading-snug tracking-[-0.01em] text-[var(--text-primary)] sm:text-[16.5px]">
-                    {experience.role}
-                  </h3>
-                  <span
-                    data-intern-badge
-                    className="inline-flex items-center rounded-full border border-[var(--border-default)] bg-[var(--bg-subtle)] px-2.5 py-0.5 text-[11px] font-medium text-[var(--text-muted)]"
-                  >
-                    {experience.internBadge}
-                  </span>
-                </div>
+                <h3 className="text-[15.5px] font-bold leading-snug tracking-[-0.01em] text-[var(--text-primary)] sm:text-[16.5px]">
+                  {experience.role}
+                </h3>
                 <p className="mt-1 text-[12.5px] text-[var(--text-secondary)]">
                   {experience.contextLine}
                 </p>
               </div>
             </div>
 
-            <div className="flex flex-col gap-1 sm:items-end sm:text-right">
+            <div className="flex flex-col gap-0.5 sm:items-end sm:text-right">
               <div className="flex flex-wrap items-center gap-2 sm:justify-end">
                 <span className="font-mono text-[11px] text-[var(--text-secondary)] tabular-nums">
                   {experience.dateRangePrefix}
@@ -147,8 +139,17 @@ export function ExperienceEducationTabs({
                   {tenure}
                 </span>
               </div>
-              <span className="font-mono text-[10.5px] text-[var(--text-muted)]">
+              <span
+                data-experience-location
+                className="font-mono text-[10.5px] text-[var(--text-muted)]"
+              >
                 {experience.location}
+              </span>
+              <span
+                data-intern-badge
+                className="font-mono text-[10px] leading-tight text-[var(--text-muted)]"
+              >
+                {experience.internBadge}
               </span>
             </div>
           </div>

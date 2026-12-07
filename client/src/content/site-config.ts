@@ -11,7 +11,7 @@ export interface LanguageOption {
 export const displayName = 'Eduardo Rambauske';
 export const displayNameKatakana = 'エドアルド ハンバウスケ';
 export const shortFirstName = 'Eduardo';
-export const monogram = 'ER';
+export const monogram = 'RPP';
 
 export const languages: readonly LanguageOption[] = [
   { locale: 'en', prefix: '', shortLabel: 'EN', label: 'English', flag: 'gb' },
@@ -40,8 +40,7 @@ export const organizations: Record<
 };
 
 export const siteConfig = {
-  /** Replace with your real public contact email before going live. */
-  email: 'eduardo@example.com',
+  email: 'dudurpp1@gmail.com',
   coordinates: '22.9°S · 47.0°W',
   portraitCaption: 'エドアルド · 22.9°S · Campinas, BR',
   socials: {
