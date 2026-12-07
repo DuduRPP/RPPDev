@@ -141,7 +141,7 @@ export interface PortfolioLocaleContent {
     greeting: string;
     showKatakana: boolean;
     visitsLabel: string;
-    rolePairs: readonly { primary: string; secondary: string }[];
+    roleSubtitle: string;
     taglineBefore: string;
     taglineHighlight: string;
     taglineMiddle: string;
@@ -158,21 +158,13 @@ export interface PortfolioLocaleContent {
     emailAria: string;
     scrollCue: string;
     portrait: {
-      photoBadge: string;
-      avatarBadge: string;
       placeholderTitle: string;
-      placeholderHint: string;
       photoAlt: string;
       avatarAlt: string;
       flipToAvatar: string;
-      flipToAvatarMobile: string;
       flipToPhoto: string;
-      flipBarHint: string;
-      avatarFooterLabel: string;
       pauseLabel: string;
       playLabel: string;
-      pauseShort: string;
-      playShort: string;
     };
   };
   about: {

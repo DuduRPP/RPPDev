@@ -74,15 +74,15 @@ test.describe('accessibility, hit targets, reduced motion, and contrast (AC-12)'
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto('/');
 
-    // Flip to avatar so pause button renders too
-    await page.locator('[data-portrait-flip-btn="mobile"]').click();
+    // Shuffle to avatar so pause button renders too
+    await page.locator('[data-portrait-surface]').click();
 
     const selectors = [
       'header [data-language-disclosure] > summary',
       'header [data-theme-toggle]',
       'header [data-mobile-drawer] > summary',
-      '[data-portrait-flip-btn="mobile"]',
-      '[data-avatar-pause="mobile"]',
+      '[data-portrait-surface]',
+      '[data-avatar-pause]',
       '[data-resume-trigger]',
       '[data-scroll-cue]',
       '[role="tab"]',

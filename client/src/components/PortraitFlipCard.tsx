@@ -1,9 +1,11 @@
 import * as React from 'react';
-import { ArrowLeftRight, Pause, Play, RotateCw, User } from 'lucide-react';
+import { Pause, Play } from 'lucide-react';
 import { MotionConfig, motion } from 'motion/react';
 import { BorderBeam } from '@/components/ui/border-beam';
 import { useMotionAllowed } from '@/lib/use-motion-allowed';
 import type { PortraitMode } from '@/content/site-config';
+
+type CardSide = 'photo' | 'avatar';
 
 interface PortraitFlipCardProps {
   basePrefix: string;
@@ -17,24 +19,29 @@ interface PortraitFlipCardProps {
   avatarHeight: number;
   caption: string;
   copy: {
-    photoBadge: string;
-    avatarBadge: string;
     placeholderTitle: string;
-    placeholderHint: string;
     photoAlt: string;
     avatarAlt: string;
     flipToAvatar: string;
-    flipToAvatarMobile: string;
     flipToPhoto: string;
-    flipBarHint: string;
-    avatarFooterLabel: string;
     pauseLabel: string;
     playLabel: string;
-    pauseShort: string;
-    playShort: string;
   };
 }
 
+const SWIPE_THRESHOLD_PX = 40;
+const DRAG_MAX_PX = 110;
+const SHUFFLE_DURATION_MS = 430;
+const Z_SWAP_DELAY_MS = 160;
+
+function clamp(value: number, min: number, max: number): number {
+  return Math.min(Math.max(value, min), max);
+}
+
+/**
+ * Interactive 2-card swipe/shuffle deck switching between the portrait and coding avatar.
+ * Renders the active card flat with zero GIF fetches when reduced motion is active.
+ */
 export function PortraitFlipCard({
   basePrefix,
   defaultSide,
@@ -49,76 +56,211 @@ export function PortraitFlipCard({
   copy,
 }: PortraitFlipCardProps) {
   const motionAllowed = useMotionAllowed();
-  const [isAvatar, setIsAvatar] = React.useState(defaultSide === 'coding-avatar');
+  const initialIsAvatar = defaultSide === 'coding-avatar';
+
+  const [isAvatar, setIsAvatar] = React.useState(initialIsAvatar);
+  const [topCardKey, setTopCardKey] = React.useState<CardSide>(initialIsAvatar ? 'avatar' : 'photo');
+  const [shuffleCount, setShuffleCount] = React.useState(0);
+  const [isShuffling, setIsShuffling] = React.useState(false);
+  const [swipeDir, setSwipeDir] = React.useState<1 | -1>(-1);
+  const [dragX, setDragX] = React.useState(0);
   const [userPaused, setUserPaused] = React.useState(false);
   const [gifFailed, setGifFailed] = React.useState(false);
   const [isHovered, setIsHovered] = React.useState(false);
-  const [tilt, setTilt] = React.useState({ rx: 0, ry: 0 });
-  const touchStartX = React.useRef<number | null>(null);
-  const cardSurfaceRef = React.useRef<HTMLDivElement | null>(null);
+
+  const pointerSwipeRef = React.useRef<{ pointerId: number; startX: number } | null>(null);
+  const touchStartXRef = React.useRef<number | null>(null);
+  const suppressNextClickRef = React.useRef(false);
+  const suppressClearTimerRef = React.useRef<number | null>(null);
 
   const resolvedPoster = `${basePrefix}${avatarPosterSrc}`;
   const resolvedGif = `${basePrefix}${avatarGifSrc}`;
   const resolvedPhoto = photoSrc ? `${basePrefix}${photoSrc}` : null;
 
-  // Lazy-load 4.9 MB GIF ONLY after hydration, when avatar side is active, unpaused, and reduced motion is off.
+  // Lazy-load 4.9 MB GIF only after hydration when avatar card is on top, unpaused, and motion is allowed.
   const shouldPlayGif = Boolean(isAvatar && motionAllowed && !userPaused && !gifFailed);
   const avatarImageSrc = shouldPlayGif ? resolvedGif : resolvedPoster;
 
-  const toggleFlip = React.useCallback(() => {
-    setIsAvatar((prev) => !prev);
+  React.useEffect(() => {
+    const activeSide: CardSide = isAvatar ? 'avatar' : 'photo';
+    if (!motionAllowed || shuffleCount === 0) {
+      setTopCardKey(activeSide);
+      setIsShuffling(false);
+      return;
+    }
+
+    setIsShuffling(true);
+    const zTimer = window.setTimeout(() => {
+      setTopCardKey(activeSide);
+    }, Z_SWAP_DELAY_MS);
+    const endTimer = window.setTimeout(() => {
+      setIsShuffling(false);
+    }, SHUFFLE_DURATION_MS);
+
+    return () => {
+      window.clearTimeout(zTimer);
+      window.clearTimeout(endTimer);
+    };
+  }, [isAvatar, motionAllowed, shuffleCount]);
+
+  React.useEffect(() => {
+    return () => {
+      if (suppressClearTimerRef.current !== null) {
+        window.clearTimeout(suppressClearTimerRef.current);
+      }
+    };
   }, []);
 
-  const togglePause = React.useCallback(
-    (event: React.MouseEvent<HTMLButtonElement>) => {
-      event.stopPropagation();
-      setUserPaused((prev) => !prev);
+  const markClickSuppressed = React.useCallback(() => {
+    suppressNextClickRef.current = true;
+    if (suppressClearTimerRef.current !== null) {
+      window.clearTimeout(suppressClearTimerRef.current);
+    }
+    suppressClearTimerRef.current = window.setTimeout(() => {
+      suppressNextClickRef.current = false;
+      suppressClearTimerRef.current = null;
+    }, 320);
+  }, []);
+
+  const triggerShuffle = React.useCallback(
+    (direction: 1 | -1 = -1) => {
+      setSwipeDir(direction);
+      setDragX(0);
+      setIsAvatar((prev) => !prev);
+      setShuffleCount((prev) => prev + 1);
     },
     [],
   );
 
-  const handlePointerMove = (event: React.PointerEvent<HTMLDivElement>) => {
-    if (!motionAllowed || event.pointerType === 'touch') return;
-    const el = cardSurfaceRef.current;
-    if (!el) return;
-    const rect = el.getBoundingClientRect();
-    const px = (event.clientX - rect.left) / rect.width - 0.5;
-    const py = (event.clientY - rect.top) / rect.height - 0.5;
-    setTilt({
-      rx: Number((-py * 12).toFixed(2)),
-      ry: Number((px * 12).toFixed(2)),
-    });
-  };
+  const togglePause = React.useCallback((event: React.MouseEvent<HTMLButtonElement>) => {
+    event.stopPropagation();
+    setUserPaused((prev) => !prev);
+  }, []);
 
-  const resetTilt = () => {
-    setIsHovered(false);
-    setTilt({ rx: 0, ry: 0 });
-  };
-
-  const handleTouchStart = (event: React.TouchEvent<HTMLDivElement>) => {
-    touchStartX.current = event.touches[0]?.clientX ?? null;
-  };
-
-  const handleTouchEnd = (event: React.TouchEvent<HTMLDivElement>) => {
-    const startX = touchStartX.current;
-    touchStartX.current = null;
-    if (startX === null) return;
-    const endX = event.changedTouches[0]?.clientX ?? startX;
-    if (Math.abs(endX - startX) >= 40) {
-      toggleFlip();
+  const handleSurfaceClick = () => {
+    if (suppressNextClickRef.current) {
+      suppressNextClickRef.current = false;
+      return;
     }
+    triggerShuffle(-1);
   };
 
-  const handleCardKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
+  const handleKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
     if (event.target !== event.currentTarget) return;
     if (event.key === 'Enter' || event.key === ' ') {
       event.preventDefault();
-      toggleFlip();
+      triggerShuffle(-1);
+    }
+  };
+
+  const handlePointerDown = (event: React.PointerEvent<HTMLDivElement>) => {
+    if (event.pointerType === 'touch' || event.button !== 0) return;
+    pointerSwipeRef.current = { pointerId: event.pointerId, startX: event.clientX };
+  };
+
+  const handlePointerMove = (event: React.PointerEvent<HTMLDivElement>) => {
+    const activePointer = pointerSwipeRef.current;
+    if (!activePointer || activePointer.pointerId !== event.pointerId) return;
+    const deltaX = event.clientX - activePointer.startX;
+    if (Math.abs(deltaX) > 6) {
+      if (!event.currentTarget.hasPointerCapture?.(event.pointerId)) {
+        event.currentTarget.setPointerCapture?.(event.pointerId);
+      }
+      if (motionAllowed) {
+        setDragX(clamp(deltaX, -DRAG_MAX_PX, DRAG_MAX_PX));
+      }
+    }
+  };
+
+  const finishPointerDrag = (event: React.PointerEvent<HTMLDivElement>) => {
+    const activePointer = pointerSwipeRef.current;
+    if (!activePointer || activePointer.pointerId !== event.pointerId) return;
+    pointerSwipeRef.current = null;
+    if (event.currentTarget.hasPointerCapture?.(event.pointerId)) {
+      event.currentTarget.releasePointerCapture?.(event.pointerId);
+    }
+
+    const deltaX = event.clientX - activePointer.startX;
+    if (Math.abs(deltaX) >= SWIPE_THRESHOLD_PX) {
+      markClickSuppressed();
+      triggerShuffle(deltaX < 0 ? -1 : 1);
+      return;
+    }
+    setDragX(0);
+  };
+
+  const cancelPointerDrag = (event: React.PointerEvent<HTMLDivElement>) => {
+    if (pointerSwipeRef.current?.pointerId !== event.pointerId) return;
+    pointerSwipeRef.current = null;
+    setDragX(0);
+  };
+
+  const handleTouchStart = (event: React.TouchEvent<HTMLDivElement>) => {
+    touchStartXRef.current = event.touches[0]?.clientX ?? null;
+  };
+
+  const handleTouchEnd = (event: React.TouchEvent<HTMLDivElement>) => {
+    const startX = touchStartXRef.current;
+    touchStartXRef.current = null;
+    if (startX === null) return;
+    const endX = event.changedTouches[0]?.clientX ?? startX;
+    const deltaX = endX - startX;
+    if (Math.abs(deltaX) >= SWIPE_THRESHOLD_PX) {
+      markClickSuppressed();
+      triggerShuffle(deltaX < 0 ? -1 : 1);
     }
   };
 
   const flipAriaLabel = isAvatar ? copy.flipToPhoto : copy.flipToAvatar;
-  const beamActive = Boolean(motionAllowed && (isHovered || isAvatar));
+  const isDragging = motionAllowed && dragX !== 0;
+  const rearX = isAvatar ? -10 : 10;
+  const rearRotate = isAvatar ? -3.5 : 3.5;
+
+  const getCardMotion = (side: CardSide) => {
+    const isCardActive = side === 'avatar' ? isAvatar : !isAvatar;
+    if (!motionAllowed) {
+      return { animate: undefined, transition: { duration: 0 } };
+    }
+    if (isDragging) {
+      return {
+        animate: isCardActive
+          ? { x: dragX, y: Math.abs(dragX) * 0.04, rotate: dragX * 0.05, scale: 1 }
+          : { x: rearX * 0.65, y: 5, rotate: rearRotate * 0.65, scale: 0.975 },
+        transition: { duration: 0.06, ease: 'linear' as const },
+      };
+    }
+    if (isShuffling) {
+      return {
+        animate: isCardActive
+          ? {
+              x: [null, -swipeDir * 30, 0],
+              y: [null, -2, 0],
+              rotate: [null, -swipeDir * 2.5, 0],
+              scale: [null, 0.99, 1],
+            }
+          : {
+              x: [null, swipeDir * 108, rearX],
+              y: [null, -8, 7],
+              rotate: [null, swipeDir * 7, rearRotate],
+              scale: [null, 0.97, 0.965],
+            },
+        transition: {
+          duration: 0.42,
+          times: [0, 0.42, 1],
+          ease: [0.22, 1, 0.36, 1] as const,
+        },
+      };
+    }
+    return {
+      animate: isCardActive
+        ? { x: 0, y: 0, rotate: 0, scale: 1 }
+        : { x: rearX, y: 7, rotate: rearRotate, scale: 0.965 },
+      transition: { type: 'spring' as const, stiffness: 320, damping: 28 },
+    };
+  };
+
+  const photoMotion = getCardMotion('photo');
+  const avatarMotion = getCardMotion('avatar');
 
   return (
     <MotionConfig reducedMotion="user">
@@ -127,170 +269,118 @@ export function PortraitFlipCard({
         data-side={isAvatar ? 'avatar' : 'photo'}
         className="flex flex-col items-center"
       >
-        <div
-          ref={cardSurfaceRef}
-          className="relative h-[196px] w-[162px] select-none md:h-[300px] md:w-[244px]"
-          style={{ perspective: motionAllowed ? '1000px' : undefined }}
-          onPointerEnter={(event) => {
-            if (event.pointerType !== 'touch') setIsHovered(true);
-          }}
-          onPointerLeave={resetTilt}
-          onPointerMove={handlePointerMove}
-          onTouchStart={handleTouchStart}
-          onTouchEnd={handleTouchEnd}
-        >
-          {/* Rear peeking tilted card (-3.5deg) */}
+        <div className="relative h-[276px] w-[224px] select-none md:h-[340px] md:w-[280px]">
           <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 overflow-hidden rounded-[20px] border border-[var(--border-default)] bg-[#1B2432] shadow-xs transition-transform duration-300"
-            style={{
-              transform: isAvatar
-                ? 'rotate(3deg) translate(3px, 2px)'
-                : 'rotate(-3.5deg) translate(-4px, 3px)',
-            }}
-          >
-            <img
-              src={resolvedPoster}
-              alt=""
-              width={avatarWidth}
-              height={avatarHeight}
-              className="h-full w-full object-cover opacity-55"
-            />
-          </div>
-
-          {/* Interactive 3D flip wrapper */}
-          <motion.div
             role="button"
             tabIndex={0}
             aria-label={flipAriaLabel}
             aria-pressed={isAvatar}
             data-portrait-surface
-            onClick={toggleFlip}
-            onKeyDown={handleCardKeyDown}
-            animate={
-              motionAllowed
-                ? {
-                    rotateY: (isAvatar ? 180 : 0) + tilt.ry,
-                    rotateX: tilt.rx,
-                  }
-                : { rotateX: 0, rotateY: 0 }
-            }
-            transition={
-              motionAllowed
-                ? {
-                    rotateY: { type: 'spring', stiffness: 260, damping: 24 },
-                    rotateX: { type: 'spring', stiffness: 220, damping: 24 },
-                  }
-                : { duration: 0 }
-            }
-            style={{
-              transformStyle: motionAllowed ? 'preserve-3d' : 'flat',
+            style={{ touchAction: 'pan-y' }}
+            onClick={handleSurfaceClick}
+            onKeyDown={handleKeyDown}
+            onPointerEnter={(event) => {
+              if (event.pointerType !== 'touch') setIsHovered(true);
             }}
-            className="relative h-full w-full cursor-pointer rounded-[20px] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--accent)]"
+            onPointerLeave={(event) => {
+              setIsHovered(false);
+              cancelPointerDrag(event);
+            }}
+            onPointerDown={handlePointerDown}
+            onPointerMove={handlePointerMove}
+            onPointerUp={finishPointerDrag}
+            onPointerCancel={cancelPointerDrag}
+            onTouchStart={handleTouchStart}
+            onTouchEnd={handleTouchEnd}
+            className="relative h-full w-full cursor-pointer rounded-[22px] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--accent)]"
           >
-            {/* FRONT FACE · Portrait / Placeholder */}
-            <div
-              data-portrait-face="front"
+            {/* Card 1 · Portrait Photo / Placeholder */}
+            <motion.div
+              data-portrait-card="photo"
+              data-active={String(!isAvatar)}
+              aria-hidden={isAvatar}
+              initial={false}
+              animate={photoMotion.animate}
+              transition={photoMotion.transition}
               style={{
-                backfaceVisibility: motionAllowed ? 'hidden' : 'visible',
+                zIndex: topCardKey === 'photo' ? 20 : 10,
                 display: !motionAllowed && isAvatar ? 'none' : 'flex',
+                transform: !motionAllowed ? 'none' : undefined,
               }}
-              className="absolute inset-0 flex-col justify-between overflow-hidden rounded-[20px] border border-[var(--accent-border)] bg-[var(--bg-card)] p-2.5 shadow-sm md:p-3.5"
+              className={`absolute inset-0 overflow-hidden rounded-[22px] border bg-[var(--bg-card)] p-2 shadow-sm transition-colors ${
+                !isAvatar ? 'border-[var(--accent-border)]' : 'border-[var(--border-default)]'
+              }`}
             >
-              <BorderBeam active={beamActive && !isAvatar} size={88} duration={5.5} />
+              <BorderBeam active={Boolean(motionAllowed && !isAvatar && isHovered)} size={96} duration={5.5} />
 
               {resolvedPhoto ? (
-                <>
-                  <img
-                    src={resolvedPhoto}
-                    alt={copy.photoAlt}
-                    width={photoWidth}
-                    height={photoHeight}
-                    className="h-full w-full rounded-[13px] object-cover"
-                  />
-                  <span className="js-only pointer-events-none absolute right-2.5 top-2.5 hidden items-center gap-1 rounded-full bg-[#161B22]/90 px-2.5 py-1 font-mono text-[10px] font-medium text-[#FDFCFA] md:inline-flex">
-                    <ArrowLeftRight className="h-3 w-3" aria-hidden="true" />
-                    {copy.flipToAvatar}
-                  </span>
-                </>
+                <img
+                  src={resolvedPhoto}
+                  alt={copy.photoAlt}
+                  width={photoWidth}
+                  height={photoHeight}
+                  draggable={false}
+                  className="h-full w-full rounded-[14px] object-cover"
+                />
               ) : (
-                <>
-                  <div className="flex items-center justify-between gap-1">
-                    <span className="font-mono text-[9px] font-medium tracking-[0.06em] text-[var(--text-muted)] md:text-[9.5px]">
-                      {copy.photoBadge}
-                    </span>
-                    <span
-                      className="h-2 w-2 rounded-full bg-[var(--accent)] md:hidden"
-                      aria-hidden="true"
-                    />
-                    <span className="js-only hidden items-center gap-1 rounded-full bg-[var(--text-primary)] px-2.5 py-1 font-mono text-[9.5px] font-semibold text-[var(--bg-card)] md:inline-flex">
-                      <ArrowLeftRight className="h-2.5 w-2.5" aria-hidden="true" />
-                      {copy.flipToAvatar}
-                    </span>
-                  </div>
-
-                  <div className="flex flex-1 flex-col items-center justify-center gap-2 py-1 text-center">
-                    <div className="flex h-12 w-12 items-center justify-center rounded-full border border-dashed border-[var(--border-strong)] bg-[var(--bg-subtle)]/75 text-[var(--text-muted)] md:h-16 md:w-16">
-                      <User className="h-5 w-5 md:h-7 md:w-7" strokeWidth={1.6} aria-hidden="true" />
-                    </div>
-                    <div>
-                      <p className="text-[11.5px] font-semibold text-[var(--text-primary)] md:text-[13px]">
-                        {copy.placeholderTitle}
-                      </p>
-                      <p className="mt-0.5 text-[9.5px] text-[var(--text-muted)] md:hidden">
-                        {copy.placeholderHint}
-                      </p>
-                    </div>
-                  </div>
-
-                  <div
-                    data-portrait-hint-bar
-                    className="hidden items-center justify-between gap-2 rounded-xl border border-[var(--border-default)] bg-[var(--bg-subtle)]/65 px-2.5 py-2 md:flex"
+                <div className="relative flex h-full w-full items-center justify-center overflow-hidden rounded-[14px] border border-[var(--border-grid)] bg-[var(--bg-subtle)]">
+                  <svg
+                    aria-hidden="true"
+                    viewBox="0 0 264 324"
+                    fill="none"
+                    className="h-full w-full"
                   >
-                    <div className="flex items-center gap-2 min-w-0">
-                      <img
-                        src={resolvedPoster}
-                        alt=""
-                        width={avatarWidth}
-                        height={avatarHeight}
-                        className="h-5 w-6 shrink-0 rounded object-cover md:h-6 md:w-7"
-                      />
-                      <span className="truncate font-mono text-[9px] text-[var(--text-secondary)] md:text-[10px]">
-                        {copy.flipBarHint}
-                      </span>
-                    </div>
-                    <RotateCw
-                      className="hidden h-3 w-3 shrink-0 text-[var(--accent-text-dark)] md:block"
-                      aria-hidden="true"
+                    <g stroke="var(--border-grid)" strokeWidth="1" opacity="0.8">
+                      <line x1="66" y1="0" x2="66" y2="324" />
+                      <line x1="198" y1="0" x2="198" y2="324" />
+                      <line x1="0" y1="88" x2="264" y2="88" />
+                      <line x1="0" y1="236" x2="264" y2="236" />
+                    </g>
+                    <circle
+                      cx="132"
+                      cy="132"
+                      r="86"
+                      fill="var(--bg-card)"
+                      fillOpacity="0.6"
+                      stroke="var(--border-default)"
+                      strokeWidth="1.25"
                     />
-                  </div>
-                </>
+                    <circle
+                      cx="132"
+                      cy="122"
+                      r="40"
+                      fill="var(--border-default)"
+                    />
+                    <path
+                      d="M52 294C56 232 90 198 132 198C174 198 208 232 212 294"
+                      fill="var(--border-default)"
+                    />
+                  </svg>
+                  <span className="sr-only">{copy.placeholderTitle}</span>
+                </div>
               )}
-            </div>
+            </motion.div>
 
-            {/* BACK FACE · Coding Avatar (poster PNG by default / paused / reduced motion; lazy GIF when playing) */}
-            <div
-              data-portrait-face="back"
+            {/* Card 2 · Coding Avatar (poster PNG by default / paused / reduced motion; lazy GIF when active) */}
+            <motion.div
+              data-portrait-card="avatar"
+              data-active={String(isAvatar)}
+              aria-hidden={!isAvatar}
+              initial={false}
+              animate={avatarMotion.animate}
+              transition={avatarMotion.transition}
               style={{
-                backfaceVisibility: motionAllowed ? 'hidden' : 'visible',
-                transform: motionAllowed ? 'rotateY(180deg)' : 'none',
+                zIndex: topCardKey === 'avatar' ? 20 : 10,
                 display: !motionAllowed && !isAvatar ? 'none' : 'flex',
+                transform: !motionAllowed ? 'none' : undefined,
               }}
-              className="absolute inset-0 flex-col justify-between overflow-hidden rounded-[20px] border border-[var(--accent-border)] bg-[var(--bg-card)] p-2.5 shadow-sm md:p-3.5"
+              className={`absolute inset-0 overflow-hidden rounded-[22px] border bg-[var(--bg-card)] p-2 shadow-sm transition-colors ${
+                isAvatar ? 'border-[var(--accent-border)]' : 'border-[var(--border-default)]'
+              }`}
             >
-              <BorderBeam active={beamActive && isAvatar} size={88} duration={5.5} />
+              <BorderBeam active={Boolean(motionAllowed && isAvatar && isHovered)} size={96} duration={5.5} />
 
-              <div className="flex items-center justify-between gap-1">
-                <span className="font-mono text-[9px] font-medium tracking-[0.06em] text-[var(--text-muted)] md:text-[9.5px]">
-                  {copy.avatarBadge}
-                </span>
-                <span className="js-only hidden items-center gap-1 rounded-full bg-[var(--text-primary)] px-2.5 py-1 font-mono text-[9.5px] font-semibold text-[var(--bg-card)] md:inline-flex">
-                  <ArrowLeftRight className="h-2.5 w-2.5" aria-hidden="true" />
-                  {copy.flipToPhoto}
-                </span>
-              </div>
-
-              <div className="relative my-1.5 flex-1 overflow-hidden rounded-xl border border-[var(--border-grid)] bg-[#1C2430]">
+              <div className="h-full w-full overflow-hidden rounded-[14px] border border-[var(--border-grid)] bg-[#1C2430]">
                 <img
                   data-avatar-image
                   src={avatarImageSrc}
@@ -299,69 +389,25 @@ export function PortraitFlipCard({
                   alt={copy.avatarAlt}
                   width={avatarWidth}
                   height={avatarHeight}
+                  draggable={false}
                   onError={() => {
                     if (shouldPlayGif) setGifFailed(true);
                   }}
-                  className="h-full w-full object-cover"
+                  className="h-full w-full object-cover object-center"
                 />
               </div>
+            </motion.div>
+          </div>
 
-              <div className="hidden items-center justify-between gap-2 rounded-xl border border-[var(--border-default)] bg-[var(--bg-subtle)]/75 px-2.5 py-2 md:flex">
-                <span className="truncate font-mono text-[10px] text-[var(--text-secondary)]">
-                  {copy.avatarFooterLabel}
-                </span>
-                <span className="h-5 w-[58px] shrink-0" aria-hidden="true" />
-              </div>
-            </div>
-          </motion.div>
-
-          {/* Desktop pause/play sibling button outside role="button" surface to avoid nested interactive controls */}
+          {/* Floating circular icon-only Pause/Play control outside role="button" surface */}
           {isAvatar && motionAllowed && (
             <button
               type="button"
-              data-avatar-pause="desktop"
+              data-avatar-pause
               onClick={togglePause}
               aria-label={userPaused ? copy.playLabel : copy.pauseLabel}
               aria-pressed={userPaused}
-              className="js-only absolute bottom-2.5 right-4 z-20 hidden min-h-[44px] min-w-[44px] items-center justify-end cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] md:inline-flex"
-            >
-              <span className="inline-flex items-center gap-1 rounded-md border border-[var(--accent-border)] bg-[var(--accent-subtle)] px-2 py-1 font-mono text-[10px] font-semibold text-[var(--accent-text-dark)] shadow-2xs transition-colors hover:border-[var(--accent)]">
-                {userPaused ? (
-                  <>
-                    <Play className="h-2.5 w-2.5" aria-hidden="true" />
-                    <span>{copy.playShort}</span>
-                  </>
-                ) : (
-                  <>
-                    <Pause className="h-2.5 w-2.5" aria-hidden="true" />
-                    <span>{copy.pauseShort}</span>
-                  </>
-                )}
-              </span>
-            </button>
-          )}
-        </div>
-
-        {/* Mobile >=44px flip & pause pill controls directly below card frame */}
-        <div className="js-only mt-3.5 flex items-center justify-center gap-2 md:hidden">
-          <button
-            type="button"
-            data-portrait-flip-btn="mobile"
-            onClick={toggleFlip}
-            className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-[var(--border-default)] bg-[var(--text-primary)] px-4 text-xs font-semibold text-[var(--bg-card)] shadow-xs cursor-pointer transition-opacity hover:opacity-90"
-          >
-            <ArrowLeftRight className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>{isAvatar ? copy.flipToPhoto : copy.flipToAvatarMobile}</span>
-          </button>
-
-          {isAvatar && motionAllowed && (
-            <button
-              type="button"
-              data-avatar-pause="mobile"
-              onClick={togglePause}
-              aria-label={userPaused ? copy.playLabel : copy.pauseLabel}
-              aria-pressed={userPaused}
-              className="inline-flex h-[44px] w-[44px] items-center justify-center rounded-full border border-[var(--border-default)] bg-[var(--bg-card)] text-[var(--text-primary)] shadow-xs cursor-pointer transition-colors hover:border-[var(--border-strong)]"
+              className="js-only absolute bottom-3.5 right-3.5 z-30 inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-[var(--border-default)] bg-[var(--bg-card-glass)] text-[var(--text-primary)] shadow-sm backdrop-blur-xs transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
             >
               {userPaused ? (
                 <Play className="h-4 w-4" aria-hidden="true" />
@@ -372,7 +418,7 @@ export function PortraitFlipCard({
           )}
         </div>
 
-        <p className="mt-2.5 text-center font-mono text-[10px] tracking-[0.02em] text-[var(--text-muted)] tabular-nums">
+        <p className="mt-3 text-center font-mono text-[10px] tracking-[0.02em] text-[var(--text-muted)] tabular-nums">
           {caption}
         </p>
       </div>

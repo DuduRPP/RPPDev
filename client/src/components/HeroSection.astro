@@ -15,7 +15,6 @@ import ResumeSheet from './ResumeSheet.astro';
 import { VisitorCounter } from './VisitorCounter';
 import { PortraitFlipCard } from './PortraitFlipCard';
 import { ResumeModal } from './ResumeModal';
-import { WordRotate } from './ui/word-rotate';
 import { Highlighter } from './ui/highlighter';
 
 interface Props {
@@ -37,7 +36,7 @@ const pdf = resolveResumePdf({
 
 <section
   id="hero"
-  class="relative overflow-hidden border-b border-[var(--border-grid)] pt-5 pb-4 md:pt-[34px] md:pb-[22px]"
+  class="relative overflow-hidden border-b border-[var(--border-grid)] pt-5 pb-3 md:pt-[28px] md:pb-[18px]"
 >
   {/* Seigaiha (青海波) concentric wave motif behind upper-right corner */}
   <svg
@@ -108,7 +107,7 @@ const pdf = resolveResumePdf({
 
   <div class="shoji-lane relative z-10">
     {/* Single-DOM CSS grid aligns desktop 2-column hero and mobile vertical order cleanly */}
-    <div class="hero-grid grid grid-cols-1 gap-x-8 md:grid-cols-[minmax(0,1fr)_248px] md:items-start">
+    <div class="hero-grid grid grid-cols-1 gap-x-7 md:grid-cols-[minmax(0,1fr)_294px] md:items-start">
       {/* 1. Greeting + Visitor Counter + Display Title + Role Subtitle */}
       <div class="hero-head min-w-0">
         <div class="flex flex-wrap items-center justify-between gap-3">
@@ -136,13 +135,16 @@ const pdf = resolveResumePdf({
           </p>
         )}
 
-        <div class="mt-2.5 text-[13px] font-semibold tracking-[-0.01em] md:mt-3 md:text-[15px]">
-          <WordRotate client:load pairs={hero.rolePairs} />
-        </div>
+        <p
+          data-hero-subtitle
+          class="mt-2.5 text-[13.5px] font-semibold leading-[1.45] tracking-[-0.01em] text-[var(--accent-text-dark)] md:mt-3 md:text-[16px] md:leading-[1.5]"
+        >
+          {hero.roleSubtitle}
+        </p>
       </div>
 
-      {/* 2. Stacked 3D Portrait Flip Card (centered below role on mobile; right column spanning rows on desktop) */}
-      <div class="hero-portrait my-4 flex justify-center md:my-0 md:justify-end md:pt-2">
+      {/* 2. Stacked 2-Card Swipe/Shuffle Portrait Deck (centered on mobile; right column spanning rows on desktop) */}
+      <div class="hero-portrait my-5 flex justify-center md:my-0 md:justify-end md:pt-1">
         <PortraitFlipCard
           client:load
           basePrefix={basePrefix}
@@ -160,7 +162,7 @@ const pdf = resolveResumePdf({
       </div>
 
       {/* 3. Tagline + 2 Credential Pills + Plain Resume & Official Social Buttons */}
-      <div class="hero-body min-w-0 md:mt-4">
+      <div class="hero-body min-w-0 md:mt-3.5">
         <p class="max-w-[48ch] text-[14.5px] leading-[1.6] text-[var(--text-secondary)] md:text-[15.5px]">
           {hero.taglineBefore}<Highlighter client:load>{hero.taglineHighlight}</Highlighter>{hero.taglineMiddle}<strong class="font-bold text-[var(--text-primary)]">{hero.taglineBold}</strong>{hero.taglineAfter}
         </p>
