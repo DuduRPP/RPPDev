@@ -117,6 +117,7 @@ export function SocialDock({
   const expandBtnRef = React.useRef<HTMLButtonElement | null>(null);
   const collapseBtnRef = React.useRef<HTMLButtonElement | null>(null);
   const pendingFocusTarget = React.useRef<'expand' | 'collapse' | null>(null);
+  const hasToggledRef = React.useRef(false);
 
   React.useEffect(() => {
     setExpanded(readStoredExpanded());
@@ -133,6 +134,7 @@ export function SocialDock({
   }, [expanded]);
 
   const toggleDock = (nextExpanded: boolean, event: React.MouseEvent<HTMLButtonElement>) => {
+    hasToggledRef.current = true;
     if (event.detail === 0) {
       pendingFocusTarget.current = nextExpanded ? 'collapse' : 'expand';
     }
@@ -251,6 +253,8 @@ export function SocialDock({
     </button>
   );
 
+  const animateEntrance = hasToggledRef.current && motionAllowed;
+
   return (
     <MotionConfig reducedMotion="user">
       <TooltipProvider delayDuration={120}>
@@ -260,18 +264,18 @@ export function SocialDock({
           aria-label={labels.ariaLabel}
           className="no-print fixed bottom-5 left-1/2 z-30 hidden -translate-x-1/2 items-center justify-center print:hidden md:flex"
         >
-          {motionAllowed ? (
-            <motion.div
-              key={expanded ? 'expanded' : 'collapsed'}
-              initial={{ opacity: 0, y: 6 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.16, ease: [0.22, 1, 0.36, 1] }}
-            >
-              {dockContent}
-            </motion.div>
-          ) : (
-            dockContent
-          )}
+          <motion.div
+            key={expanded ? 'expanded' : 'collapsed'}
+            initial={animateEntrance ? { opacity: 0, y: 6 } : false}
+            animate={motionAllowed ? { opacity: 1, y: 0 } : undefined}
+            transition={
+              animateEntrance
+                ? { duration: 0.16, ease: [0.22, 1, 0.36, 1] }
+                : { duration: 0 }
+            }
+          >
+            {dockContent}
+          </motion.div>
         </aside>
       </TooltipProvider>
     </MotionConfig>
