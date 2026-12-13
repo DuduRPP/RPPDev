@@ -114,15 +114,36 @@
   mask-image: radial-gradient(ellipse at center, #000 20%, transparent 74%);
 }
 
-.asanoha-panel::after {
+.asanoha-panel::after,
+main > section:not(#hero)::before {
   content: "";
   position: absolute;
-  inset: 0;
+  pointer-events: none;
   background: var(--color-motif-stroke);
   /* A hexagon subdivided into six leaves, repeated on staggered rows. */
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='84' viewBox='0 0 48 84'%3E%3Cdefs%3E%3Cpath id='leaf' d='M24 0 48 14v28L24 56 0 42V14Z M24 0v56 M0 14l48 28 M48 14 0 42 M0 28h48 M12 7l24 42 M36 7 12 49'/%3E%3C/defs%3E%3Cg fill='none' stroke='black' stroke-width='1.15'%3E%3Cuse href='%23leaf'/%3E%3Cuse href='%23leaf' x='-24' y='-42'/%3E%3Cuse href='%23leaf' x='24' y='-42'/%3E%3Cuse href='%23leaf' x='-24' y='42'/%3E%3Cuse href='%23leaf' x='24' y='42'/%3E%3C/g%3E%3C/svg%3E") center / 38px 66.5px;
-  opacity: 0.38;
   animation: asanoha-breathe 8s ease-in-out var(--asanoha-delay, 0s) infinite;
+}
+
+.asanoha-panel::after {
+  inset: 0;
+  opacity: 0.38;
+}
+
+main > section:not(#hero) {
+  position: relative;
+}
+
+main > section:not(#hero)::before {
+  top: 4px;
+  right: 12px;
+  width: 68px;
+  height: 38px;
+  mask-position: right top;
+  mask-size: 34px 59.5px;
+  opacity: 0.3;
+  clip-path: ellipse(70% 70% at 88% 12%);
+  --asanoha-delay: -1.5s;
 }
 
 .asanoha-panel--left {

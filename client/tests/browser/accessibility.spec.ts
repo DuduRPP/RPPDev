@@ -32,11 +32,26 @@ test.describe('accessibility, hit targets, reduced motion, and contrast (AC-12)'
     await page.goto('/');
 
     const animStates = await page.evaluate(() => {
-      const selectors = ['.animate-wave-hand', '.animate-cue-bob', '.animate-marquee', '.animate-map-ping'];
-      return selectors.map((sel) => {
+      const selectors = [
+        '.animate-wave-hand',
+        '.animate-cue-bob',
+        '.sakura-petal',
+        '.sakura-tumble',
+        '.seigaiha-rings',
+        '.animate-marquee',
+        '.animate-map-ping',
+      ];
+      const direct = selectors.map((sel) => {
         const el = document.querySelector(sel);
         return el ? getComputedStyle(el).animationName : 'missing';
       });
+      const asanohaPanel = document.querySelector('.asanoha-panel');
+      const aboutSection = document.querySelector('#about');
+      return [
+        ...direct,
+        asanohaPanel ? getComputedStyle(asanohaPanel, '::after').animationName : 'missing',
+        aboutSection ? getComputedStyle(aboutSection, '::before').animationName : 'missing',
+      ];
     });
     for (const name of animStates) {
       expect(name).toBe('none');

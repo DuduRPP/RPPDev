@@ -213,8 +213,8 @@ export function PortraitFlipCard({
 
   const flipAriaLabel = isAvatar ? copy.flipToPhoto : copy.flipToAvatar;
   const isDragging = motionAllowed && dragX !== 0;
-  const rearX = isAvatar ? -10 : 10;
-  const rearRotate = isAvatar ? -3.5 : 3.5;
+  const rearX = isAvatar ? -13 : 13;
+  const rearRotate = isAvatar ? -4.5 : 4.5;
 
   const getCardMotion = (side: CardSide) => {
     const isCardActive = side === 'avatar' ? isAvatar : !isAvatar;
@@ -225,7 +225,7 @@ export function PortraitFlipCard({
       return {
         animate: isCardActive
           ? { x: dragX, y: Math.abs(dragX) * 0.04, rotate: dragX * 0.05, scale: 1 }
-          : { x: rearX * 0.65, y: 5, rotate: rearRotate * 0.65, scale: 0.975 },
+          : { x: rearX * 0.65, y: 5, rotate: rearRotate * 0.65, scale: 0.97 },
         transition: { duration: 0.06, ease: 'linear' as const },
       };
     }
@@ -240,9 +240,9 @@ export function PortraitFlipCard({
             }
           : {
               x: [null, swipeDir * 108, rearX],
-              y: [null, -8, 7],
+              y: [null, -8, 8],
               rotate: [null, swipeDir * 7, rearRotate],
-              scale: [null, 0.97, 0.965],
+              scale: [null, 0.97, 0.96],
             },
         transition: {
           duration: 0.42,
@@ -254,7 +254,7 @@ export function PortraitFlipCard({
     return {
       animate: isCardActive
         ? { x: 0, y: 0, rotate: 0, scale: 1 }
-        : { x: rearX, y: 7, rotate: rearRotate, scale: 0.965 },
+        : { x: rearX, y: 8, rotate: rearRotate, scale: 0.96 },
       transition: { type: 'spring' as const, stiffness: 320, damping: 28 },
     };
   };

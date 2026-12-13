@@ -71,6 +71,14 @@ test.describe('responsive layout, fold framing, and dock (AC-1, AC-4, AC-5)', ()
     expect(headingBox).not.toBeNull();
     expect(headingBox!.y).toBeLessThan(800);
 
+    await expect(page.locator('[data-motif="seigaiha"]')).toHaveCount(1);
+    expect(await page.locator('[data-motif="sakura"]').count()).toBeGreaterThanOrEqual(2);
+    expect(await page.locator('[data-motif="asanoha"]').count()).toBeGreaterThanOrEqual(2);
+    const motifAriaOk = await page
+      .locator('[data-motif]')
+      .evaluateAll((els) => els.every((el) => el.closest('[aria-hidden="true"]') !== null));
+    expect(motifAriaOk).toBe(true);
+
     const cue = page.locator('[data-scroll-cue]');
     await expect(cue).toBeVisible();
     await expect(cue.locator('xpath=..').locator('span.h-px')).toHaveCount(0);
