@@ -57,7 +57,7 @@ export const jaPortfolio: PortfolioLocaleContent = {
     showKatakana: true,
     visitsLabel: '訪問数',
     roleSubtitle: 'ソフトウェア・AIエンジニア - バックエンド・システム',
-    taglineBefore: 'SiDi（Samsung向けプロジェクト）でMAU',
+    taglineBefore: 'SiDi（Samsung）でMAU',
     taglineHighlight: '10万人超',
     taglineMiddle: 'のWindowsアプリを保守・開発。基盤設計と',
     taglineBold: 'AI駆動開発',
@@ -101,7 +101,7 @@ export const jaPortfolio: PortfolioLocaleContent = {
       [
         { text: '現在は ' },
         { text: 'SiDi', tone: 'strong' },
-        { text: '（Samsung向けプロジェクト）で月間アクティブユーザー ' },
+        { text: '（Samsung）で月間アクティブユーザー ' },
         { text: '10万人超', tone: 'accent' },
         { text: ' のWindowsアプリを保守・開発しつつ、' },
         { text: 'カンピーナス州立大学（Unicamp）', tone: 'strong' },
@@ -118,7 +118,7 @@ export const jaPortfolio: PortfolioLocaleContent = {
     experience: {
       role: 'ソフトウェアエンジニア (C++ / C#)',
       internBadge: 'インターン',
-      contextLine: 'SiDi · Samsung向けプロジェクト · 10名以上のアジャイル（Kanban）チーム',
+      contextLine: 'SiDi（Samsung） · 10名以上のアジャイル（Kanban）チーム',
       startDate: { year: 2025, month: 10 },
       dateRangePrefix: '2025年10月 - 現在',
       location: 'カンピーナス（出社）',
@@ -479,7 +479,7 @@ export const jaPortfolio: PortfolioLocaleContent = {
       '実務1年以上のソフトウェア・AIエンジニア。MAU10万人超のWindowsアプリ保守・開発、社内テストツール、マルチエージェント開発フローを担当。2027年8月開始のポジションを志望。',
     experienceHeading: 'EXPERIENCE / 職務経験',
     experienceRoleLine: 'ソフトウェアエンジニア (C++ / C#)',
-    experienceClientSuffix: 'SiDi（Samsung向けプロジェクト）',
+    experienceClientSuffix: 'SiDi（Samsung）',
     experienceMetaLine:
       '2026年上半期 上司選考表彰（High Performance）· Kanban（10名以上のチーム、Jira・Confluence）· Claude Code・Samsung/SiDi社内AIツール',
     experienceBullets: [

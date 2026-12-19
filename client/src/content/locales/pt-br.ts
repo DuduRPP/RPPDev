@@ -103,7 +103,7 @@ export const ptBrPortfolio: PortfolioLocaleContent = {
         { text: '>100.000 MAU', tone: 'accent' },
         { text: ' ' },
         { text: 'no SiDi', tone: 'strong' },
-        { text: ' (cliente Samsung), curso Engenharia de Computação na ' },
+        { text: ' (Samsung), curso Engenharia de Computação na ' },
         { text: 'Unicamp', tone: 'strong' },
         { text: ' (3º lugar na América Latina) e trabalho diariamente com ' },
         { text: 'Claude Code, Codex e Gemini', tone: 'strong' },
@@ -118,7 +118,7 @@ export const ptBrPortfolio: PortfolioLocaleContent = {
     experience: {
       role: 'Engenheiro de Software (C++ / C#)',
       internBadge: 'Estagiário',
-      contextLine: 'Atuação no SiDi · cliente Samsung · equipes ágeis Kanban de 10+ pessoas',
+      contextLine: 'Atuação no SiDi (Samsung) · equipes ágeis Kanban de 10+ pessoas',
       startDate: { year: 2025, month: 10 },
       dateRangePrefix: 'Out 2025 - Atual',
       location: 'Campinas, SP (presencial)',
@@ -481,7 +481,7 @@ export const ptBrPortfolio: PortfolioLocaleContent = {
       'Engenheiro de Software e IA (1+ ano de experiência) atuando no SiDi em app Windows (>100.000 MAU), ferramentas de teste e fluxos multiagentes. Buscando vagas em backend, sistemas ou IA a partir de ago 2027.',
     experienceHeading: 'EXPERIÊNCIA',
     experienceRoleLine: 'Engenheiro de Software (C++ / C#)',
-    experienceClientSuffix: 'no SiDi (cliente Samsung)',
+    experienceClientSuffix: 'no SiDi (Samsung)',
     experienceMetaLine:
       'Prêmio a Critério do Gestor (1º sem. 2026) · Alto Desempenho · Kanban (equipes de 10+ pessoas, Jira, Confluence) · Claude Code e ferramentas internas de IA da Samsung/SiDi',
     experienceBullets: [
