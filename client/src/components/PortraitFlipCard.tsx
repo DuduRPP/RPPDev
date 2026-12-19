@@ -380,7 +380,7 @@ export function PortraitFlipCard({
             >
               <BorderBeam active={Boolean(motionAllowed && isAvatar && isHovered)} size={96} duration={5.5} />
 
-              <div className="h-full w-full overflow-hidden rounded-[14px] border border-[var(--border-grid)] bg-[#1C2430]">
+              <div data-avatar-stage className="avatar-card-stage h-full w-full overflow-hidden rounded-[14px] border border-[var(--border-grid)]">
                 <img
                   data-avatar-image
                   src={avatarImageSrc}
@@ -393,7 +393,7 @@ export function PortraitFlipCard({
                   onError={() => {
                     if (shouldPlayGif) setGifFailed(true);
                   }}
-                  className="h-full w-full object-cover object-center"
+                  className="h-full w-full object-contain object-center px-1.5 pt-1.5 pb-8 md:pt-2 md:pb-6"
                 />
               </div>
             </motion.div>

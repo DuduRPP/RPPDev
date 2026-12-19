@@ -3,16 +3,12 @@ import { siteConfig } from '../content/site-config';
 
 const petals = {
   left: [
-    { size: 13, offset: 73, duration: 17, delay: -3, sway: 1, rest: 16 },
-    { size: 9, offset: 81, duration: 21, delay: -13, sway: -1, rest: 48 },
-    { size: 16, offset: 74, duration: 19, delay: -14, sway: 1, rest: 72 },
-    { size: 10, offset: 84, duration: 23, delay: -5, sway: -1, rest: 87 },
+    { size: 13, delay: 0, start: 20, rest: 16 },
+    { size: 9, delay: -12, start: 82, rest: 48 },
   ],
   right: [
-    { size: 14, offset: 28, duration: 16, delay: -4, sway: -1, rest: 12 },
-    { size: 10, offset: 49, duration: 19, delay: -12, sway: 1, rest: 41 },
-    { size: 12, offset: 42, duration: 18, delay: -7, sway: -1, rest: 67 },
-    { size: 8, offset: 34, duration: 22, delay: -18, sway: 1, rest: 84 },
+    { size: 14, delay: -6, start: 16, rest: 12 },
+    { size: 10, delay: -18, start: 64, rest: 41 },
   ],
 };
 ---
@@ -35,14 +31,14 @@ const petals = {
       aria-hidden="true"
       class={`motif-rail motif-rail--${side} sakura-track pointer-events-none`}
     >
-      {track.map(({ size, offset, duration, delay, sway, rest }) => (
+      {track.map(({ size, delay, start, rest }) => (
         <svg
           aria-hidden="true"
           width={size}
           height={size}
           viewBox="0 0 20 20"
           class="sakura-petal pointer-events-none"
-          style={`--petal-offset: ${offset}%; --petal-duration: ${duration}s; --petal-delay: ${delay}s; --petal-sway: ${sway}; --petal-rest: ${rest}%;`}
+          style={`--petal-start: ${start}px; --petal-delay: ${delay}s; --petal-rest: ${rest}%;`}
         >
           <path
             class="sakura-tumble"

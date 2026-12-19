@@ -53,6 +53,33 @@ test.describe('interactive islands (AC-4, AC-7, AC-8, AC-9)', () => {
       await expect(avatarImg).toHaveAttribute('src', /coding-avatar\.gif$/);
       expect(gifRequests.length).toBeGreaterThanOrEqual(1);
 
+      await expect(avatarImg).toHaveCSS('object-fit', 'contain');
+      const avatarStage = page.locator('[data-avatar-stage]');
+      await expect(avatarStage).toBeVisible();
+      const stageThemes = await avatarStage.evaluate((el) => {
+        const root = document.documentElement;
+        const prevTheme = root.getAttribute('data-theme');
+        try {
+          root.removeAttribute('data-theme');
+          const lightStyle = getComputedStyle(el);
+          const lightBgColor = lightStyle.backgroundColor;
+          const lightBgImage = lightStyle.backgroundImage;
+          root.setAttribute('data-theme', 'dark');
+          const darkStyle = getComputedStyle(el);
+          const darkBgColor = darkStyle.backgroundColor;
+          const darkBgImage = darkStyle.backgroundImage;
+          return { lightBgColor, lightBgImage, darkBgColor, darkBgImage };
+        } finally {
+          if (prevTheme === null) root.removeAttribute('data-theme');
+          else root.setAttribute('data-theme', prevTheme);
+        }
+      });
+      expect(stageThemes.lightBgColor).not.toContain('rgb(28, 36, 48)');
+      expect(stageThemes.lightBgImage).not.toContain('rgb(28, 36, 48)');
+      expect(stageThemes.lightBgImage).not.toBe('none');
+      expect(stageThemes.darkBgImage).not.toBe('none');
+      expect(stageThemes.darkBgImage).not.toBe(stageThemes.lightBgImage);
+
       const avatarBox = await avatarImg.boundingBox();
       expect(avatarBox).not.toBeNull();
       expect(avatarBox!.width).toBeGreaterThanOrEqual(250);

@@ -57,6 +57,14 @@ test.describe('accessibility, hit targets, reduced motion, and contrast (AC-12)'
       expect(name).toBe('none');
     }
 
+    await expect(page.locator('#hero [data-hero-water-ripples]')).toHaveAttribute('aria-hidden', 'true');
+    await expect(page.locator('#hero [data-hero-water-ripples]')).toHaveAttribute(
+      'data-motion-active',
+      'false',
+    );
+    await page.waitForTimeout(350);
+    await expect(page.locator('#hero [data-water-ripple]')).toHaveCount(0);
+
     // Verify no button/link is nested inside another button/link/[role="button"]
     const nested = await page.evaluate(() => {
       const interactive = Array.from(
@@ -138,5 +146,131 @@ test.describe('accessibility, hit targets, reduced motion, and contrast (AC-12)'
       return { fg: style.color, bg: style.backgroundColor };
     });
     expect(contrastRatio(parseRgb(tenureColors.fg), parseRgb(tenureColors.bg))).toBeGreaterThanOrEqual(4.5);
+  });
+
+  test('animates sparse diagonal sakura, random Hero water-drop ripples, and drifting Asanoha when motion is allowed (AC-M1, AC-M2)', async ({
+    browser,
+  }) => {
+    const context = await browser.newContext({
+      viewport: { width: 1280, height: 800 },
+      reducedMotion: 'no-preference',
+    });
+    try {
+      const page = await context.newPage();
+      await page.goto('/');
+
+      await expect(page.locator('[data-japanese-backdrop] .motif-rail--left .sakura-petal')).toHaveCount(2);
+      await expect(page.locator('[data-japanese-backdrop] .motif-rail--right .sakura-petal')).toHaveCount(2);
+      const mobilePetals = await page.locator('#hero .sakura-petal').count();
+      expect(mobilePetals).toBeGreaterThanOrEqual(1);
+      expect(mobilePetals).toBeLessThanOrEqual(2);
+
+      const trajectory = await page
+        .locator('[data-japanese-backdrop] .sakura-petal')
+        .first()
+        .evaluate((el) => {
+          const anim = el
+            .getAnimations()
+            .find((item) => item instanceof CSSAnimation && item.animationName === 'sakura-fall');
+          if (!anim || !(anim.effect instanceof KeyframeEffect)) {
+            throw new Error('Missing sakura-fall CSS animation');
+          }
+          const wasPaused = anim.playState === 'paused';
+          const prevTime = anim.currentTime;
+          const duration = Number(anim.effect.getTiming().duration);
+          const offsets = Array.from(
+            new Set([
+              0,
+              ...anim.effect
+                .getKeyframes()
+                .map((kf) => kf.computedOffset)
+                .filter((offset): offset is number => typeof offset === 'number'),
+            ]),
+          ).sort((a, b) => a - b);
+          try {
+            anim.pause();
+            const sampleAt = (offset: number) => {
+              anim.currentTime = offset * duration;
+              const transform = getComputedStyle(el).transform;
+              const matrix = new DOMMatrixReadOnly(transform === 'none' ? undefined : transform);
+              return { tx: matrix.m41, ty: matrix.m42 };
+            };
+            const start = sampleAt(0);
+            let end = start;
+            for (const offset of offsets) {
+              const point = sampleAt(offset);
+              if (point.ty - start.ty > end.ty - start.ty) {
+                end = point;
+              }
+            }
+            const dx = Math.abs(end.tx - start.tx);
+            const dy = end.ty - start.ty;
+            const angleDeg = (Math.atan2(dx, dy) * 180) / Math.PI;
+            return { dx, dy, angleDeg };
+          } finally {
+            anim.currentTime = prevTime;
+            if (!wasPaused) anim.play();
+          }
+        });
+      expect(trajectory.dx).toBeGreaterThanOrEqual(90);
+      expect(trajectory.dy).toBeGreaterThanOrEqual(140);
+      expect(trajectory.angleDeg).toBeGreaterThanOrEqual(28);
+      expect(trajectory.angleDeg).toBeLessThanOrEqual(44);
+
+      const ripples = page.locator('#hero [data-hero-water-ripples]');
+      await expect(ripples).toHaveAttribute('aria-hidden', 'true');
+      await expect(ripples).toHaveAttribute('data-motion-active', 'true');
+      await expect(ripples).toHaveCSS('pointer-events', 'none');
+
+      await expect
+        .poll(async () => page.locator('#hero [data-water-ripple]').count(), { timeout: 4000 })
+        .toBeGreaterThanOrEqual(1);
+      expect(await page.locator('#hero [data-water-ripple]').count()).toBeLessThanOrEqual(3);
+
+      const ringStats = await page
+        .locator('#hero [data-water-ripple]')
+        .first()
+        .evaluate((drop) => {
+          const rings = Array.from(drop.querySelectorAll('.hero-ripple-ring'));
+          return {
+            count: rings.length,
+            activeNames: rings.map((ring) => getComputedStyle(ring).animationName),
+          };
+        });
+      expect(ringStats.count).toBeGreaterThanOrEqual(2);
+      expect(ringStats.count).toBeLessThanOrEqual(3);
+      for (const name of ringStats.activeNames) {
+        expect(name).not.toBe('none');
+      }
+
+      const asanohaHasTransformDrift = await page.evaluate(() => {
+        const anim = document.getAnimations().find((item) => {
+          if (!(item.effect instanceof KeyframeEffect)) return false;
+          const target = item.effect.target;
+          return (
+            item.effect.pseudoElement === '::after' &&
+            target instanceof Element &&
+            target.classList.contains('asanoha-panel')
+          );
+        });
+        if (!anim || !(anim.effect instanceof KeyframeEffect)) return false;
+        return anim.effect.getKeyframes().some((kf) => {
+          const transform = typeof kf.transform === 'string' ? kf.transform : 'none';
+          return transform !== 'none' && transform !== 'matrix(1, 0, 0, 1, 0, 0)';
+        });
+      });
+      expect(asanohaHasTransformDrift).toBe(true);
+
+      await page.getByRole('button', { name: 'Dark mode' }).click();
+      await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+      const darkAsanohaAnim = await page.evaluate(() => {
+        const panel = document.querySelector('.asanoha-panel');
+        return panel ? getComputedStyle(panel, '::after').animationName : 'missing';
+      });
+      expect(darkAsanohaAnim).not.toBe('none');
+      expect(darkAsanohaAnim).not.toBe('missing');
+    } finally {
+      await context.close();
+    }
   });
 });
