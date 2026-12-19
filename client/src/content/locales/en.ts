@@ -103,7 +103,7 @@ export const enPortfolio: PortfolioLocaleContent = {
         { text: '>100,000 MAU', tone: 'accent' },
         { text: ' Windows app at ' },
         { text: 'SiDi', tone: 'strong' },
-        { text: ' (Samsung client), completing Computer Engineering at ' },
+        { text: ' (Samsung), completing Computer Engineering at ' },
         { text: 'Unicamp', tone: 'strong' },
         { text: ' (#3 Latin America), and building daily with ' },
         { text: 'Claude Code, Codex, and Gemini', tone: 'strong' },
@@ -118,7 +118,7 @@ export const enPortfolio: PortfolioLocaleContent = {
     experience: {
       role: 'Software Engineer (C++ / C#)',
       internBadge: 'Intern',
-      contextLine: 'SiDi · Samsung client · 10+ person agile Kanban teams',
+      contextLine: 'SiDi (Samsung) · 10+ person agile Kanban teams',
       startDate: { year: 2025, month: 10 },
       dateRangePrefix: 'Oct 2025 - Present',
       location: 'Campinas, SP (on-site)',
@@ -480,7 +480,7 @@ export const enPortfolio: PortfolioLocaleContent = {
       'Software & AI Engineer (1+ yr experience) contributing to a Windows app (>100,000 MAU), internal test tooling, and multi-agent developer workflows. Seeking backend, systems, or AI Engineering roles starting Aug 2027.',
     experienceHeading: 'EXPERIENCE',
     experienceRoleLine: 'Software Engineer (C++ / C#)',
-    experienceClientSuffix: 'SiDi (Samsung client)',
+    experienceClientSuffix: 'SiDi (Samsung)',
     experienceMetaLine:
       'H1 2026 Manager-Selected Award · High Performance · Agile Kanban (10+ person teams, Jira, Confluence) · Claude Code & internal Samsung/SiDi AI tools',
     experienceBullets: [
