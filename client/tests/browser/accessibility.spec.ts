@@ -32,11 +32,26 @@ test.describe('accessibility, hit targets, reduced motion, and contrast (AC-12)'
     await page.goto('/');
 
     const animStates = await page.evaluate(() => {
-      const selectors = ['.animate-wave-hand', '.animate-cue-bob', '.animate-marquee', '.animate-map-ping'];
-      return selectors.map((sel) => {
+      const selectors = [
+        '.animate-wave-hand',
+        '.animate-cue-bob',
+        '.sakura-petal',
+        '.sakura-tumble',
+        '.seigaiha-rings',
+        '.animate-marquee',
+        '.animate-map-ping',
+      ];
+      const direct = selectors.map((sel) => {
         const el = document.querySelector(sel);
         return el ? getComputedStyle(el).animationName : 'missing';
       });
+      const asanohaPanel = document.querySelector('.asanoha-panel');
+      const aboutSection = document.querySelector('#about');
+      return [
+        ...direct,
+        asanohaPanel ? getComputedStyle(asanohaPanel, '::after').animationName : 'missing',
+        aboutSection ? getComputedStyle(aboutSection, '::before').animationName : 'missing',
+      ];
     });
     for (const name of animStates) {
       expect(name).toBe('none');
@@ -74,15 +89,15 @@ test.describe('accessibility, hit targets, reduced motion, and contrast (AC-12)'
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto('/');
 
-    // Flip to avatar so pause button renders too
-    await page.locator('[data-portrait-flip-btn="mobile"]').click();
+    // Shuffle to avatar so pause button renders too
+    await page.locator('[data-portrait-surface]').click();
 
     const selectors = [
       'header [data-language-disclosure] > summary',
       'header [data-theme-toggle]',
       'header [data-mobile-drawer] > summary',
-      '[data-portrait-flip-btn="mobile"]',
-      '[data-avatar-pause="mobile"]',
+      '[data-portrait-surface]',
+      '[data-avatar-pause]',
       '[data-resume-trigger]',
       '[data-scroll-cue]',
       '[role="tab"]',

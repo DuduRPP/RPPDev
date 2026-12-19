@@ -49,17 +49,39 @@ test.describe('responsive layout, fold framing, and dock (AC-1, AC-4, AC-5)', ()
 
     await expect(page.locator('#hero [data-hero-credential]')).toHaveCount(2);
     await expect(page.locator('#hero h1')).toHaveText('Eduardo Rambauske');
-    await expect(page.locator('#hero')).toContainText('Software & AI Engineer');
+    await expect(page.locator('#hero [data-hero-subtitle]')).toHaveText(
+      'Software & AI Engineer - Backend & Systems',
+    );
     await expect(page.locator('#hero')).toContainText('>100,000 MAU');
     await expect(page.locator('[data-resume-trigger]')).toHaveText('Resume');
+
+    const desktopSurface = await page.locator('[data-portrait-flip-card] [data-portrait-surface]').boundingBox();
+    expect(desktopSurface).not.toBeNull();
+    expect(desktopSurface!.width).toBeGreaterThanOrEqual(270);
+    expect(desktopSurface!.height).toBeGreaterThanOrEqual(330);
+
+    const heroText = await page.locator('#hero').innerText();
+    for (const cluttered of ['AVATAR · GIF', '4:5 · PHOTO', 'Click or swipe', 'Coding avatar']) {
+      expect(heroText).not.toContain(cluttered);
+    }
+    await expect(page.locator('[data-portrait-hint-bar]')).toHaveCount(0);
 
     const aboutHeading = page.locator('#about h2');
     const headingBox = await aboutHeading.boundingBox();
     expect(headingBox).not.toBeNull();
     expect(headingBox!.y).toBeLessThan(800);
 
+    await expect(page.locator('[data-motif="seigaiha"]')).toHaveCount(1);
+    expect(await page.locator('[data-motif="sakura"]').count()).toBeGreaterThanOrEqual(2);
+    expect(await page.locator('[data-motif="asanoha"]').count()).toBeGreaterThanOrEqual(2);
+    const motifAriaOk = await page
+      .locator('[data-motif]')
+      .evaluateAll((els) => els.every((el) => el.closest('[aria-hidden="true"]') !== null));
+    expect(motifAriaOk).toBe(true);
+
     const cue = page.locator('[data-scroll-cue]');
     await expect(cue).toBeVisible();
+    await expect(cue.locator('xpath=..').locator('span.h-px')).toHaveCount(0);
     await cue.click();
 
     await expect
@@ -67,10 +89,20 @@ test.describe('responsive layout, fold framing, and dock (AC-1, AC-4, AC-5)', ()
       .toBeGreaterThan(200);
   });
 
-  test('renders katakana companion on /ja/ hero', async ({ page }) => {
+  test('renders katakana companion and localized static subtitles on /ja/ and /pt-br/ hero', async ({
+    page,
+  }) => {
     await page.setViewportSize({ width: 1280, height: 800 });
     await page.goto('/ja/');
     await expect(page.locator('#hero')).toContainText('エドアルド ハンバウスケ');
+    await expect(page.locator('#hero [data-hero-subtitle]')).toHaveText(
+      'ソフトウェア・AIエンジニア - バックエンド・システム',
+    );
+
+    await page.goto('/pt-br/');
+    await expect(page.locator('#hero [data-hero-subtitle]')).toHaveText(
+      'Engenheiro de Software e IA - Backend e Sistemas',
+    );
   });
 
   test('maintains full section parity on 390x844 mobile', async ({ page }) => {
@@ -96,8 +128,13 @@ test.describe('responsive layout, fold framing, and dock (AC-1, AC-4, AC-5)', ()
       .evaluateAll((els) => els.filter((el) => getComputedStyle(el).display !== 'none').length);
     expect(visibleCallouts).toBe(0);
 
-    // Placeholder bottom desktop hint bar stays hidden on mobile (V3)
-    await expect(page.locator('[data-portrait-hint-bar]')).toBeHidden();
+    // Enlarged mobile portrait deck with cluttered desktop/mobile chrome removed
+    const mobileSurface = await page.locator('[data-portrait-flip-card] [data-portrait-surface]').boundingBox();
+    expect(mobileSurface).not.toBeNull();
+    expect(mobileSurface!.width).toBeGreaterThanOrEqual(216);
+    expect(mobileSurface!.height).toBeGreaterThanOrEqual(268);
+    await expect(page.locator('[data-portrait-hint-bar]')).toHaveCount(0);
+    await expect(page.locator('[data-portrait-flip-btn]')).toHaveCount(0);
   });
 
   test('positions SocialDock cleanly across desktop, tablet, and mobile viewports (B2, B3, V1)', async ({ page }) => {

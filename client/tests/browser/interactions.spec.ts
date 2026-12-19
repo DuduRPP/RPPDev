@@ -1,32 +1,19 @@
 import { expect, test, type Page } from '@playwright/test';
 
-async function expectThreeDFlipVisible(page: Page) {
-  const surface = page.locator('[data-portrait-surface]');
-  const front = page.locator('[data-portrait-face="front"]');
-  const back = page.locator('[data-portrait-face="back"]');
-  const avatarImg = page.locator('[data-avatar-image]');
+async function expectDeckState(page: Page, activeSide: 'photo' | 'avatar') {
+  const deck = page.locator('[data-portrait-flip-card]');
+  const photoCard = page.locator('[data-portrait-card="photo"]');
+  const avatarCard = page.locator('[data-portrait-card="avatar"]');
 
-  await expect(back).toBeVisible();
-  await expect(avatarImg).toBeVisible();
-  await expect(surface).toHaveCSS('transform-style', 'preserve-3d');
-  await expect(front).toHaveCSS('backface-visibility', 'hidden');
-  await expect(back).toHaveCSS('backface-visibility', 'hidden');
-  await expect
-    .poll(() => back.evaluate((el) => getComputedStyle(el).transform))
-    .toMatch(/^matrix3d\(/);
-  await expect
-    .poll(() => surface.evaluate((el) => getComputedStyle(el).transform))
-    .toMatch(/^matrix3d\(/);
-  await expect
-    .poll(async () => (await avatarImg.boundingBox())?.width ?? 0)
-    .toBeGreaterThan(80);
-  await expect
-    .poll(async () => (await avatarImg.boundingBox())?.height ?? 0)
-    .toBeGreaterThan(80);
+  await expect(deck).toHaveAttribute('data-side', activeSide);
+  await expect(photoCard).toHaveAttribute('data-active', String(activeSide === 'photo'));
+  await expect(avatarCard).toHaveAttribute('data-active', String(activeSide === 'avatar'));
+  await expect(photoCard).toBeVisible();
+  await expect(avatarCard).toBeVisible();
 }
 
 test.describe('interactive islands (AC-4, AC-7, AC-8, AC-9)', () => {
-  test('flips PortraitFlipCard via click, Enter, Space, and swipe with un-mirrored 3D back face and zero hydration errors', async ({
+  test('shuffles 2-card PortraitDeck via click, Enter, Space, pointer drag, and swipe with lazy GIF loading and zero hydration errors', async ({
     browser,
   }) => {
     const context = await browser.newContext({
@@ -54,49 +41,69 @@ test.describe('interactive islands (AC-4, AC-7, AC-8, AC-9)', () => {
       await page.waitForTimeout(250);
       expect(gifRequests).toHaveLength(0);
 
-      const card = page.locator('[data-portrait-flip-card]');
+      const deck = page.locator('[data-portrait-flip-card]');
       const surface = page.locator('[data-portrait-surface]');
       const avatarImg = page.locator('[data-avatar-image]');
-      await expect(card).toHaveAttribute('data-side', 'photo');
+      await expectDeckState(page, 'photo');
+      await expect(page.locator('[data-avatar-pause]')).toHaveCount(0);
 
-      // Flip via click -> 3D back face and avatar image must render visibly
+      // Click shuffles photo card behind avatar card and fills the card with avatar imagery
       await surface.click();
-      await expect(card).toHaveAttribute('data-side', 'avatar');
-      await expectThreeDFlipVisible(page);
+      await expectDeckState(page, 'avatar');
       await expect(avatarImg).toHaveAttribute('src', /coding-avatar\.gif$/);
       expect(gifRequests.length).toBeGreaterThanOrEqual(1);
 
-      // Pause reverts src to coding-avatar.png
-      const pauseBtn = page.locator('[data-avatar-pause="desktop"]');
+      const avatarBox = await avatarImg.boundingBox();
+      expect(avatarBox).not.toBeNull();
+      expect(avatarBox!.width).toBeGreaterThanOrEqual(250);
+      expect(avatarBox!.height).toBeGreaterThanOrEqual(310);
+
+      // Floating circular icon-only Pause/Play sibling control pauses GIF without text label
+      const pauseBtn = page.locator('[data-avatar-pause]');
       await expect(pauseBtn).toBeVisible();
+      const pauseText = await pauseBtn.evaluate((el) => el.textContent?.trim() ?? '');
+      expect(pauseText).toBe('');
       await pauseBtn.click();
       await expect(avatarImg).toHaveAttribute('src', /coding-avatar\.png$/);
       await expect(pauseBtn).toHaveAttribute('aria-pressed', 'true');
 
-      // Keyboard Enter flips back to photo, Space flips to avatar, Space flips back
+      // Keyboard Enter and Space shuffle cleanly between photo and avatar
       await surface.focus();
       await page.keyboard.press('Enter');
-      await expect(card).toHaveAttribute('data-side', 'photo');
+      await expectDeckState(page, 'photo');
       await page.keyboard.press('Space');
-      await expect(card).toHaveAttribute('data-side', 'avatar');
+      await expectDeckState(page, 'avatar');
       await page.keyboard.press('Space');
-      await expect(card).toHaveAttribute('data-side', 'photo');
+      await expectDeckState(page, 'photo');
 
-      // Horizontal touch swipe (>= 40px) flips to avatar
+      // Pointer drag (>= 40px) shuffles without double-toggling from synthetic click
+      const surfaceBox = await surface.boundingBox();
+      expect(surfaceBox).not.toBeNull();
+      const startX = surfaceBox!.x + surfaceBox!.width * 0.7;
+      const startY = surfaceBox!.y + surfaceBox!.height * 0.5;
+      await page.mouse.move(startX, startY);
+      await page.mouse.down();
+      await page.mouse.move(startX - 90, startY, { steps: 6 });
+      await page.mouse.up();
+      await expectDeckState(page, 'avatar');
+
+      // Horizontal touch swipe (>= 40px) shuffles back to photo
       await surface.evaluate((el) => {
         const start = new Touch({ identifier: 1, target: el, clientX: 200, clientY: 120 });
         const end = new Touch({ identifier: 1, target: el, clientX: 130, clientY: 120 });
         el.dispatchEvent(new TouchEvent('touchstart', { bubbles: true, touches: [start], changedTouches: [start] }));
         el.dispatchEvent(new TouchEvent('touchend', { bubbles: true, touches: [], changedTouches: [end] }));
       });
-      await expect(card).toHaveAttribute('data-side', 'avatar');
+      await expectDeckState(page, 'photo');
+      await expect(deck).toHaveAttribute('data-side', 'photo');
+
       expect(consoleErrors).toEqual([]);
       expect(pageErrors).toEqual([]);
     } finally {
       await context.close();
     }
 
-    // Mobile 390x844 under no-preference also reveals 3D back face cleanly with zero errors
+    // Mobile 390x844 under no-preference also shuffles cleanly with enlarged avatar image
     const mobileCtx = await browser.newContext({
       viewport: { width: 390, height: 844 },
       reducedMotion: 'no-preference',
@@ -111,9 +118,13 @@ test.describe('interactive islands (AC-4, AC-7, AC-8, AC-9)', () => {
       mPage.on('pageerror', (err) => mobilePageErrors.push(err.message));
 
       await mPage.goto('/');
-      await mPage.locator('[data-portrait-flip-btn="mobile"]').click();
-      await expect(mPage.locator('[data-portrait-flip-card]')).toHaveAttribute('data-side', 'avatar');
-      await expectThreeDFlipVisible(mPage);
+      await mPage.locator('[data-portrait-surface]').click();
+      await expectDeckState(mPage, 'avatar');
+      const mAvatarBox = await mPage.locator('[data-avatar-image]').boundingBox();
+      expect(mAvatarBox).not.toBeNull();
+      expect(mAvatarBox!.width).toBeGreaterThanOrEqual(200);
+      expect(mAvatarBox!.height).toBeGreaterThanOrEqual(250);
+      await expect(mPage.locator('[data-avatar-pause]')).toBeVisible();
       expect(mobileConsoleErrors).toEqual([]);
       expect(mobilePageErrors).toEqual([]);
     } finally {
@@ -121,7 +132,7 @@ test.describe('interactive islands (AC-4, AC-7, AC-8, AC-9)', () => {
     }
   });
 
-  test('flips flat without 3D transform, GIF requests, or hydration errors under reduced motion (R3-B1)', async ({
+  test('swaps deck flat without shuffle transforms, GIF requests, or hydration errors under reduced motion', async ({
     browser,
   }) => {
     const context = await browser.newContext({ reducedMotion: 'reduce' });
@@ -142,14 +153,16 @@ test.describe('interactive islands (AC-4, AC-7, AC-8, AC-9)', () => {
 
       await page.goto('/');
       const surface = page.locator('[data-portrait-surface]');
-      const back = page.locator('[data-portrait-face="back"]');
+      const photoCard = page.locator('[data-portrait-card="photo"]');
+      const avatarCard = page.locator('[data-portrait-card="avatar"]');
+
       await surface.click();
       await expect(page.locator('[data-portrait-flip-card]')).toHaveAttribute('data-side', 'avatar');
-      await expect(back).toBeVisible();
-      await expect(page.locator('[data-portrait-face="front"]')).toBeHidden();
-      await expect(surface).toHaveCSS('transform-style', 'flat');
-      await expect(surface).toHaveCSS('transform', 'none');
-      await expect(back).toHaveCSS('transform', 'none');
+      await expect(avatarCard).toHaveAttribute('data-active', 'true');
+      await expect(avatarCard).toBeVisible();
+      await expect(photoCard).toBeHidden();
+      await expect(avatarCard).toHaveCSS('transform', 'none');
+      await expect(page.locator('[data-avatar-pause]')).toHaveCount(0);
       await expect(page.locator('[data-avatar-image]')).toHaveAttribute('src', /coding-avatar\.png$/);
       await page.waitForTimeout(200);
       expect(gifRequests).toHaveLength(0);
