@@ -11,6 +11,7 @@ import { normalizeBasePath, resolveLocaleRoute } from '../lib/paths';
 import { resolveResumePdf } from '../lib/resume-pdf';
 import LanguageFlag from './LanguageFlag.astro';
 import ScrollCue from './ScrollCue.astro';
+import { HeroWaterRipples } from './HeroWaterRipples';
 import ResumeSheet from './ResumeSheet.astro';
 import { VisitorCounter } from './VisitorCounter';
 import { PortraitFlipCard } from './PortraitFlipCard';
@@ -55,7 +56,7 @@ const pdf = resolveResumePdf({
           return (
             <g>
               <path d={`M${x - 28} ${y}a28 28 0 0 1 56 0Z`} fill="var(--bg-canvas)" stroke="none" />
-              <g class="seigaiha-rings" style={`--wave-delay: ${(column * 0.36 - row * 0.48).toFixed(2)}s;`}>
+              <g class="seigaiha-rings">
                 <path d={`M${x - 28} ${y}a28 28 0 0 1 56 0 M${x - 20} ${y}a20 20 0 0 1 40 0 M${x - 12} ${y}a12 12 0 0 1 24 0`} />
               </g>
             </g>
@@ -65,30 +66,29 @@ const pdf = resolveResumePdf({
     </g>
   </svg>
 
-  <svg
-    data-motif="sakura"
-    aria-hidden="true"
-    width="46"
-    height="44"
-    viewBox="0 0 46 44"
-    class="sakura-accent pointer-events-none absolute right-3 top-[132px] z-0 md:hidden"
-  >
-    <path class="sakura-tumble" d="M18 22C15 15 21 9 27 7L28 10L32 9C33 17 25 24 18 22Z" />
-    <path class="sakura-tumble" d="M6 34C5 30 8 26 12 25L13 27L15 26C16 31 12 35 6 34Z" />
-    <path class="sakura-tumble" d="M34 37C32 33 35 28 39 27L40 29L43 28C43 33 40 37 34 37Z" />
-  </svg>
+  <HeroWaterRipples client:load />
 
-  <svg
+  <div
     data-motif="sakura"
     aria-hidden="true"
-    width="27"
-    height="38"
-    viewBox="0 0 27 38"
-    class="sakura-accent pointer-events-none absolute left-2 top-[224px] z-0 md:hidden"
+    class="sakura-mobile-track pointer-events-none absolute inset-x-0 top-0 z-0 h-[236px] overflow-hidden md:hidden"
   >
-    <path class="sakura-tumble" d="M5 20C3 14 6 8 12 6L13 9L16 8C18 14 12 21 5 20Z" />
-    <path class="sakura-tumble" d="M16 32C15 28 18 26 21 25L22 27L24 26C24 31 21 33 16 32Z" />
-  </svg>
+    {[
+      { offset: '12px', start: 22, delay: -4, rest: 10, size: 12 },
+      { offset: 'calc(100% - 92px)', start: 38, delay: -16, rest: 22, size: 15 },
+    ].map(({ offset, start, delay, rest, size }) => (
+      <svg
+        aria-hidden="true"
+        width={size}
+        height={size}
+        viewBox="0 0 20 20"
+        class="sakura-petal pointer-events-none"
+        style={`--petal-offset: ${offset}; --petal-start: ${start}px; --petal-delay: ${delay}s; --petal-rest: ${rest}%;`}
+      >
+        <path class="sakura-tumble" d="M3 17C1 11 5 4 13 2L14 5L18 4C19 11 13 18 3 17Z" />
+      </svg>
+    ))}
+  </div>
 
   <div data-motif="asanoha" aria-hidden="true" class="asanoha-panel asanoha-panel--hero pointer-events-none"></div>
 
