@@ -6,7 +6,7 @@ import path from 'node:path';
 import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { promisify } from 'node:util';
-import { validateProjectSpec } from '../scripts/add-project.mjs';
+import { createStarterTemplate, validateProjectSpec } from '../scripts/add-project.mjs';
 
 const execFileAsync = promisify(execFile);
 const clientRoot = fileURLToPath(new URL('..', import.meta.url));
@@ -495,5 +495,163 @@ test('widens portfolio-types.ts and adds generic schematic presets to ProjectDia
     'architecture',
   ]) {
     assert.ok(diagramSource.includes(`'${variant}'`), `Missing preset '${variant}' in ProjectDiagram.tsx`);
+  }
+});
+
+test('rejects falsy and non-object locale entries without crashing --print', async () => {
+  const allBad = makeValidSpec({ locales: { en: null, ja: false, 'pt-BR': '' } });
+  const allBadRes = validateProjectSpec(allBad, { strict: true });
+  assert.equal(allBadRes.valid, false);
+  assert.match(allBadRes.errors.join('\n'), /locales\.en.*must be an object/i);
+  assert.match(allBadRes.errors.join('\n'), /locales\.ja.*must be an object/i);
+  assert.match(allBadRes.errors.join('\n'), /locales\.pt-BR.*must be an object/i);
+
+  const partialBad = makeValidSpec();
+  partialBad.locales.ja = null;
+  const partialRes = validateProjectSpec(partialBad, { strict: true });
+  assert.equal(partialRes.valid, false);
+  assert.match(partialRes.errors.join('\n'), /locales\.ja.*must be an object/i);
+
+  await withTempDir(async (dir) => {
+    const nullLocalesSpec = await writeSpec(
+      dir,
+      'null-locales.json',
+      makeValidSpec({ locales: { en: null, ja: null, 'pt-BR': null } }),
+    );
+    const printRes = await runCli(['--print', nullLocalesSpec, '--strict']);
+    assert.notEqual(printRes.status, 0);
+    assert.match(printRes.stderr, /must be an object/i);
+    assert.doesNotMatch(printRes.stderr, /TypeError/i);
+  });
+});
+
+test('rejects hyphenated replace-me starter placeholders under --strict', () => {
+  const starter = createStarterTemplate();
+  const cases = [
+    ['id', () => makeValidSpec({ id: starter.id }), /id.*replace-me/i],
+    ['links.repo', () => makeValidSpec({ links: { repo: starter.links.repo } }), /links\.repo.*replace-me/i],
+    [
+      'diagramCaption',
+      () => {
+        const spec = makeValidSpec();
+        spec.locales.en.diagramCaption = starter.locales.en.diagramCaption;
+        return spec;
+      },
+      /diagramCaption.*replace-me/i,
+    ],
+    [
+      'gallery.id',
+      () => {
+        const spec = makeValidSpec();
+        for (const locale of ['en', 'ja', 'pt-BR']) {
+          spec.locales[locale].gallery[0].id = starter.locales[locale].gallery[0].id;
+        }
+        return spec;
+      },
+      /gallery\[0\]\.id.*replace-me/i,
+    ],
+    [
+      'gallery.diagramKey',
+      () => {
+        const spec = makeValidSpec();
+        for (const locale of ['en', 'ja', 'pt-BR']) {
+          spec.locales[locale].gallery[0].diagramKey = 'replace-me';
+        }
+        return spec;
+      },
+      /diagramKey.*replace-me/i,
+    ],
+    [
+      'gallery.imageSrc',
+      () => {
+        const spec = makeValidSpec();
+        for (const locale of ['en', 'ja', 'pt-BR']) {
+          spec.locales[locale].gallery.push({
+            id: 'shot-placeholder',
+            label: '02 Shot',
+            caption: 'Placeholder screenshot check.',
+            kind: 'screenshot',
+            imageSrc: '/images/projects/replace-me.webp',
+            imageAlt: 'Screenshot preview.',
+            width: 1280,
+            height: 800,
+          });
+        }
+        return spec;
+      },
+      /imageSrc.*replace-me/i,
+    ],
+  ];
+
+  for (const [label, buildSpec, pattern] of cases) {
+    const res = validateProjectSpec(buildSpec(), { strict: true });
+    assert.equal(res.valid, false, `Expected strict rejection for ${label}`);
+    assert.match(res.errors.join('\n'), pattern);
+  }
+
+  const proseCleaned = createStarterTemplate();
+  const clean = makeValidSpec().locales;
+  for (const locale of ['en', 'ja', 'pt-BR']) {
+    proseCleaned.locales[locale] = {
+      ...clean[locale],
+      diagramCaption: proseCleaned.locales[locale].diagramCaption,
+      gallery: [
+        {
+          ...clean[locale].gallery[0],
+          id: proseCleaned.locales[locale].gallery[0].id,
+        },
+      ],
+    };
+  }
+  const proseCleanedRes = validateProjectSpec(proseCleaned, { strict: true });
+  assert.equal(proseCleanedRes.valid, false);
+  assert.match(proseCleanedRes.errors.join('\n'), /replace-me/i);
+});
+
+test('requires at least one diagram slide per locale gallery', () => {
+  const shotOnly = makeValidSpec();
+  for (const locale of ['en', 'ja', 'pt-BR']) {
+    shotOnly.locales[locale].gallery = [
+      {
+        id: 'ledger-ui',
+        label: '01 Interface',
+        caption: 'API explorer screen.',
+        kind: 'screenshot',
+        imageSrc: '/images/projects/ledger-ui.webp',
+        imageAlt: 'Ledger API explorer showing transaction entries.',
+        width: 1280,
+        height: 800,
+      },
+    ];
+  }
+  const res = validateProjectSpec(shotOnly, { strict: true });
+  assert.equal(res.valid, false);
+  assert.match(res.errors.join('\n'), /diagram/i);
+});
+
+test('rejects whitespace-padded URLs, whitespace in image paths, and bare /images/ prefix', () => {
+  for (const badUrl of [' https://example.com ', 'https://exam\nple.com']) {
+    const res = validateProjectSpec(makeValidSpec({ links: { website: badUrl } }), { strict: true });
+    assert.equal(res.valid, false, `Expected rejection for URL ${JSON.stringify(badUrl)}`);
+    assert.match(res.errors.join('\n'), /https/i);
+  }
+
+  for (const badSrc of ['/images/', ' /images/projects/a.webp ', '/images/projects/a b.webp']) {
+    const spec = makeValidSpec();
+    for (const locale of ['en', 'ja', 'pt-BR']) {
+      spec.locales[locale].gallery.push({
+        id: 'ledger-ui',
+        label: '02 Interface',
+        caption: 'API explorer screen.',
+        kind: 'screenshot',
+        imageSrc: badSrc,
+        imageAlt: 'Ledger API explorer.',
+        width: 1280,
+        height: 800,
+      });
+    }
+    const res = validateProjectSpec(spec, { strict: true });
+    assert.equal(res.valid, false, `Expected rejection for imageSrc ${JSON.stringify(badSrc)}`);
+    assert.match(res.errors.join('\n'), /imageSrc/i);
   }
 });

@@ -35,7 +35,7 @@ Write each section for an engineer reviewing architectural judgment:
 
 ## 4. Visual selection: schematic presets vs. screenshots
 
-Every card renders a schematic SVG (`kind: 'diagram'`) on the Bento grid. Choose the closest built-in preset from `ProjectDiagram.tsx`:
+Bento grid cards pass `project.id` to `ProjectDiagram.tsx` (rendering the `'architecture'` fallback schematic for custom project slugs), while the detail modal's **Architecture** tab renders each diagram slide's `gallery[].diagramKey`. Include at least one `kind: 'diagram'` slide using the closest built-in preset:
 
 | Preset | Best for | Flow shown |
 | --- | --- | --- |

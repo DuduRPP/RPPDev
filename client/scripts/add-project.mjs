@@ -30,7 +30,7 @@ const KEBAB_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const EU_UE_RE = /\b(EU|UE)\b/;
 const NA_SIDI_RE = /\bna SiDi\b/i;
 const ACCENTED_RESUME_RE = /résum[eé]|resumé/i;
-const STRICT_MARKER_RE = /\b(TODO|TBD|FIXME|REPLACE_ME)\b/i;
+const STRICT_MARKER_RE = /\b(TODO|TBD|FIXME|REPLACE[_-]ME)\b/i;
 const PROJECTS_OPEN_RE = /\r?\n  projects: \{[\s\S]*?\r?\n    items: \[\r?\n/g;
 const ITEMS_CLOSE_RE = /\r?\n    \],\r?\n    modal: \{/g;
 const ITEM_ID_RE = /^[ ]{8}id:\s*['"]([^'"]+)['"]/gm;
@@ -48,7 +48,11 @@ function isNonEmptyString(value) {
 function isSafeImagePath(value) {
   return (
     typeof value === 'string' &&
+    value === value.trim() &&
+    !/\s/.test(value) &&
     value.startsWith('/images/') &&
+    value.length > '/images/'.length &&
+    !value.endsWith('/') &&
     !value.includes('..') &&
     !value.includes('\\') &&
     !/^https?:\/\//i.test(value)
@@ -56,7 +60,9 @@ function isSafeImagePath(value) {
 }
 
 function isValidHttpsUrl(value) {
-  if (typeof value !== 'string') return false;
+  if (typeof value !== 'string' || value !== value.trim() || /\s/.test(value)) {
+    return false;
+  }
   try {
     const parsed = new URL(value);
     return parsed.protocol === 'https:' && parsed.hostname.length > 0;
@@ -254,11 +260,6 @@ export function validateProjectSpec(spec, { strict = false } = {}) {
 
   const localeKeys = Object.keys(spec.locales);
   const expectedLocales = new Set(LOCALES);
-  for (const locale of LOCALES) {
-    if (!Object.prototype.hasOwnProperty.call(spec.locales, locale)) {
-      errors.push(`locales.${locale}: missing required locale entry.`);
-    }
-  }
   for (const key of localeKeys) {
     if (!expectedLocales.has(key)) {
       errors.push(`locales.${key}: unexpected locale key (exact keys required: ${LOCALES.join(', ')}).`);
@@ -267,8 +268,11 @@ export function validateProjectSpec(spec, { strict = false } = {}) {
 
   const validLocaleObjects = {};
   for (const locale of LOCALES) {
+    if (!Object.prototype.hasOwnProperty.call(spec.locales, locale)) {
+      errors.push(`locales.${locale}: missing required locale entry.`);
+      continue;
+    }
     const entry = spec.locales[locale];
-    if (!entry) continue;
     if (!isPlainObject(entry)) {
       errors.push(`locales.${locale}: must be an object.`);
       continue;
@@ -333,6 +337,11 @@ export function validateProjectSpec(spec, { strict = false } = {}) {
     if (!Array.isArray(entry.gallery) || entry.gallery.length < 1) {
       errors.push(`locales.${locale}.gallery: must contain at least 1 slide.`);
     } else {
+      if (!entry.gallery.some((slide) => isPlainObject(slide) && slide.kind === 'diagram')) {
+        errors.push(
+          `locales.${locale}.gallery: must include at least 1 "diagram" slide for the Architecture tab.`,
+        );
+      }
       const seenIds = new Set();
       entry.gallery.forEach((slide, idx) => {
         const slidePath = `locales.${locale}.gallery[${idx}]`;
@@ -346,6 +355,9 @@ export function validateProjectSpec(spec, { strict = false } = {}) {
           errors.push(`${slidePath}.id: duplicate gallery slide id "${slide.id}".`);
         } else {
           seenIds.add(slide.id);
+          if (strict && STRICT_MARKER_RE.test(slide.id)) {
+            errors.push(`${slidePath}.id: contains unfilled placeholder marker in "${slide.id}".`);
+          }
         }
         if (!isNonEmptyString(slide.label)) {
           errors.push(`${slidePath}.label: must be a non-empty string.`);
@@ -364,11 +376,19 @@ export function validateProjectSpec(spec, { strict = false } = {}) {
         if (slide.kind === 'diagram') {
           if (!isNonEmptyString(slide.diagramKey) || !KEBAB_RE.test(slide.diagramKey)) {
             errors.push(`${slidePath}.diagramKey: must be a non-empty kebab-case string.`);
+          } else if (strict && STRICT_MARKER_RE.test(slide.diagramKey)) {
+            errors.push(
+              `${slidePath}.diagramKey: contains unfilled placeholder marker in "${slide.diagramKey}".`,
+            );
           }
           return;
         }
         if (!isSafeImagePath(slide.imageSrc)) {
           errors.push(`${slidePath}.imageSrc: must be a safe local path starting with "/images/".`);
+        } else if (strict && STRICT_MARKER_RE.test(slide.imageSrc)) {
+          errors.push(
+            `${slidePath}.imageSrc: contains unfilled placeholder marker in "${slide.imageSrc}".`,
+          );
         }
         if (!isNonEmptyString(slide.imageAlt)) {
           errors.push(`${slidePath}.imageAlt: must be a non-empty string for screenshots.`);

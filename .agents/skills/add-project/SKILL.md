@@ -25,7 +25,7 @@ Inspect the target repository, `README`, package manifests, CI workflows, OpenAP
 
 ## 3. Select a schematic preset or `16:10` screenshots
 
-Every project requires at least one `kind: 'diagram'` slide. Pick one reusable preset in `ProjectDiagram.tsx`:
+Every project requires at least one `kind: 'diagram'` slide (enforced by `add-project --validate`). Inside `ProjectDetailModal`, the **Architecture** tab renders each diagram slide's `gallery[].diagramKey` preset. On the Bento grid card itself, `ProjectDetailModal` passes `diagramKey={project.id}`, so custom project slugs render the `architecture` fallback schematic unless `project.id` matches a named variant in `ProjectDiagram.tsx`:
 
 - `service`: API/client -> core service -> primary DB + cache/queue.
 - `pipeline`: ingest -> transform/validate -> verify -> artifact.
@@ -82,5 +82,7 @@ PowerShell base-path check:
 ```powershell
 $env:ASTRO_BASE_PATH='/RPPDev/'; npm.cmd run build; npm.cmd test; Remove-Item Env:ASTRO_BASE_PATH
 ```
+
+If adding a net-new project card or changing a reserved slot's `id`, update the pinned project-card assertions in `client/tests/portfolio.test.mjs` (`#projects [data-project-card]` slug list) and `client/tests/browser/portfolio-layout.spec.ts` (`#projects [data-project-card]` count).
 
 If the user also asks to feature the project on the printable Resume or activity snapshot, update `resumeSheet.projectsRows` in `locales/*.ts` or `client/src/content/github-activity.ts` separately. Delete any temporary JSON spec before staging files.
