@@ -1,0 +1,137 @@
+{
+  "id": "event-ledger-service",
+  "badgeVariant": "accent",
+  "links": {
+    "website": "https://ledger.example.com",
+    "repo": "https://github.com/DuduRPP/event-ledger-service",
+    "docs": "https://docs.example.com/event-ledger-service"
+  },
+  "locales": {
+    "en": {
+      "figureLabel": "FIG. 05 · DISTRIBUTED API",
+      "badgeLabel": "Shipped",
+      "title": "Event Ledger Service",
+      "summary": "Idempotent webhook ingestion and double-entry ledger API built with PostgreSQL uniqueness constraints, structured retries, and OpenAPI CI checks.",
+      "techLine": "Python · Django · PostgreSQL · Docker · OpenAPI",
+      "tags": [
+        { "label": "Python" },
+        { "label": "Django" },
+        { "label": "PostgreSQL" },
+        { "label": "Docker" }
+      ],
+      "actionLabel": "Details",
+      "diagramCaption": "github.com/DuduRPP/event-ledger-service",
+      "overview": "Backend service persisting webhook events and immutable ledger entries with strict idempotency keys and replay-safe processing.",
+      "problem": "Upstream providers retry webhook deliveries during timeouts, causing duplicate postings when handlers lack atomic deduplication.",
+      "architecture": "Separates HTTP signature verification from transactional writes in PostgreSQL using composite unique constraints and an explicit outbox table for downstream consumers.",
+      "highlights": [
+        "Atomic idempotency enforcement prevents duplicate entries under concurrent webhook retries.",
+        "OpenAPI contract generated and checked in CI alongside containerized integration tests.",
+        "Deterministic replay endpoint re-runs failed outbox rows without mutating committed balances."
+      ],
+      "gallery": [
+        {
+          "id": "event-ledger-diagram",
+          "label": "01 Service Flow",
+          "caption": "Webhook verification, idempotent service core, PostgreSQL ledger, and outbox queue.",
+          "kind": "diagram",
+          "diagramKey": "service"
+        },
+        {
+          "id": "event-ledger-explorer",
+          "label": "02 API Explorer",
+          "caption": "OpenAPI documentation view listing idempotent posting and replay endpoints.",
+          "kind": "screenshot",
+          "imageSrc": "/images/projects/event-ledger-explorer.webp",
+          "imageAlt": "OpenAPI documentation explorer displaying Event Ledger Service endpoints.",
+          "width": 1280,
+          "height": 800
+        }
+      ]
+    },
+    "ja": {
+      "figureLabel": "FIG. 05 · 分散API",
+      "badgeLabel": "公開中",
+      "title": "Event Ledger Service",
+      "summary": "PostgreSQLの一意制約・再試行設計・OpenAPI CI検証を備えた、べき等Webhook受信と複式簿記台帳API。",
+      "techLine": "Python · Django · PostgreSQL · Docker · OpenAPI",
+      "tags": [
+        { "label": "Python" },
+        { "label": "Django" },
+        { "label": "PostgreSQL" },
+        { "label": "Docker" }
+      ],
+      "actionLabel": "詳細",
+      "diagramCaption": "github.com/DuduRPP/event-ledger-service",
+      "overview": "厳密なべき等キーと再実行安全な処理でWebhookイベントと不変の台帳エントリを永続化するバックエンドサービス。",
+      "problem": "タイムアウト時に外部プロバイダーがWebhookを再送するため、原子的な重複排除がないと二重計上が発生します。",
+      "architecture": "署名検証層とPostgreSQLトランザクション書き込みを分離し、複合一意制約とOutboxテーブルで下流連携の整合性を確保しました。",
+      "highlights": [
+        "並列Webhookリトライ時も原子的なべき等制約により二重登録を防止。",
+        "コンテナ化した結合テストと並行してOpenAPI契約をCIで自動検証。",
+        "確定済み残高を変更せず失敗済みOutbox行のみ再実行するリプレイ機構。"
+      ],
+      "gallery": [
+        {
+          "id": "event-ledger-diagram",
+          "label": "01 サービス構成",
+          "caption": "Webhook署名検証・べき等サービスコア・PostgreSQL台帳・Outboxキューの流れ。",
+          "kind": "diagram",
+          "diagramKey": "service"
+        },
+        {
+          "id": "event-ledger-explorer",
+          "label": "02 API仕様",
+          "caption": "べき等登録とリプレイエンドポイントを示すOpenAPIドキュメント画面。",
+          "kind": "screenshot",
+          "imageSrc": "/images/projects/event-ledger-explorer.webp",
+          "imageAlt": "Event Ledger Serviceのエンドポイント一覧を表示したOpenAPIドキュメント画面。",
+          "width": 1280,
+          "height": 800
+        }
+      ]
+    },
+    "pt-BR": {
+      "figureLabel": "FIG. 05 · API DISTRIBUÍDA",
+      "badgeLabel": "Publicado",
+      "title": "Event Ledger Service",
+      "summary": "API idempotente de ingestão de webhooks e livro-razão com restrições únicas no PostgreSQL, retentativas estruturadas e checagem OpenAPI no CI.",
+      "techLine": "Python · Django · PostgreSQL · Docker · OpenAPI",
+      "tags": [
+        { "label": "Python" },
+        { "label": "Django" },
+        { "label": "PostgreSQL" },
+        { "label": "Docker" }
+      ],
+      "actionLabel": "Detalhes",
+      "diagramCaption": "github.com/DuduRPP/event-ledger-service",
+      "overview": "Serviço backend que persiste eventos de webhook e lançamentos contábeis imutáveis com chaves de idempotência e reprocessamento seguro.",
+      "problem": "Provedores externos reenviam webhooks em caso de timeout, gerando lançamentos duplicados quando falta deduplicação atômica.",
+      "architecture": "Separa a validação de assinatura HTTP das escritas transacionais no PostgreSQL com restrições únicas compostas e tabela outbox para consumidores.",
+      "highlights": [
+        "Idempotência atômica evita registros duplicados mesmo sob retentativas concorrentes.",
+        "Contrato OpenAPI gerado e validado no CI junto a testes de integração em container.",
+        "Endpoint de replay determinístico reexecuta linhas outbox com falha sem alterar saldos confirmados."
+      ],
+      "gallery": [
+        {
+          "id": "event-ledger-diagram",
+          "label": "01 Fluxo do Serviço",
+          "caption": "Validação de webhook, núcleo idempotente, livro-razão PostgreSQL e fila outbox.",
+          "kind": "diagram",
+          "diagramKey": "service"
+        },
+        {
+          "id": "event-ledger-explorer",
+          "label": "02 Explorador API",
+          "caption": "Documentação OpenAPI listando endpoints de lançamento idempotente e replay.",
+          "kind": "screenshot",
+          "imageSrc": "/images/projects/event-ledger-explorer.webp",
+          "imageAlt": "Explorador OpenAPI exibindo os endpoints do Event Ledger Service.",
+          "width": 1280,
+          "height": 800
+        }
+      ]
+    }
+  }
+}
