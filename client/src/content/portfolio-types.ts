@@ -49,6 +49,12 @@ export interface LanguageProficiency {
   accent?: boolean;
 }
 
+export type KnownProjectId = 'shamu' | 'rppdev' | 'django-api' | 'spring-boot-api';
+
+export type ProjectDiagramPreset = 'service' | 'pipeline' | 'app' | 'architecture';
+
+export type ProjectDiagramKey = KnownProjectId | ProjectDiagramPreset | (string & {});
+
 export interface ProjectGalleryItem {
   id: string;
   label: string;
@@ -59,7 +65,7 @@ export interface ProjectGalleryItem {
   imageAlt?: string;
   width?: number;
   height?: number;
-  diagramKey?: 'shamu' | 'rppdev' | 'django-api' | 'spring-boot-api';
+  diagramKey?: ProjectDiagramKey;
 }
 
 export interface ProjectLinks {
@@ -71,7 +77,7 @@ export interface ProjectLinks {
 }
 
 export interface ProjectItem {
-  id: 'shamu' | 'rppdev' | 'django-api' | 'spring-boot-api';
+  id: KnownProjectId | (string & {});
   figureLabel: string;
   badgeLabel: string;
   badgeVariant: 'accent' | 'dashed' | 'muted';

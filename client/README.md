@@ -83,9 +83,21 @@ gh repo list DuduRPP --source --visibility public --limit 10 --json name,primary
 - The map builds inline SVG points via `svg-dotted-map` at SSR time with zero external network calls. Floating in-map SVG callout pills hide below `640px` so mobile views rely on pins, arcs, and readable legend pills.
 
 ### 5. Project detail modal gallery and external links
+- Use the [`add-project` agent skill](../.agents/skills/add-project/SKILL.md) and the CLI generator (`npm run add-project` from `client/`) to scaffold, validate, and insert tri-locale project entries safely:
+
+```sh
+npm run add-project -- --init ../project-spec.json
+npm run add-project -- --validate ../project-spec.json --strict
+npm run add-project -- --print ../project-spec.json --strict
+npm run add-project -- --write ../project-spec.json --strict --dry-run
+npm run add-project -- --write ../project-spec.json --strict
+```
+
+- Reference [scripts/project-template.example.json](scripts/project-template.example.json) for the full schema. Remove temporary JSON specs before committing.
+- `ProjectDiagram.tsx` provides reusable schematic presets (`'service'`, `'pipeline'`, `'app'`, and `'architecture'` default fallback) in addition to the existing project-specific diagrams.
 - Edit `projects.items` per locale in `src/content/locales/{en,ja,pt-br}.ts`.
 - When promoting the `Django Backend API` or `Spring Boot Backend API` placeholder slots to shipped projects, set `isPlaceholder: false`, update `badgeLabel` and `badgeVariant`, and populate `links`.
-- To enable the **Screenshots (N)** tab inside `ProjectDetailModal`, drop optimized images into `public/images/projects/` and append entries to `gallery[]` with `kind: 'screenshot'`, `imageSrc`, `imageAlt`, `width`, `height`, `label`, and `caption`.
+- To enable the **Screenshots (N)** tab inside `ProjectDetailModal`, drop optimized `16:10` (`1280×800`) images into `public/images/projects/` and append entries to `gallery[]` with `kind: 'screenshot'`, `imageSrc`, `imageAlt`, `width`, `height`, `label`, and `caption`.
 - To add action links, populate any subset of `links`:
   - `website` (`Live Website`)
   - `repo` (`GitHub Repo`)
