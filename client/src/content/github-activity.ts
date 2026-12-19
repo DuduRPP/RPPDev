@@ -1,7 +1,9 @@
+export type ContributionLevel = 0 | 1 | 2 | 3 | 4;
+
 export interface ContributionDay {
   date: string;
   count: number;
-  level: 0 | 1 | 2 | 3 | 4;
+  level: ContributionLevel;
 }
 
 export interface ContributionWeek {
@@ -167,6 +169,28 @@ export const githubActivity = {
     { days: [{ date: '2026-11-22', count: 5, level: 2 }, { date: '2026-11-23', count: 6, level: 2 }, { date: '2026-11-24', count: 1, level: 1 }, { date: '2026-11-25', count: 12, level: 3 }, { date: '2026-11-26', count: 7, level: 2 }, { date: '2026-11-27', count: 10, level: 3 }, { date: '2026-11-28', count: 28, level: 4 }] },
     { days: [{ date: '2026-11-29', count: 12, level: 3 }, { date: '2026-11-30', count: 12, level: 3 }, { date: '2026-12-01', count: 3, level: 1 }, { date: '2026-12-02', count: 3, level: 1 }, { date: '2026-12-03', count: 20, level: 4 }, { date: '2026-12-04', count: 59, level: 4 }, { date: '2026-12-05', count: 38, level: 4 }] },
   ] as readonly ContributionWeek[],
+} as const;
+
+export const githubStatusCopy = {
+  liveNote: {
+    en: 'Public activity (live via GitHub API) · SiDi/Samsung work is private',
+    ja: '公開アクティビティ（GitHub API リアルタイム取得）· SiDi/Samsungの業務は非公開',
+    'pt-BR': 'Atividade pública (ao vivo via GitHub API) · Trabalho no SiDi/Samsung é privado',
+  },
+  cachedNote: {
+    en: 'Public activity (cached · <30m) · SiDi/Samsung work is private',
+    ja: '公開アクティビティ（キャッシュ · 30分以内）· SiDi/Samsungの業務は非公開',
+    'pt-BR': 'Atividade pública (em cache · <30m) · Trabalho no SiDi/Samsung é privado',
+  },
+  formatHeatmapAriaLabel(locale: 'en' | 'ja' | 'pt-BR', total: number): string {
+    if (locale === 'ja') {
+      return `DuduRPPの53週間GitHub公開コントリビューション（合計${total}件）`;
+    }
+    if (locale === 'pt-BR') {
+      return `Mapa de contribuições públicas de 53 semanas no GitHub para DuduRPP somando ${total} contribuições`;
+    }
+    return `53-week GitHub public contribution heatmap for DuduRPP totaling ${total} contributions`;
+  },
 } as const;
 
 export function formatRepoLanguage(language: string | null): string {

@@ -1,5 +1,15 @@
 import { expect, test } from '@playwright/test';
 
+function isAllowedGitHubJsonRequest(url: string, resourceType: string): boolean {
+  if (resourceType !== 'fetch' && resourceType !== 'xhr') {
+    return false;
+  }
+  return (
+    url.startsWith('https://api.github.com/users/DuduRPP/repos?') ||
+    url.startsWith('https://github-contributions-api.jogruber.de/v4/DuduRPP?')
+  );
+}
+
 const routes = [
   '/',
   '/resume/',
@@ -23,7 +33,8 @@ test.describe('local assets, official SVGs, and AWS badge sizing (AC-3)', () => 
         !url.startsWith('http://127.0.0.1:4322') &&
         !url.startsWith('data:') &&
         !url.includes('fonts.googleapis.com') &&
-        !url.includes('fonts.gstatic.com')
+        !url.includes('fonts.gstatic.com') &&
+        !isAllowedGitHubJsonRequest(url, req.resourceType())
       ) {
         externalRequests.push(url);
       }
