@@ -46,6 +46,7 @@ const blogHref = resolveLocaleRoute(currentLang.prefix, 'blog/', basePath);
 
   <SocialDock
     client:load
+    locale={locale}
     basePrefix={basePrefix}
     githubUrl={siteConfig.socials.github}
     linkedinUrl={siteConfig.socials.linkedin}
